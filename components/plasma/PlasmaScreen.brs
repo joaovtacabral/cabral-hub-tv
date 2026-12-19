@@ -199,22 +199,50 @@ sub falhou()
     n = m.canais.Count()
     prox = ""
     if n > 1 then
-        j = (m.idx + 1) mod n
-        if m.dir < 0 then j = (m.idx - 1 + n) mod n
-        prox = "Pulando para " + safeStr(m.canais[j].num) + " " + cleanText(m.canais[j].nome)
+        j = vizinho(m.idx, m.dir)
+        if j <> m.idx then prox = "Pulando para " + safeStr(m.canais[j].num) + " " + cleanText(m.canais[j].nome)
     end if
     avisoPassagem("Canal fora do ar", prox)
     m.top.findNode("skipTimer").control = "start"
 end sub
 
 sub onSkip()
+    j = vizinho(m.idx, m.dir)
+    alvo = ""
+    if j <> m.idx then alvo = m.canais[j].id
     m.canais.Delete(m.idx)
     if m.canais.Count() = 0 then
         avisoErro("canais", "Listas sem canais", "Nenhum canal no ar", "Todos os canais da lista falharam agora. Tente de novo em alguns minutos.")
         return
     end if
+    for i = 0 to m.canais.Count() - 1
+        if m.canais[i].id = alvo then
+            tune(i, m.dir)
+            return
+        end if
+    end for
     if m.dir > 0 then tune(m.idx, 1) else tune(m.idx - 1, -1)
 end sub
+
+' 24 horas e adultos são grupos à parte: cima/baixo dão a volta dentro do grupo do canal atual
+' (dos canais normais nunca se cai num adulto, e de um adulto só se anda entre adultos)
+function grupoCanal(c as object) as string
+    if c.cat = "24h" or c.cat = "adultos" then return c.cat
+    return ""
+end function
+
+' o próximo (dir 1) ou o anterior (dir -1) do mesmo grupo; o próprio idx se ele for o único
+function vizinho(idx as integer, dir as integer) as integer
+    n = m.canais.Count()
+    if n = 0 then return idx
+    g = grupoCanal(m.canais[idx])
+    j = idx
+    for k = 1 to n - 1
+        j = (j + dir + n) mod n
+        if grupoCanal(m.canais[j]) = g then return j
+    end for
+    return idx
+end function
 
 ' ---------- aviso de canal ----------
 
@@ -254,10 +282,10 @@ sub showOsd(autoHide as boolean)
     nm.width = 1824 - 246 - x
     ' baixo volta para o número anterior, cima vai para o seguinte
     viz = m.top.findNode("osdViz")
-    viz.visible = n > 1
-    if n > 1 then
-        a = m.canais[(m.idx - 1 + n) mod n]
-        p = m.canais[(m.idx + 1) mod n]
+    viz.visible = vizinho(m.idx, 1) <> m.idx
+    if viz.visible then
+        a = m.canais[vizinho(m.idx, -1)]
+        p = m.canais[vizinho(m.idx, 1)]
         at = m.top.findNode("antTxt")
         at.text = a.num.ToStr() + "  " + cleanText(a.nome)
         px = 28 + at.boundingRect().width + 48
@@ -636,10 +664,10 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
 
     if key = "up" or key = "channelup" then
-        tune(m.idx + 1, 1)
+        tune(vizinho(m.idx, 1), 1)
         return true
     else if key = "down" or key = "channeldown" then
-        tune(m.idx - 1, -1)
+        tune(vizinho(m.idx, -1), -1)
         return true
     else if key = "OK" then
         openGuide() ' a lista de canais abre com OK; o aviso do canal aparece sozinho ao trocar
