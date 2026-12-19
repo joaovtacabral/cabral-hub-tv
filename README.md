@@ -2,6 +2,18 @@
 
 App para Roku TV, instalado pelo modo desenvolvedor. A tela inicial é um hub com os apps numa lista à esquerda e a prévia do app em foco à direita. Por enquanto o único app é o **Plasma**.
 
+![Hub](docs/prints/hub.jpg)
+
+## Telas
+
+| | |
+|---|---|
+| ![Início do Plasma](docs/prints/plasma-inicio.jpg) | ![Continuar assistindo](docs/prints/plasma-continuar.jpg) |
+| ![Para você](docs/prints/plasma-para-voce.jpg) | ![Página da série](docs/prints/plasma-serie.jpg) |
+| ![Episódios](docs/prints/plasma-episodios.jpg) | ![Configurações](docs/prints/configuracoes.jpg) |
+
+Os títulos, capas e sinopses nos prints vêm do painel e do TMDB configurados na TV; o app não traz conteúdo nenhum.
+
 ## Plasma
 
 TV ao vivo, filmes e séries a partir de listas M3U e de uma conta Xtream (listas no formato `.../get.php?username=U&password=S`). Roda inteiro na Roku, sem precisar de PC:
