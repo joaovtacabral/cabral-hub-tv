@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pedido ao motor do Plasma (PlasmaMotor). result = { ok, data | error } -->
+<component name="PlasmaApi" extends="Task">
+  <interface>
+    <field id="tag" type="string" />
+    <field id="path" type="string" />
+    <field id="timeout" type="integer" value="60" />
+    <field id="result" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaApi.brs" />
+</component>

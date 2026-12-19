@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Configurações do Cabral TV (C2 de design/cabral-hub.html), abertas com o *: itens à
+     esquerda, o item em foco aberto à direita. O que muda aqui fica no registro da TV
+     (zuGravarConf) e o motor do Plasma relê (/config/recarregar). -->
+<component name="Configuracoes" extends="Group">
+  <interface>
+    <field id="fechar" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/Configuracoes.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x0B0B0CFF" />
+    <Poster uri="libpkg:/images/ui/logo_word.png" translation="[96,56]" width="333" height="44" />
+    <Label id="clock" translation="[1424,52]" width="400" horizAlign="right" color="0xFFFFFFFF"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+    <Label text="Configurações" translation="[96,140]" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="52" /></Label>
+    <Group id="lista" translation="[96,230]" />
+    <Group id="painel" translation="[840,240]" />
+    <Group id="editor" translation="[840,240]" visible="false">
+      <Label id="edKick" color="0x0A84FFFF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      <Label id="edTit" translation="[0,36]" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="56" /></Label>
+      <Group id="kbG" translation="[0,130]">
+        <DynamicKeyboard id="kb" />
+      </Group>
+      <Group id="edBtns" />
+    </Group>
+    <Group id="foco" focusable="true" />
+    <HintBar id="hint" translation="[96,1000]" size="34" gap="26" />
+  </children>
+</component>

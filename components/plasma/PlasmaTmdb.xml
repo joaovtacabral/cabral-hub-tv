@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Recomendações do TMDB ("quem gostou disso também gostou") para os títulos curtidos.
+     pedidos = [{ k, tipo: "movie"|"tv", tmdb, nome, ano }]
+     resultado = { ok, recs: { k: [{ tipo, tmdb, nome, orig, ano }] } } -->
+<component name="PlasmaTmdb" extends="Task">
+  <interface>
+    <field id="pedidos" type="array" />
+    <!-- onde guardar as respostas; manter = guarda também as de outros pedidos (Parecidos) -->
+    <field id="arquivo" type="string" value="tmdb.json" />
+    <field id="manter" type="boolean" value="false" />
+    <field id="resultado" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaTmdb.brs" />
+</component>

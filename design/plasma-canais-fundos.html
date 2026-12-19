@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Fundos dos canais</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Fundos dos canais</h1>
+  <p class="lead">Cinco estilos de fundo por categoria. Em cada um: a tela inicial com o foco num canal (o destaque de cima passa a mostrar o fundo da categoria com o logo grande) e a fileira de canais no formato escolhido.</p>
+  <div id="ops"></div>
+  <div class="nota"><b>Ícones da V5</b>: Lucide (licença ISC, pode ir no app). Os outros fundos são gerados por script.</div>
+</div>
+<script>
+var IMG = "https://image.tmdb.org/t/p/";
+var hero = { bd: IMG + "w1280/j9AqsMJxuq7NEYJX4Q1vSfKb5CG.jpg", nome: "A Justiceira", tipo: "Série", nota: "8,0", ano: "2026", gen: "Drama, Ação, Mistério",
+  syn: "Uma assassina de aluguel a serviço de uma organização secreta retorna após uma licença-maternidade de três anos. Seu marido jornalista fica cada vez mais desconfiado." };
+var hero2 = { bd: IMG + "w1280/e7SHsekFWjI57IsXKvbG6METSPp.jpg", nome: "190: O Assassino Ligou?" };
+var cont = [["w780/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg","Operação Fronteira","T1:E3",60],["w780/yA6tnlZpulCsWgq4jq5yEk0qLZk.jpg","Rumo ao Desconhecido","T2:E1",25],["w780/fypGcrQCyb9vQ7L8AM6PHCjQSBC.jpg","O Espetacular Homem-Aranha","T1:E7",80],["w780/6Vtd3EMdOuoT3GIUKDbkDzSFp0Q.jpg","Zatima","T3:E2",40],["w780/jHXCvrLya8G7U4P2pH0tsFjVSZi.jpg","Taste the Nation","T1:E1",10],["w780/LdcSeybOK0xoWTkDjyy1P49KvA.jpg","The Oval","T4:E9",55]];
+var caps = ["wp3RtMCFryYxhGzjoUneribSlN0","6T3460J6bt2yvycBeVxAaUBv91E","n5kJfZs3dvudnNxdynXNiq3AfVF","A49jkFKNWCzP2jooJDEnORRFUe9","1itqTin2l94KcsVQ0K4sYdawWtu","ctC2sVTloVKVU3To9E0VmkeC4aO","4hRKYx0GLW5uKjCZ4z1eOvRX51U","zXHXNOoFlLgXMOXBz7r8fCZCBXC","yIdcqN6o9Fa75IoecrqGbDxzEz0","mTVR33Bz1eaCfsdYeRDZvU9vnoW"].map(function (c) { return IMG + "w342/" + c + ".jpg" });
+var canais = [["GLOBO", 101], ["SBT", 102], ["RECORD", 103], ["BAND", 104], ["CNN", 201], ["SPORTV", 301]];
+
+function cel(h) { h = h || 36; var w = h * 0.28; return '<span class="cel" style="gap:' + (w * 0.5) + 'px">' + [0, 1, 2].map(function () { return '<i style="width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px"></i>' }).join('') + '</span>' }
+function logo(sz) { sz = sz || 44; return '<span class="logo" style="font-size:' + sz + 'px;gap:' + (sz * 0.36) + 'px">' + cel(sz * 0.8) + 'plasma</span>' }
+function largos(n, foco, x) { return cont.slice(0, n).map(function (c, i) { return '<div class="lar' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + IMG + c[0] + ')"><div class="t">' + c[1] + '</div><div class="pg"><b style="width:' + c[3] + '%"></b></div></div>' }).join('') }
+function capas(n, foco, de) { return caps.slice(de || 0, (de || 0) + n).map(function (u, i) { return '<div class="cap' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + u + ')"></div>' }).join('') }
+function canaisH(n, foco) { return canais.slice(0, n).map(function (c, i) { return '<div class="canal' + (foco && i === 0 ? ' ' + foco : '') + '">' + c[0] + '<span class="vivo">AO VIVO</span><span class="num">' + c[1] + '</span></div>' }).join('') }
+function botoes(focoPrimeiro) { return '<span class="btn' + (focoPrimeiro ? ' on' : '') + '"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span>' }
+function metaH() { return '<div class="meta"><span class="n">Nota ' + hero.nota + '</span><span>' + hero.ano + '</span><span>1 temporada</span><span>' + hero.gen + '</span><span class="sel">DUB</span><span class="sel">LEG</span></div>' }
+
+
+
+var L = "file:///tmp/claude-1000/s/376664904502/scratchpad/logos/", V = "fundos-variacoes/";
+var ICON = {"noticias": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\" />\n  <path d=\"M18 14h-8\" />\n  <path d=\"M15 18h-5\" />\n  <path d=\"M10 6h8v4h-8V6Z\" />\n</svg>\n", "esportes": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" />\n  <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" />\n  <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" />\n  <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />\n</svg>\n", "infantil": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9 12h.01\" />\n  <path d=\"M15 12h.01\" />\n  <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" />\n  <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />\n</svg>\n", "filmes": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M7 3v18\" />\n  <path d=\"M3 7.5h4\" />\n  <path d=\"M3 12h18\" />\n  <path d=\"M3 16.5h4\" />\n  <path d=\"M17 3v18\" />\n  <path d=\"M17 7.5h4\" />\n  <path d=\"M17 16.5h4\" />\n</svg>\n", "variedades": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <polyline points=\"17 2 12 7 7 2\" />\n</svg>\n", "musica": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9 18V5l12-2v13\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <circle cx=\"18\" cy=\"16\" r=\"3\" />\n</svg>\n", "geral": "\n<svg\n  \n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"100%\"\n  height=\"100%\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"1.2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <polyline points=\"17 2 12 7 7 2\" />\n</svg>\n"};
+var CAT = { geral: ["Geral", "#8E9BB0"], noticias: ["Notícias", "#FF3B30"], esportes: ["Esportes", "#34C759"], infantil: ["Infantil", "#FFCC00"], filmes: ["Filmes e Séries", "#0A84FF"], variedades: ["Variedades", "#FF9500"] };
+var ch = [["bandnews", 312, "Band News", "noticias"], ["espn", 401, "ESPN", "esportes"], ["cartoonnetwork", 520, "Cartoon Network", "infantil"], ["telecineaction", 611, "Telecine Action", "filmes"], ["multishow", 705, "Multishow", "variedades"], ["globo", 228, "Globo Minas", "geral"]];
+var anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px #0A84FF;";
+function sq(n, t, extra) { return '<div style="position:absolute;' + extra + 'width:' + t + 'px;height:' + t + 'px;border-radius:' + Math.round(t * .11) + 'px;background:#0B0B0C;box-shadow:0 10px 30px rgba(0,0,0,.6)"><div style="position:absolute;inset:' + Math.round(t * .05) + 'px;border-radius:' + Math.round(t * .07) + 'px;overflow:hidden;background:url(' + L + n + '.png) center/112% auto no-repeat #0B0F11"></div></div>' }
+function fundo(est, cat, tam) {
+  var h = '<div style="position:absolute;inset:0;background:url(' + V + est + '/' + cat + '.jpg) center/cover"></div>';
+  if (est === "icone") h += '<div style="position:absolute;right:' + (tam === "g" ? '6%' : '-4%') + ';top:' + (tam === "g" ? '8%' : '-12%') + ';width:' + (tam === "g" ? '58%' : '70%') + ';aspect-ratio:1;color:' + CAT[cat][1] + ';opacity:.35;transform:rotate(-12deg)">' + ICON[cat] + '</div>';
+  return h;
+}
+function tela(est) {
+  var c = ch[0], h = '';
+  // destaque (modo fileiras): fundo à direita com degradês, logo grande no meio da área visível
+  h += '<div class="a" style="left:620px;top:0;width:1300px;height:640px;overflow:hidden">' + fundo(est, c[3], "g") + '</div>';
+  h += '<div class="a" style="left:620px;top:0;width:1300px;height:640px;background:linear-gradient(90deg,#0B0B0C 0%,rgba(11,11,12,.6) 18%,transparent 45%)"></div>';
+  h += '<div class="a" style="left:0;top:340px;width:1920px;height:300px;background:linear-gradient(0deg,#0B0B0C 10%,transparent)"></div>';
+  h += sq(c[0], 220, 'left:1250px;top:130px;');
+  h += '<div class="a" style="left:96px;top:38px;font-family:var(--tit);font-size:34px;font-weight:700">plasma</div>';
+  h += '<div class="a" style="left:96px;top:186px;font-size:22px;font-weight:800;letter-spacing:1px;color:#FF3B30">AO VIVO</div>';
+  h += '<div class="a" style="left:96px;top:222px;font-family:var(--tit);font-size:66px;font-weight:700">' + c[2] + '</div>';
+  h += '<div class="a" style="left:96px;top:316px;font-size:28px;display:flex;gap:22px;align-items:center"><b>Canal ' + c[1] + '</b><span style="font-size:20px;font-weight:800;letter-spacing:1.5px;color:' + CAT[c[3]][1] + '">' + CAT[c[3]][0].toUpperCase() + '</span><span style="color:#c9c9cf">OK para assistir</span></div>';
+  h += '<div class="a" style="left:96px;top:560px;font-family:var(--tit);font-size:32px;font-weight:700">Canais ao vivo</div>';
+  var x = 96;
+  ch.forEach(function (k, i) {
+    var f = i === 0, w = 300, hh = 170, s = f ? 1.06 : 1, dx = (w * s - w) / 2, dy = (hh * s - hh) / 2, ww = w * s, HH = hh * s, t = Math.round(HH * .74);
+    h += '<div class="a" style="left:' + (x - dx) + 'px;top:' + (616 - dy) + 'px;width:' + ww + 'px;height:' + HH + 'px;border-radius:14px;overflow:hidden;' + (f ? anelF : '') + '">' + fundo(est, k[3], "p") + sq(k[0], t, 'left:' + (ww - t) / 2 + 'px;top:' + (HH - t) / 2 + 'px;') + '</div>';
+    h += '<div class="a" style="left:' + x + 'px;top:' + (616 + hh + 18) + 'px;width:310px"><div style="font-size:23px;font-weight:700;white-space:nowrap;' + (f ? '' : 'color:#c9c9cf') + '">' + k[1] + '  ' + k[2] + '</div><div style="margin-top:6px;font-size:16px;font-weight:800;letter-spacing:1.5px;color:' + CAT[k[3]][1] + '">' + CAT[k[3]][0].toUpperCase() + '</div></div>';
+    x += w + 20;
+  });
+  return '<div class="tv"><div class="s">' + h + '</div></div>';
+}
+var OPS = [
+ ["V1", "Grade de subpixels", "O de hoje: subpixels vermelho, verde e azul acesos na cor da categoria.", "grade"],
+ ["V2", "Pixels grandes", "Mosaico de pixels grandes e arredondados, como uma tela vista bem de perto. Mais calmo que a grade.", "pixels"],
+ ["V3", "Brilho com linhas de varredura", "Brilho suave na cor da categoria com linhas horizontais finas, como TV de tubo. O mais discreto.", "varredura"],
+ ["V4", "Faixas diagonais", "Faixas inclinadas em três tons da cor da categoria, que somem no escuro. Mais movimento, lembra esporte e vinheta de TV.", "listras"],
+ ["V5", "Ícone da categoria", "Brilho suave com um ícone grande e inclinado da categoria (jornal, troféu, filme...), quase transparente. Diz a categoria sem precisar ler.", "icone"]
+];
+var html = '';
+OPS.forEach(function (o) { html += '<section class="op"><h2><span>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + tela(o[3]) + '</section>' });
+document.getElementById("ops").innerHTML = html;
+document.querySelector("h1").insertAdjacentHTML("afterbegin", cel(30));
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Plasma Foco do menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+body{background:#050505;color:#F2F2F4;font-family:Inter,sans-serif;padding:40px 24px;margin:0}
+.w{max-width:1300px;margin:0 auto}
+h1{font-family:'Space Grotesk';font-size:34px;margin:0 0 8px}
+.lead{color:#9A9AA4;margin:0 0 30px}
+.op{margin-bottom:34px}
+.op h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.op h2 span{background:#fff;color:#000;border-radius:6px;padding:1px 9px;font-size:14px;font-weight:900}
+.op p{color:#9A9AA4;margin:0 0 10px}
+.bar{height:110px;border-radius:12px;border:1px solid #2A2A30;position:relative;overflow:hidden;background:url(https://image.tmdb.org/t/p/w1280/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg) center 30%/cover}
+.bar:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.85),transparent 40%),linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
+.in{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-size:30px;font-weight:700}
+.logo i{display:block;width:7px;height:26px;border-radius:4px}
+.nav{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:700}
+.it{white-space:nowrap;padding:9px 18px;border-radius:999px;color:rgba(255,255,255,.65);position:relative}
+.it.at{color:#fff}
+.lupa{width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}
+.hora{font-weight:700;font-size:20px;color:rgba(255,255,255,.8)}
+svg{display:block}
+</style></head><body><div class="w">
+<h1>Foco do menu</h1>
+<p class="lead">Cada opção aparece duas vezes: com o foco em Filmes (estando no Início) e com o foco na lupa.</p>
+<div id="ops"></div></div>
+<script>
+var lupa='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>';
+var OPS=[
+ ["A","Branco (hoje)","Pílula branca com texto escuro.",function(){return 'background:#F2F2F4;color:#0B0B0C'}],
+ ["B","Azul da marca","Pílula no azul #0A84FF com texto branco: o foco fica com a cor da marca, igual ao resto do app.",function(){return 'background:#0A84FF;color:#fff'}],
+ ["C","Vidro","Pílula branca translúcida com texto branco. Discreta, deixa a imagem aparecer por trás.",function(){return 'background:rgba(255,255,255,.22);color:#fff'}],
+ ["D","Contorno","Só um anel branco em volta, sem preenchimento.",function(){return 'box-shadow:inset 0 0 0 3px #fff;color:#fff'}],
+ ["E","Traço azul","Sem fundo: o item em foco fica branco e ganha um traço azul embaixo.",function(lp){return 'color:#fff;'+(lp?'':'')},true]
+];
+function nav(o,foco){
+  var itens=['Ao vivo','Início','Filmes','Séries','L'];
+  return itens.map(function(t,i){
+    var f=i===foco, st=f?o[3](t==='L'):'';
+    var cls='it'+(t==='Início'?' at':'')+(t==='L'?' lupa':'');
+    var traco=(f&&o[4])?'<i style="position:absolute;left:'+(t==='L'?'9px':'18px')+';right:'+(t==='L'?'9px':'18px')+';bottom:-4px;height:4px;border-radius:2px;background:#0A84FF"></i>':'';
+    return '<span class="'+cls+'" style="'+st+'">'+(t==='L'?lupa:t)+traco+'</span>';
+  }).join('');
+}
+function barra(o,foco){return '<div class="bar"><div class="in"><span class="logo"><i style="background:#FF3B30"></i><i style="background:#34C759;margin-left:-8px"></i><i style="background:#0A84FF;margin-left:-8px"></i>plasma</span><span class="nav">'+nav(o,foco)+'</span><span class="hora">21:40</span></div></div>'}
+document.getElementById('ops').innerHTML=OPS.map(function(o){return '<div class="op"><h2><span>'+o[0]+'</span>'+o[1]+'</h2><p>'+o[2]+'</p><div style="display:grid;grid-template-columns:1fr;gap:10px">'+barra(o,2)+barra(o,4)+'</div></div>'}).join('');
+</script></body></html>

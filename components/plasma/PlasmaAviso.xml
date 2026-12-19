@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Avisos e erros (design/plasma-avisos.html).
+     modo "erro": E4, brilho da cor atrás, célula vermelha acesa, etiqueta, título, texto e os
+       botões Tentar de novo / Voltar. A tela dona chama tecla(key), que devolve "" (usou a
+       tecla), "tentar" ou "voltar".
+     modo "passagem": T3, células no meio com a vermelha piscando, título e texto (canal fora do ar).
+     modo "carga": as três células pulsando, com o título embaixo (Sintonizando, Carregando). -->
+<component name="PlasmaAviso" extends="Group">
+  <interface>
+    <field id="modo" type="string" value="erro" onChange="montar" />
+    <field id="cor" type="string" value="0xFF3B30FF" onChange="montar" />
+    <field id="etiqueta" type="string" onChange="montar" />
+    <field id="titulo" type="string" onChange="montar" />
+    <field id="texto" type="string" onChange="montar" />
+    <field id="fundo" type="boolean" value="true" onChange="montar" />
+    <field id="voltar" type="boolean" value="true" onChange="montar" />
+    <function name="tecla" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaAviso.brs" />
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" color="0x0B0B0CFF" />
+    <Poster id="brilho" uri="libpkg:/images/ui/brilho.png" translation="[160,-14]" width="1600" height="1000" opacity="0.16" />
+    <Poster id="c0" />
+    <Poster id="c1" />
+    <Poster id="c2" />
+    <Label id="kick" width="1920" horizAlign="center"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+    <Label id="tit" width="1920" horizAlign="center" color="0xFFFFFFFF" />
+    <Label id="txt" translation="[460,0]" width="1000" horizAlign="center" wrap="true" maxLines="3" lineSpacing="8" color="0xADADB8FF" />
+    <Group id="btns" />
+    <Animation id="p0" duration="1.2" repeat="true" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.3, 1.0]" fieldToInterp="c0.opacity" />
+    </Animation>
+    <Animation id="p1" duration="1.2" repeat="true" delay="0.2" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.3, 1.0]" fieldToInterp="c1.opacity" />
+    </Animation>
+    <Animation id="p2" duration="1.2" repeat="true" delay="0.4" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.3, 1.0]" fieldToInterp="c2.opacity" />
+    </Animation>
+  </children>
+</component>

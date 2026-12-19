@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Busca</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Busca</h1>
+  <p class="lead">A mesma tela serve o guia do ao vivo (só canais) e o início (canais, filmes e séries). Aqui com "glo" digitado no modo do início. Teclado próprio, resultados enquanto digita. Logos como siglas.</p>
+  <div id="ops"></div>
+  <div class="nota"><b>Como ler:</b> H é a tela de hoje, redesenhada aqui de cabeça. Esquerda e direita passam do teclado para os resultados, OK digita ou abre, voltar sai. Dá para misturar partes.</div>
+</div>
+<script>
+var IMG = "https://image.tmdb.org/t/p/";
+var CAT = { geral: ["Geral", "#8E9BB0"], noticias: ["Notícias", "#FF3B30"], esportes: ["Esportes", "#34C759"], infantil: ["Infantil", "#FFCC00"], filmes: ["Filmes e Séries", "#0A84FF"], variedades: ["Variedades", "#FF9500"] };
+var CH = [[101, "Globo Minas HD", "GL", "geral"], [104, "Globo SP HD", "GL", "geral"], [314, "GloboNews HD", "GN", "noticias"], [402, "SporTV (Globo) FHD", "ST", "esportes"], [520, "Gloob", "GB", "infantil"], [705, "GNT Globosat", "GNT", "variedades"]];
+var CAPAS = ["wp3RtMCFryYxhGzjoUneribSlN0", "6T3460J6bt2yvycBeVxAaUBv91E", "n5kJfZs3dvudnNxdynXNiq3AfVF", "A49jkFKNWCzP2jooJDEnORRFUe9", "1itqTin2l94KcsVQ0K4sYdawWtu", "ctC2sVTloVKVU3To9E0VmkeC4aO", "4hRKYx0GLW5uKjCZ4z1eOvRX51U"].map(function (c) { return IMG + "w342/" + c + ".jpg" });
+var VOD = [["Globo de Ouro", "Filme", "2019"], ["O Globo da Morte", "Filme", "2008"], ["Globetrotters", "Série", "2022"], ["Gloria", "Filme", "2013"], ["Globo Repórter: Especial", "Série", "2020"], ["Glória Pires: A Vida", "Filme", "2024"], ["Glow", "Série", "2017"]];
+var anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px #0A84FF;";
+function A(st, inner) { return '<div class="a" style="' + st + '">' + (inner || '') + '</div>' }
+function tv(h) { return '<div class="tv"><div class="s">' + h + '</div></div>' }
+function ponto(c, t) { t = t || 12; return '<i style="width:' + t + 'px;height:' + t + 'px;border-radius:' + t + 'px;background:' + (c || '#FF3B30') + ';display:inline-block;margin-right:10px;flex:none"></i>' }
+function cor(c) { return CAT[c[3]][1] }
+function sq(c, t, extra) { var s = c[2]; return '<div style="position:absolute;' + (extra || '') + 'width:' + t + 'px;height:' + t + 'px;border-radius:' + Math.round(t * .12) + 'px;background:#0B0B0C;box-shadow:0 6px 18px rgba(0,0,0,.45)"><div style="position:absolute;inset:' + Math.max(3, Math.round(t * .05)) + 'px;border-radius:' + Math.round(t * .08) + 'px;background:#F1EFE8;display:flex;align-items:center;justify-content:center;font-family:var(--tit);font-weight:700;color:#141417;font-size:' + Math.round(t * (s.length > 2 ? .26 : .34)) + 'px">' + s + '</div></div>' }
+function tag(c, tam) { tam = tam || 26; var k = cor(c); return '<span style="display:inline-flex;align-items:center;height:' + (tam * 1.6) + 'px;padding:0 ' + (tam * .5) + 'px;border-radius:10px;font-family:var(--tit);font-size:' + tam + 'px;font-weight:700;color:' + k + ';background:' + k + '26">' + c[0] + '</span>' }
+// teclado: cols x linhas, tecla w/h, foco [r,c]
+function teclado(x, y, kw, kh, gap, foc, estilo) {
+  var L = ["abcdefg", "hijklmn", "opqrstu", "vwxyz+⌫"], h = '';
+  L.forEach(function (s, r) { for (var i = 0; i < s.length; i++) { var f = foc && foc[0] === r && foc[1] === i; h += A('left:' + (x + i * (kw + gap)) + 'px;top:' + (y + r * (kh + gap)) + 'px;width:' + kw + 'px;height:' + kh + 'px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:' + Math.round(kh * .4) + 'px;font-weight:700;' + (f ? 'background:#fff;color:#0B0B0C;' : (estilo === 'solto' ? 'color:#D6D6DC;' : 'background:rgba(255,255,255,.07);color:#E4E4E8;')), s[i]) } });
+  var y4 = y + 4 * (kh + gap), ext = [["espaço", 3], ["123", 2], ["limpar", 2]], cx = x;
+  ext.forEach(function (e) { var w = e[1] * kw + (e[1] - 1) * gap; h += A('left:' + cx + 'px;top:' + y4 + 'px;width:' + w + 'px;height:' + kh + 'px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:' + Math.round(kh * .3) + 'px;font-weight:700;' + (estilo === 'solto' ? 'color:#9A9AA4;' : 'background:rgba(255,255,255,.07);color:#ADADB8;'), e[0]); cx += w + gap });
+  return h;
+}
+function campo(x, y, w, txt, estilo) {
+  if (estilo === 'grande') return A('left:' + x + 'px;top:' + y + 'px;font-family:var(--tit);font-size:72px;font-weight:700;letter-spacing:-2px;display:flex;align-items:center', txt + '<i style="display:inline-block;width:5px;height:64px;background:#0A84FF;margin-left:6px;border-radius:2px"></i>') + A('left:' + x + 'px;top:' + (y + 100) + 'px;width:' + w + 'px;height:3px;background:rgba(255,255,255,.14)');
+  return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:96px;border-radius:18px;background:#18181B;box-shadow:0 0 0 3px #0A84FF;display:flex;align-items:center;padding:0 34px;font-size:40px;font-weight:700', '<span style="width:26px;height:26px;border:4px solid #9A9AA4;border-radius:50%;margin-right:22px;position:relative;flex:none"></span>' + txt + '<i style="display:inline-block;width:4px;height:48px;background:#0A84FF;margin-left:4px"></i>');
+}
+function rotulo(x, y, t, n) { return A('left:' + x + 'px;top:' + y + 'px;font-size:18px;font-weight:800;letter-spacing:2px;color:#9A9AA4;white-space:nowrap', t + (n ? '<span style="color:#6E6E78;margin-left:14px">' + n + '</span>' : '')) }
+function linhaCanal(c, x, y, w, f) { return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:88px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), sq(c, 68, 'left:10px;top:10px;') + '<div style="position:absolute;left:96px;top:22px">' + tag(c, 24) + '</div><div style="position:absolute;left:' + (96 + String(c[0]).length * 16 + 44) + 'px;top:26px;right:20px;font-size:28px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c[1] + '</div>') }
+function linhaVod(v, i, x, y, w, f) { return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:88px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), '<div style="position:absolute;left:18px;top:6px;width:52px;height:76px;border-radius:8px;background:url(' + CAPAS[i % 7] + ') center/cover"></div><div style="position:absolute;left:96px;top:14px;right:20px;font-size:28px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + v[0] + '</div><div style="position:absolute;left:96px;top:52px;font-size:18px;font-weight:700;color:#9A9AA4">' + v[1] + '  ·  ' + v[2] + '</div>') }
+function canalCard(c, x, y, w, h, f) { var t = Math.round(h * .7); return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:14px;overflow:hidden;background:url(../images/canais/' + c[3] + '.jpg) center/cover;' + (f ? anelF : ''), sq(c, t, 'left:' + (w - t) / 2 + 'px;top:' + (h - t) / 2 + 'px;')) + A('left:' + x + 'px;top:' + (y + h + 14) + 'px;width:' + w + 'px;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis', '<span style="font-family:var(--tit);color:' + cor(c) + ';margin-right:12px">' + c[0] + '</span>' + c[1]) }
+function capa(i, x, y, w, f) { var h = Math.round(w * 1.5); return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:14px;background:url(' + CAPAS[i % 7] + ') center/cover;' + (f ? anelF : '')) }
+function dicas(y, itens, cx) { var k = function (s) { return '<span style="display:inline-flex;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.14);align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-right:10px">' + s + '</span>' }; var w = itens.length * 170; return A('left:' + (cx ? (1920 - w) / 2 : 96) + 'px;top:' + y + 'px;display:flex;gap:28px;font-size:19px;color:#ADADB8;white-space:nowrap', itens.map(function (t) { return '<span>' + k(t[0]) + t[1] + '</span>' }).join('')) }
+var D = [["OK", "digitar"], ["↺", "apagar"], ["→", "resultados"], ["↩", "voltar"]];
+var fundo = A('left:0;top:0;width:1920px;height:1080px;background:#0B0B0C');
+var O = [
+ ["H", "Hoje", "Campo com borda azul em cima, teclado à esquerda e uma lista única à direita: canais primeiro, depois filmes e séries, com o foco em branco.",
+  fundo + campo(120, 92, 1680, 'glo') + A('left:1360px;top:92px;width:400px;height:96px;display:flex;align-items:center;justify-content:flex-end;font-size:26px;color:#ADADB8', '6 canais · 7 títulos') + teclado(116, 270, 98, 82, 12, [1, 1]) + rotulo(960, 262, 'RESULTADOS') + (function () { var h = ''; CH.slice(0, 4).forEach(function (c, i) { h += A('left:946px;top:' + (304 + i * 96) + 'px;width:868px;height:84px;border-radius:12px', '<div style="position:absolute;left:20px;top:24px;font-size:28px;font-weight:700;color:#ADADB8">' + c[0] + '</div><div style="position:absolute;left:112px;top:14px;width:80px;height:56px;border-radius:8px;background:#F1EFE8"></div><div style="position:absolute;left:212px;top:24px;font-size:28px;font-weight:700">' + c[1] + '</div><div style="position:absolute;right:20px;top:28px;font-size:22px;color:#ADADB8">' + CAT[c[3]][0] + '</div>') }); VOD.slice(0, 3).forEach(function (v, i) { h += linhaVod(v, i, 946, 304 + (4 + i) * 96, 868, false) }); return h })() + dicas(996, D)],
+ ["S1", "Hoje, com a cara nova", "Mesma organização de hoje, só que com as peças novas: teclado com teclas mais escuras, foco branco, resultados separados em Canais e Filmes e séries, número do canal na etiqueta colorida do guia e capa nos títulos.",
+  fundo + campo(96, 72, 1728, 'glo') + teclado(96, 236, 100, 84, 12, [1, 1]) + rotulo(1000, 236, 'CANAIS', '6') + (function () { var h = ''; CH.slice(0, 4).forEach(function (c, i) { h += linhaCanal(c, 986, 272 + i * 96, 838, false) }); return h })() + rotulo(1000, 672, 'FILMES E SÉRIES', '7') + (function () { var h = ''; VOD.slice(0, 3).forEach(function (v, i) { h += linhaVod(v, i, 986, 708 + i * 96, 838, false) }); return h })() + dicas(1004, D, true)],
+ ["S2", "Texto grande e fileiras", "O que você digita aparece grande em Space Grotesk, sem caixa. Teclado à esquerda; à direita os resultados como no início: uma fileira de cartões de canal e uma de capas.",
+  fundo + campo(96, 64, 1728, 'glo', 'grande') + teclado(96, 236, 100, 84, 12, [1, 1]) + rotulo(986, 236, 'CANAIS', '6') + (function () { var h = ''; CH.slice(0, 3).forEach(function (c, i) { h += canalCard(c, 986 + i * 290, 276, 270, 152, false) }); return h })() + rotulo(986, 520, 'FILMES E SÉRIES', '7') + (function () { var h = ''; for (var i = 0; i < 5; i++) h += capa(i, 986 + i * 172, 560, 156, false); return h })() + dicas(1004, D, true)],
+ ["S3", "Teclado em uma linha", "O alfabeto numa linha só embaixo do texto, como na Apple TV: esquerda e direita escolhem a letra. Libera a tela toda para os resultados, em fileiras largas como no início.",
+  fundo + campo(96, 56, 1728, 'glo', 'grande') + (function () { var s = "abcdefghijklmnopqrstuvwxyz", h = '', x = 96; for (var i = 0; i < s.length; i++) { var f = i === 11; h += A('left:' + x + 'px;top:186px;width:52px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;' + (f ? 'background:#fff;color:#0B0B0C' : 'color:#ADADB8'), s[i]); x += 56 } h += A('left:' + (x + 20) + 'px;top:186px;height:64px;display:flex;gap:26px;align-items:center;font-size:22px;font-weight:700;color:#9A9AA4', '<span>espaço</span><span>⌫</span><span>123</span>'); return h })() + rotulo(96, 300, 'CANAIS', '6') + (function () { var h = ''; CH.slice(0, 6).forEach(function (c, i) { h += canalCard(c, 96 + i * 292, 340, 272, 154, false) }); return h })() + rotulo(96, 584, 'FILMES E SÉRIES', '7') + (function () { var h = ''; for (var i = 0; i < 7; i++) h += capa(i, 96 + i * 216, 624, 196, false); return h })()],
+ ["S4", "Teclado solto e lista em seções", "Teclado sem fundo nas teclas, só as letras (a tecla em foco ganha o fundo branco), mais leve. Resultados numa lista com seções, como o guia: canais com a etiqueta colorida e títulos com capa.",
+  fundo + campo(96, 64, 760, 'glo', 'grande') + teclado(96, 236, 100, 84, 8, [1, 1], 'solto') + A('left:930px;top:64px;width:2px;height:900px;background:rgba(255,255,255,.08)') + rotulo(1000, 72, 'CANAIS', '6') + (function () { var h = ''; CH.slice(0, 4).forEach(function (c, i) { h += linhaCanal(c, 986, 108 + i * 96, 838, false) }); return h })() + rotulo(1000, 516, 'FILMES E SÉRIES', '7') + (function () { var h = ''; VOD.slice(0, 4).forEach(function (v, i) { h += linhaVod(v, i, 986, 552 + i * 96, 838, false) }); return h })() + dicas(1004, D, true)],
+ ["S5", "Resultados com foco", "Como a S1, mas mostrando o momento em que você já foi para os resultados: o teclado apaga e o foco azul fica na linha, igual ao guia. Mostra como fica a passagem entre os dois lados.",
+  fundo + campo(96, 72, 1728, 'glo') + '<div style="opacity:.35">' + teclado(96, 236, 100, 84, 12, null) + '</div>' + rotulo(1000, 236, 'CANAIS', '6') + (function () { var h = ''; CH.slice(0, 4).forEach(function (c, i) { h += linhaCanal(c, 986, 272 + i * 96, 838, i === 2) }); return h })() + rotulo(1000, 672, 'FILMES E SÉRIES', '7') + (function () { var h = ''; VOD.slice(0, 3).forEach(function (v, i) { h += linhaVod(v, i, 986, 708 + i * 96, 838, false) }); return h })() + dicas(1004, [["↕", "escolher"], ["OK", "abrir"], ["←", "teclado"]], true)],
+ ["S6", "Antes de digitar", "Com o campo vazio, em vez de um texto explicando, a direita mostra atalhos: as categorias como pílulas coloridas (OK abre aquela categoria no guia) e as últimas buscas.",
+  fundo + campo(96, 64, 1728, '<span style="color:#55555F">Canal, filme ou série</span>', 'grande').replace('<i style="display:inline-block;width:5px', '<i style="display:inline-block;order:-1;margin-right:8px;width:5px') + teclado(96, 236, 100, 84, 12, [0, 0]) + rotulo(1000, 236, 'BUSCAS RECENTES') + (function () { var h = '', y = 280;["globo", "espn", "breaking bad"].forEach(function (t) { h += A('left:1000px;top:' + y + 'px;font-size:30px;font-weight:700;color:#D6D6DC;display:flex;align-items:center', '<span style="font-size:24px;color:#6E6E78;margin-right:18px">↺</span>' + t); y += 62 }); return h })() + rotulo(1000, 500, 'CATEGORIAS') + (function () { var h = '', x = 1000, y = 540; Object.keys(CAT).forEach(function (k) { var w = CAT[k][0].length * 14 + 74; if (x + w > 1830) { x = 1000; y += 74 } h += A('left:' + x + 'px;top:' + y + 'px;height:56px;padding:0 24px;border-radius:28px;background:rgba(255,255,255,.08);display:flex;align-items:center;font-size:24px;font-weight:700', ponto(CAT[k][1]) + CAT[k][0]); x += w + 14 }); return h })() + dicas(1004, D, true)]
+];
+var h = '';
+O.forEach(function (o) { h += '<section class="op"><h2><span' + (o[0] === "H" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + tv(o[3]) + '</section>' });
+document.getElementById("ops").innerHTML = h;
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

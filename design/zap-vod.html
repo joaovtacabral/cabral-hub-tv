@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zap Filmes e Séries</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#08080A; --bg:#0E0E10; --panel:#18181B; --panel2:#222227; --line:#2F2F35;
+  --text:#EFEFF1; --muted:#ADADB8; --zap:#FF3B3B; --accent:#FFD60A;
+  --ui: Inter, system-ui, sans-serif; --brand: Unbounded, Inter, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 80px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--brand);font-size:34px;letter-spacing:-.5px}
+h1 b{color:var(--zap)}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:900px;line-height:1.5}
+h2{font-size:22px;margin:56px 0 6px}
+.q{color:var(--muted);margin-bottom:18px;line-height:1.5;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:28px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.opt h3{font-size:17px;margin-bottom:4px}
+.opt h3 span{display:inline-block;background:var(--zap);color:#fff;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:14px}
+.opt p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:10px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:18px;font-size:15px}
+.note b{color:var(--text)}
+
+/* tela 1920x1080 escalada */
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+
+/* pecas comuns */
+.chips{display:flex;gap:14px}
+.chip{font-size:30px;font-weight:700;color:var(--muted);padding:12px 30px;border-radius:40px;background:var(--panel)}
+.chip.on{background:var(--text);color:#111}
+.chip.sel{outline:5px solid var(--zap);outline-offset:3px}
+.clock{position:absolute;right:96px;top:72px;font-size:30px;font-weight:700;color:var(--muted)}
+.hint{position:absolute;left:96px;bottom:40px;display:flex;gap:36px;font-size:22px;color:var(--muted)}
+.hint i{font-style:normal;display:inline-block;border:2px solid var(--line);border-radius:8px;padding:0 10px;margin-right:10px;color:var(--text);font-weight:700}
+.poster{border-radius:14px;background:var(--panel2) center/cover no-repeat;flex:none;position:relative}
+.poster.sel{outline:6px solid var(--text);outline-offset:4px}
+.kick{font-size:22px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.pill{display:inline-block;font-size:22px;font-weight:700;padding:4px 14px;border-radius:8px;background:var(--panel2);color:var(--text);margin-right:10px}
+.pill.y{background:var(--accent);color:#111}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:32px;font-weight:800;padding:20px 44px;border-radius:14px;background:var(--panel2);color:var(--text);margin-right:18px}
+.btn.on{background:var(--text);color:#111}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.fade-r{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 30%,rgba(14,14,16,.75) 55%,rgba(14,14,16,.1) 100%)}
+.fade-b{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 8%,rgba(14,14,16,0) 55%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><b>zap</b> · filmes e séries</h1>
+  <p class="lead">Mockups na resolução da TV (1920x1080) com capas e dados reais do painel. Escolha uma opção de cada bloco, por exemplo "N1, C2, D1, S1". Dá para misturar.</p>
+
+  <h2>1. Como trocar entre Ao vivo, Filmes e Séries</h2>
+  <p class="q">Hoje o Zap abre direto no canal e a guia aparece com a tecla esquerda.</p>
+  <div class="grid">
+    <div class="opt"><h3><span>N1</span>Abas no topo da guia</h3><p>A guia ganha três abas acima das categorias. Abrir o Zap continua caindo no último canal; para ir a Filmes, é só apertar esquerda e subir até as abas.</p><div class="tv" data-m="n1"></div></div>
+    <div class="opt"><h3><span>N2</span>Tela inicial com três cartões</h3><p>O Zap abre numa tela de escolha, com o canal atual tocando no cartão de Ao vivo. Fica mais claro, mas custa um clique a mais para ver TV.</p><div class="tv" data-m="n2"></div></div>
+    <div class="opt"><h3><span>N3</span>Trilho lateral com ícones</h3><p>Uma coluna fina à esquerda, presente em todas as telas, como nos apps de streaming. Mais um nível de navegação para a esquerda.</p><div class="tv" data-m="n3"></div></div>
+  </div>
+
+  <h2>2. Catálogo de filmes</h2>
+  <p class="q">São 44 mil filmes em 24 categorias, com capa em quase todos.</p>
+  <div class="grid">
+    <div class="opt"><h3><span>C1</span>Fileiras por categoria</h3><p>Estilo Netflix: cada categoria é uma fileira horizontal. Bom para passear; ruim para achar algo dentro de categorias com milhares de títulos.</p><div class="tv" data-m="c1"></div></div>
+    <div class="opt"><h3><span>C2</span>Categorias à esquerda e grade de capas</h3><p>Igual à guia dos canais: lista de categorias à esquerda e grade rolando à direita. A busca fica no topo da lista.</p><div class="tv" data-m="c2"></div></div>
+  </div>
+
+  <h2>3. Tela do filme</h2>
+  <p class="q">A sinopse, o elenco, a duração e a imagem de fundo vêm do painel quando o filme é aberto.</p>
+  <div class="grid">
+    <div class="opt"><h3><span>D1</span>Imagem de fundo em tela cheia</h3><p>A imagem do filme ocupa a tela, com as informações por cima à esquerda. Se o filme não tiver imagem de fundo, usa a capa desfocada.</p><div class="tv" data-m="d1"></div></div>
+    <div class="opt"><h3><span>D2</span>Capa ao lado das informações</h3><p>Mais simples e sempre igual, não depende da imagem de fundo existir.</p><div class="tv" data-m="d2"></div></div>
+  </div>
+
+  <h2>4. Tela da série</h2>
+  <p class="q">Os episódios deste painel vêm sem título, descrição ou imagem, só a numeração. Por isso a lista é compacta.</p>
+  <div class="grid">
+    <div class="opt"><h3><span>S1</span>Temporadas em abas e episódios em fileira</h3><p>Informações da série em cima; embaixo, as temporadas em abas e os episódios como cartões numerados.</p><div class="tv" data-m="s1"></div></div>
+    <div class="opt"><h3><span>S2</span>Duas colunas</h3><p>Temporadas à esquerda e lista de episódios à direita, com a capa da série no canto. Cabe muito episódio de novela sem rolar tanto.</p><div class="tv" data-m="s2"></div></div>
+  </div>
+
+  <div class="note">
+    <b>Vale para qualquer opção:</b> a categoria "XXX Adultos +18" fica oculta. Filmes e episódios guardam onde você parou e aparecem em <b>Continuar assistindo</b> no topo do catálogo. O vídeo toca pelo player da Roku com barra de progresso e avanço de 10 s. Como a conta só aceita 1 conexão, abrir um filme fecha o canal ao vivo antes.
+  </div>
+</div>
+
+<script>
+const F=[["The Mosquito Bowl","zTCY09GmAd3ZtIIiOTs2sqfVoLG","7.6"],["Vicentina Pede Desculpas","v6JBUlm6nIYx3ixF38I5ZVpQZgq","8.0"],["Pregadore$ no Horário Nobre","2DhObi3tET5JtvGP1BwvXdbkQv2","6.3"],["A Última Refeição","uDsZs8kzMayn3mbuinu4YNXuldZ","7.9"],["Perfeitos Mentirosos","lKgbxuLuupPgIUAw0Ren7ZlOHLg","7.5"],["Tipo Irmãs","fLOzL7A81v6V0BKWXXjfeT1ehkw","7.2"],["Correndo para o Natal","38xHqU2bKbsXs0KD8bXtrDFpc8n","6.7"],["Chiara Ferragni: De Frente","feygypjrjjPS0OroINFLjJ5AiK5","6.2"],["Rob Lowe: The Outsider","dydflxYhZ0UCS5gaz8iCKFcEAvE","6.7"],["O Pequeno Guerreiro","79VKzdDYRCvfZWNAEYBoPxeEHm6","7.6"],["Mickey: Esqueceram de Mim","kP0b3TwI3sb4nuzIvwjbM5NuTgf","8.0"],["Quasímodo: A Alma de Paris","gs5gsFA8FN9Oxur6utsCwjVDh78","6.6"],["Stargate","2wk4HYvaROrDJ1AgXo7lWI3c5zs","7.0"],["Ajuste de Contas","AfYLe1Kr73eXOyEaagBbQdWP0pO","6.6"]];
+const S=[["Mistérios Sem Solução","1bOXbWqNsRU2ykPiE586I18coLf"],["HIGH SCORE","5NYXyNKU9GyyTCsY7qIPSeeW0FH"],["Nero","hsFdvnWW0SutEzgrt3OL6HprQOr"],["Um Amor Tão Lindo","adrBaKifekfPB2afIfsamBV1kUe"],["Cilada","A5NUs3P4NvuZe1FZBorA8qdHdBk"],["Mo","x3ojdK36AKestQaL2nAE6A7JYWO"],["Justiça em Julgamento","lJydq9x7WInvyXqsce0JW5n77wR"],["Young, Famous & African","10ByS22axqyK9NatfBgTsDA7JAv"]];
+const img=(id,w="w500")=>`https://image.tmdb.org/t/p/${w}/${id}.jpg`;
+const BACK="https://image.tmdb.org/t/p/original/nfcXn5yvBejpbljQIBrTlOMQZoC.jpg";
+const VCATS=["Continuar assistindo","Lançamento","4K","Ação","Animação","Aventura","Cinema","Comédia","Crime","Documentário","Drama","Família","Terror"];
+const P=(id,w,h,sel,extra="")=>`<div class="poster${sel?" sel":""}" style="width:${w}px;height:${h}px;background-image:url(${img(id)});${extra}"></div>`;
+const hint=a=>`<div class="hint">${a.map(([k,t])=>`<span><i>${k}</i>${t}</span>`).join("")}</div>`;
+const clock=`<div class="clock">20:41</div>`;
+const tabs=(sel,on="Filmes")=>`<div class="chips">${["Ao vivo","Filmes","Séries"].map(t=>`<div class="chip${t===on?" on":""}${sel&&t===on?" sel":""}">${t}</div>`).join("")}</div>`;
+
+const M={
+n1:()=>`
+  <div style="position:absolute;left:96px;top:56px">${tabs(true)}</div>${clock}
+  <div style="position:absolute;left:96px;top:190px;width:420px">
+    ${["Continuar assistindo","Lançamento","4K","Ação","Animação","Aventura","Comédia","Drama","Terror"].map((c,i)=>`<div style="font-size:32px;font-weight:700;padding:16px 24px;border-radius:12px;margin-bottom:6px;color:${i==1?"#111":"var(--muted)"};background:${i==1?"var(--text)":"transparent"}">${c}</div>`).join("")}
+  </div>
+  <div style="position:absolute;left:580px;top:190px;display:flex;flex-wrap:wrap;gap:28px;width:1260px">
+    ${F.slice(0,10).map(f=>P(f[1],224,336,false)).join("")}
+  </div>
+  ${hint([["↑","abas"],["OK","abrir"],["⟵","voltar"]])}`,
+n2:()=>`
+  <div style="position:absolute;left:96px;top:64px;font-family:var(--brand);font-size:56px;color:var(--zap)">zap</div>${clock}
+  <div style="position:absolute;left:96px;top:250px;display:flex;gap:40px">
+    <div style="width:560px;height:620px;border-radius:24px;overflow:hidden;position:relative;background:#1b2b4a;outline:7px solid var(--text);outline-offset:5px">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1e4fd8,#0b1a3d)"></div>
+      <div style="position:absolute;left:36px;top:36px;background:var(--zap);color:#fff;font-weight:800;font-size:24px;padding:6px 16px;border-radius:8px">AO VIVO</div>
+      <div style="position:absolute;left:36px;bottom:110px;font-size:28px;color:#cfd7ee">Tocando agora</div>
+      <div style="position:absolute;left:36px;bottom:44px;font-size:52px;font-weight:800">1916 SBT (SP) HD</div>
+    </div>
+    ${[["Filmes","44.204 títulos",F.slice(0,4)],["Séries","9.689 títulos",S.slice(0,4).map(s=>[s[0],s[1]])]].map(([t,n,ps])=>`
+    <div style="width:560px;height:620px;border-radius:24px;overflow:hidden;position:relative;background:var(--panel)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;position:absolute;inset:0">${ps.map(p=>`<div style="background:url(${img(p[1])}) center/cover"></div>`).join("")}</div>
+      <div class="fade-b" style="background:linear-gradient(0deg,var(--panel) 18%,rgba(24,24,27,.2) 70%)"></div>
+      <div style="position:absolute;left:36px;bottom:110px;font-size:28px;color:var(--muted)">${n}</div>
+      <div style="position:absolute;left:36px;bottom:44px;font-size:60px;font-weight:800">${t}</div>
+    </div>`).join("")}
+  </div>
+  ${hint([["⟵ ⟶","escolher"],["OK","entrar"]])}`,
+n3:()=>`
+  <div style="position:absolute;left:0;top:0;bottom:0;width:150px;background:var(--panel);display:flex;flex-direction:column;align-items:center;padding-top:80px;gap:30px">
+    <div style="font-family:var(--brand);font-size:30px;color:var(--zap);margin-bottom:30px">zap</div>
+    ${[["📺","Ao vivo"],["🎬","Filmes"],["🎞","Séries"],["🔍","Buscar"]].map(([e,t],i)=>`<div style="width:104px;height:104px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${i==1?"var(--text)":"transparent"};color:${i==1?"#111":"var(--muted)"};font-size:40px">${e}<span style="font-size:17px;font-weight:700">${t}</span></div>`).join("")}
+  </div>${clock}
+  <div style="position:absolute;left:230px;top:72px;font-size:48px;font-weight:800">Lançamento</div>
+  <div style="position:absolute;left:230px;top:170px;display:flex;flex-wrap:wrap;gap:30px;width:1620px">
+    ${F.slice(0,12).map((f,i)=>P(f[1],236,354,i==0)).join("")}
+  </div>
+  ${hint([["⟵","menu"],["OK","abrir"]]).replace("left:96px","left:230px")}`,
+c1:()=>`
+  <div style="position:absolute;left:96px;top:56px">${tabs(false)}</div>${clock}
+  ${[["Continuar assistindo",[2,5,9]],["Lançamento",[0,1,3,4,6,7,8,10]],["Animação",[10,9,11,6,1,5,3,0]]].map(([t,ix],r)=>`
+  <div style="position:absolute;left:96px;top:${190+r*290}px">
+    <div class="kick" style="margin-bottom:16px">${t}</div>
+    <div style="display:flex;gap:24px">${ix.map((k,j)=>P(F[k][1],r==0?380:160,r==0?214:224,r==1&&j==0,r==0?`background-image:url(${img(F[k][1],"w780")});background-position:center 30%`:"")+(r==0?`<div style="position:absolute"></div>`:"")).join("")}</div>
+    ${r==0?`<div style="display:flex;gap:24px;margin-top:-14px">${ix.map((_,j)=>`<div style="width:380px;height:8px;background:var(--line);border-radius:4px"><div style="width:${[35,70,15][j]}%;height:100%;background:var(--zap);border-radius:4px"></div></div>`).join("")}</div>`:""}
+  </div>`).join("")}
+  ${hint([["↑ ↓","categoria"],["⟵ ⟶","título"],["OK","abrir"]])}`,
+c2:()=>`
+  <div style="position:absolute;left:96px;top:56px">${tabs(false)}</div>${clock}
+  <div style="position:absolute;left:96px;top:180px;width:440px">
+    <div style="font-size:28px;color:var(--muted);border:2px solid var(--line);border-radius:12px;padding:14px 22px;margin-bottom:18px">🔍  Buscar filme</div>
+    ${VCATS.slice(0,11).map((c,i)=>`<div style="font-size:30px;font-weight:700;padding:13px 22px;border-radius:12px;display:flex;justify-content:space-between;color:${i==1?"#111":"var(--muted)"};background:${i==1?"var(--text)":"transparent"}">${c}<span style="font-weight:600;opacity:.7">${["3","1.240","812","4.031","2.118","1.506","930","3.877","2.214","1.093","5.602"][i]}</span></div>`).join("")}
+  </div>
+  <div style="position:absolute;left:600px;top:180px;display:flex;flex-wrap:wrap;gap:26px;width:1240px">
+    ${F.slice(0,10).map((f,i)=>P(f[1],226,339,i==0)).join("")}
+  </div>
+  <div style="position:absolute;left:600px;top:925px;font-size:28px;font-weight:700">The Mosquito Bowl <span style="color:var(--muted);font-weight:600">· 2h09 · ★ 7,6</span></div>
+  ${hint([["⟵","categorias"],["OK","abrir"]])}`,
+d1:()=>`
+  <div style="position:absolute;inset:0;background:url(${BACK}) center/cover"></div><div class="fade-r"></div><div class="fade-b"></div>
+  <div style="position:absolute;left:96px;top:250px;width:900px">
+    <div class="kick" style="margin-bottom:14px">Filmes · Lançamento</div>
+    <div style="font-size:84px;font-weight:800;line-height:1;margin-bottom:28px">The Mosquito Bowl</div>
+    <div style="margin-bottom:28px"><span class="pill y">★ 7,6</span><span class="pill">2h09</span><span class="pill">Guerra, Drama</span></div>
+    <div style="font-size:30px;line-height:1.45;color:#d6d6de;margin-bottom:22px">Depois de Pearl Harbor, quatro astros do futebol americano universitário se alistam nos fuzileiros navais e descobrem o poder da amizade e o preço da guerra.</div>
+    <div style="font-size:24px;color:var(--muted);margin-bottom:46px">Com Nicholas Galitzine, Bill Skarsgård, Ray Nicholson</div>
+    <span class="btn on"><span class="tri"></span>Assistir</span><span class="btn">Do início</span>
+  </div>
+  ${hint([["OK","assistir"],["⟵","voltar"]])}`,
+d2:()=>`${clock}
+  <div style="position:absolute;left:96px;top:150px">${P(F[0][1],520,780,false)}</div>
+  <div style="position:absolute;left:700px;top:180px;width:1100px">
+    <div class="kick" style="margin-bottom:14px">Filmes · Lançamento</div>
+    <div style="font-size:80px;font-weight:800;line-height:1;margin-bottom:28px">The Mosquito Bowl</div>
+    <div style="margin-bottom:30px"><span class="pill y">★ 7,6</span><span class="pill">2h09</span><span class="pill">Guerra, Drama</span></div>
+    <div style="font-size:30px;line-height:1.45;color:#d6d6de;margin-bottom:22px">Depois de Pearl Harbor, quatro astros do futebol americano universitário se alistam nos fuzileiros navais e descobrem o poder da amizade e o preço da guerra.</div>
+    <div style="font-size:24px;color:var(--muted);margin-bottom:46px">Com Nicholas Galitzine, Bill Skarsgård, Ray Nicholson, Tom Francis</div>
+    <span class="btn on"><span class="tri"></span>Continuar de 42:10</span><span class="btn">Do início</span>
+    <div style="width:560px;height:8px;background:var(--line);border-radius:4px;margin-top:26px"><div style="width:33%;height:100%;background:var(--zap);border-radius:4px"></div></div>
+  </div>
+  ${hint([["OK","assistir"],["⟵","voltar"]])}`,
+s1:()=>`
+  <div style="position:absolute;right:0;top:0;width:1100px;height:640px;background:url(${img(S[0][1],"w780")}) center 20%/cover"></div><div class="fade-r"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 42%,rgba(14,14,16,0) 62%)"></div>
+  <div style="position:absolute;left:96px;top:110px;width:900px">
+    <div class="kick" style="margin-bottom:14px">Séries · Netflix</div>
+    <div style="font-size:80px;font-weight:800;line-height:1;margin-bottom:24px">Mistérios Sem Solução</div>
+    <div style="margin-bottom:24px"><span class="pill y">★ 8,0</span><span class="pill">4 temporadas</span><span class="pill">Mistério, Crime</span></div>
+    <div style="font-size:30px;line-height:1.45;color:#d6d6de">Acompanhe casos reais de desaparecimentos, assassinatos chocantes e encontros paranormais.</div>
+  </div>
+  <div style="position:absolute;left:96px;top:620px" class="chips">${["Temporada 1","Temporada 2","Temporada 3","Temporada 4"].map((t,i)=>`<div class="chip${i==1?" on":""}">${t}</div>`).join("")}</div>
+  <div style="position:absolute;left:96px;top:730px;display:flex;gap:22px">
+    ${[1,2,3,4,5,6].map(n=>`<div style="width:260px;height:180px;border-radius:16px;background:var(--panel);padding:22px;position:relative;${n==3?"outline:6px solid var(--text);outline-offset:4px":""}">
+      <div style="font-size:24px;color:var(--muted);font-weight:700">EPISÓDIO</div><div style="font-size:64px;font-weight:800">${n}</div>
+      ${n<3?`<div style="position:absolute;left:22px;right:22px;bottom:20px;height:7px;background:var(--line);border-radius:4px"><div style="width:100%;height:100%;background:var(--zap);border-radius:4px"></div></div>`:""}
+      ${n==3?`<div style="position:absolute;left:22px;right:22px;bottom:20px;height:7px;background:var(--line);border-radius:4px"><div style="width:40%;height:100%;background:var(--zap);border-radius:4px"></div></div>`:""}
+    </div>`).join("")}
+  </div>
+  ${hint([["↑","temporada"],["⟵ ⟶","episódio"],["OK","assistir"]])}`,
+s2:()=>`${clock}
+  <div style="position:absolute;left:96px;top:72px;display:flex;gap:36px;align-items:center">
+    ${P(S[0][1],150,225,false)}
+    <div><div class="kick" style="margin-bottom:10px">Séries · Netflix</div><div style="font-size:64px;font-weight:800;line-height:1;margin-bottom:16px">Mistérios Sem Solução</div><span class="pill y">★ 8,0</span><span class="pill">Mistério, Crime</span></div>
+  </div>
+  <div style="position:absolute;left:96px;top:360px;width:420px">
+    ${["Temporada 1","Temporada 2","Temporada 3","Temporada 4"].map((t,i)=>`<div style="font-size:32px;font-weight:700;padding:18px 24px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:${i==1?"#111":"var(--muted)"};background:${i==1?"var(--text)":"transparent"}">${t}<span style="opacity:.7">${[6,6,9,5][i]}</span></div>`).join("")}
+  </div>
+  <div style="position:absolute;left:600px;top:360px;width:1220px">
+    ${[1,2,3,4,5,6].map(n=>`<div style="display:flex;align-items:center;gap:30px;font-size:32px;font-weight:700;padding:16px 26px;border-radius:12px;margin-bottom:8px;background:${n==3?"var(--panel2)":"transparent"};${n==3?"outline:5px solid var(--text)":""}">
+      <span style="color:var(--muted);width:60px">${n}</span><span style="flex:1">Episódio ${n}</span>
+      ${n<3?`<span style="font-size:24px;color:var(--muted)">visto ✓</span>`:n==3?`<span style="width:220px;height:8px;background:var(--line);border-radius:4px"><span style="display:block;width:40%;height:100%;background:var(--zap);border-radius:4px"></span></span>`:""}
+    </div>`).join("")}
+  </div>
+  ${hint([["⟵","temporadas"],["OK","assistir"]])}`
+};
+document.querySelectorAll(".tv").forEach(tv=>{const s=document.createElement("div");s.className="s";s.innerHTML=M[tv.dataset.m]();tv.appendChild(s);});
+function fit(){document.querySelectorAll(".tv").forEach(tv=>{tv.firstElementChild.style.transform=`scale(${tv.clientWidth/1920})`;});}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>

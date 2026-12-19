@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- O Plasma na própria Roku: grade, testes dos links, filmes e séries. Um só, em m.global.plasmaMotor. -->
+<component name="PlasmaMotor" extends="Task">
+  <interface>
+    <field id="pedido" type="assocarray" alwaysNotify="true" />
+    <field id="resposta" type="assocarray" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaMotor.brs" />
+</component>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabral TV · Logos 2</title>
+<style>
+  @font-face { font-family: "NS Black"; src: url("../../fonts/NotoSans-Black.ttf"); font-weight: 900; }
+  :root { --bg: #0E0E10; --card: #18181B; --line: #2A2A30; --txt: #EFEFF1; --mut: #ADADB8; --p: #9146FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070708; color: var(--txt); font: 16px/1.5 system-ui, sans-serif; padding: 40px 16px 80px; }
+  h1 { font: 900 34px "NS Black", sans-serif; margin: 0 auto 6px; max-width: 1240px; }
+  .intro { color: var(--mut); max-width: 1240px; margin: 0 auto 36px; }
+  .opt { max-width: 1240px; margin: 0 auto 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .opt.ref { opacity: .75; }
+  .opt h2 { margin: 0 0 4px; font-size: 22px; }
+  .opt h2 b { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 10px; background: var(--p); color: #fff; margin-right: 10px; font-size: 18px; }
+  .opt.ref h2 b { background: #3A3A42; }
+  .opt p { margin: 0 0 18px; color: var(--mut); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .lbl { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px; }
+  .box { background: var(--bg); border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
+  .tile { width: 360px; height: 270px; padding: 36px; }
+  .head { width: 420px; height: 120px; justify-items: start; padding: 0 28px; }
+  .small { width: 168px; height: 105px; padding: 16px; }
+  .box svg { display: block; width: 100%; height: 100%; }
+  .head { padding: 26px 28px; }
+</style>
+</head>
+<body>
+<h1>Cabral TV · rodada 2</h1>
+<p class="intro">Misturas da C (escrita com pílula) com a D (TV em contorno com play). As duas originais ficam no topo pra comparar. Me diz a letra.</p>
+<div id="list"></div>
+
+<script>
+const OPTS = [
+  { k: "C", ref: true, t: "Original C", d: "cabral com tv na pílula roxa." },
+  { k: "D", ref: true, t: "Original D", d: "TV em contorno com play, escrita ao lado." },
+  { k: "G", t: "TV em contorno + escrita da C", d: "O símbolo da D na frente da escrita cabral com a pílula tv." },
+  { k: "H", t: "Pílula que vira TV", d: "A pílula tv ganha contorno e um pezinho embaixo, virando uma televisão." },
+  { k: "I", t: "TV no lugar do tv", d: "cabral seguido da televisão em contorno com play, sem escrever tv." },
+  { k: "J", t: "tv dentro da tela", d: "cabral e uma televisão em contorno com tv escrito dentro da tela." },
+  { k: "K", t: "Pílula com play", d: "A pílula roxa da C com um play antes do tv." },
+  { k: "L", t: "Contorno empilhado", d: "Televisão em contorno grande em cima, cabral tv embaixo em minúsculas. Bom pro ícone quadrado." },
+  { k: "M", t: "Tela cheia minúscula", d: "Igual à J, mas a tela é roxa preenchida e o tv fica branco." },
+];
+
+const W = "#FFFFFF", P = "#9146FF", PL = "#A970FF";
+let ctx;
+function tw(s, size) { ctx.font = `900 ${size}px "NS Black"`; return ctx.measureText(s).width; }
+function text(s, x, y, size, fill, extra = "") {
+  return `<text x="${x}" y="${y}" font-family="NS Black" font-weight="900" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
+}
+
+// televisão em contorno; caixa w x h, com pé
+function tvOutline(x, y, w, h, stroke, inner) {
+  const sw = h * 0.1, sh = h * 0.8;
+  let s = `<rect x="${x + sw / 2}" y="${y + sw / 2}" width="${w - sw}" height="${sh - sw}" rx="${sh * 0.24}" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`;
+  s += `<line x1="${x + w * 0.33}" y1="${y + h - sw / 2}" x2="${x + w * 0.67}" y2="${y + h - sw / 2}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  if (inner === "play") {
+    const cx = x + w / 2 + sh * 0.04, cy = y + sh / 2, r = sh * 0.2;
+    s += `<path d="M${cx - r * 0.8} ${cy - r}L${cx + r} ${cy}L${cx - r * 0.8} ${cy + r}Z" fill="${W}" stroke="${W}" stroke-width="${sh * 0.07}" stroke-linejoin="round"/>`;
+  }
+  return s;
+}
+function tvFilled(x, y, w, h, fill) {
+  const sw = h * 0.1, sh = h * 0.8;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${sh}" rx="${sh * 0.26}" fill="${fill}"/>
+    <line x1="${x + w * 0.33}" y1="${y + h - sw / 2}" x2="${x + w * 0.67}" y2="${y + h - sw / 2}" stroke="${fill}" stroke-width="${sw}" stroke-linecap="round"/>`;
+}
+function play(cx, cy, r, fill) {
+  return `<path d="M${cx - r * 0.8} ${cy - r}L${cx + r} ${cy}L${cx - r * 0.8} ${cy + r}Z" fill="${fill}" stroke="${fill}" stroke-width="${r * 0.35}" stroke-linejoin="round"/>`;
+}
+
+// cada logo devolve { w, h, svg } numa escala onde a altura da letra é 100
+function logo(k) {
+  const S = 100, base = 100;          // tamanho da fonte e linha de base
+  const cw = tw("cabral", S);
+  const gap = S * 0.22;
+  if (k === "C") {
+    const pw = S * 1.2, ph = S * 0.86, px = cw + gap;
+    return { w: px + pw, h: 112, svg:
+      text("cabral", 0, base, S, W, 'letter-spacing="-1"') +
+      `<rect x="${px}" y="${base - ph * 0.86}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${P}"/>` +
+      text("tv", px + pw / 2, base - ph * 0.14, S * 0.6, W, 'text-anchor="middle"') };
+  }
+  if (k === "D") {
+    const iw = 120, ih = 100, x = iw + gap, ww = tw("Cabral", S), tvw = tw("TV", S);
+    return { w: x + ww + S * 0.2 + tvw, h: 112, svg:
+      tvOutline(0, 8, iw, ih, PL, "play") +
+      text("Cabral", x, base, S, W) + text("TV", x + ww + S * 0.2, base, S, PL) };
+  }
+  if (k === "G") {
+    const iw = 120, ih = 100, x = iw + gap * 1.2;
+    const c = logo("C");
+    return { w: x + c.w, h: 112, svg: tvOutline(0, 8, iw, ih, PL, "play") + `<g transform="translate(${x},0)">${c.svg}</g>` };
+  }
+  if (k === "H") {
+    const pw = S * 1.3, ph = S * 0.8, px = cw + gap, top = base - ph * 0.92;
+    const sw = S * 0.09;
+    return { w: px + pw, h: 128, svg:
+      text("cabral", 0, base, S, W, 'letter-spacing="-1"') +
+      `<rect x="${px + sw / 2}" y="${top}" width="${pw - sw}" height="${ph}" rx="${ph * 0.3}" fill="none" stroke="${PL}" stroke-width="${sw}"/>` +
+      `<line x1="${px + pw * 0.34}" y1="${top + ph + S * 0.17}" x2="${px + pw * 0.66}" y2="${top + ph + S * 0.17}" stroke="${PL}" stroke-width="${sw}" stroke-linecap="round"/>` +
+      text("tv", px + pw / 2, top + ph * 0.76, S * 0.52, W, 'text-anchor="middle"') };
+  }
+  if (k === "I") {
+    const iw = 112, ih = 94, x = cw + gap;
+    return { w: x + iw, h: 112, svg: text("cabral", 0, base, S, W, 'letter-spacing="-1"') + tvOutline(x, 12, iw, ih, PL, "play") };
+  }
+  if (k === "J" || k === "M") {
+    const iw = 132, ih = 104, x = cw + gap, y = 6, sh = ih * 0.8;
+    const tvShape = k === "J" ? tvOutline(x, y, iw, ih, PL) : tvFilled(x, y, iw, ih, P);
+    return { w: x + iw, h: 112, svg: text("cabral", 0, base, S, W, 'letter-spacing="-1"') + tvShape +
+      text("tv", x + iw / 2, y + sh * 0.74, S * 0.5, W, 'text-anchor="middle"') };
+  }
+  if (k === "K") {
+    const pw = S * 1.7, ph = S * 0.86, px = cw + gap, top = base - ph * 0.86;
+    return { w: px + pw, h: 112, svg:
+      text("cabral", 0, base, S, W, 'letter-spacing="-1"') +
+      `<rect x="${px}" y="${top}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${P}"/>` +
+      play(px + ph * 0.55, top + ph / 2, ph * 0.2, W) +
+      text("tv", px + pw * 0.62, base - ph * 0.14, S * 0.6, W, 'text-anchor="middle"') };
+  }
+  if (k === "L") {
+    const c = logo("C"), iw = 260, ih = 216, ix = (c.w - iw) / 2;
+    return { w: c.w, h: ih + 40 + 112, svg: tvOutline(ix, 0, iw, ih, PL, "play") + `<g transform="translate(0,${ih + 40})">${c.svg}</g>` };
+  }
+}
+
+function svgOf(k, pad = 6) {
+  const l = logo(k);
+  return `<svg viewBox="${-pad} ${-pad} ${l.w + pad * 2} ${l.h + pad * 2}" width="${l.w + pad * 2}" height="${l.h + pad * 2}" xmlns="http://www.w3.org/2000/svg">${l.svg}</svg>`;
+}
+
+document.fonts.load('900 40px "NS Black"').then(() => {
+  ctx = document.createElement("canvas").getContext("2d");
+  document.getElementById("list").innerHTML = OPTS.map(o => `
+    <div class="opt${o.ref ? " ref" : ""}">
+      <h2><b>${o.k}</b>${o.t}</h2><p>${o.d}</p>
+      <div class="row">
+        <div><div class="box tile">${svgOf(o.k)}</div><div class="lbl">lista de apps da Roku</div></div>
+        <div><div class="box head">${svgOf(o.k)}</div><div class="lbl">topo do app</div></div>
+        <div><div class="box small">${svgOf(o.k)}</div><div class="lbl">pequeno</div></div>
+      </div>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

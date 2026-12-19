@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Logo do canal num cartão claro; sem logo (ou se a imagem não abrir), monograma colorido. -->
+<component name="PlasmaLogo" extends="Group">
+  <interface>
+    <field id="canal" type="assocarray" onChange="desenhar" />
+    <field id="largura" type="float" value="176" onChange="desenhar" />
+    <field id="altura" type="float" value="124" onChange="desenhar" />
+    <!-- false: sem cartão atrás do logo (quando quem usa já tem fundo claro) -->
+    <field id="cartao" type="boolean" value="true" onChange="desenhar" />
+    <!-- true: logo num quadrado com moldura escura (cartão de canal sobre o fundo da categoria) -->
+    <field id="quadrado" type="boolean" value="false" onChange="desenhar" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaLogo.brs" />
+  <children>
+    <Poster id="bg" uri="libpkg:/images/ui/rr12.9.png" />
+    <Rectangle id="miolo" visible="false" />
+    <Group id="corte">
+      <Poster id="img" loadDisplayMode="scaleToFit" />
+    </Group>
+    <Label id="sigla" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" />
+    <Poster id="cantos" uri="libpkg:/images/ui/cantos15.9.png" blendColor="0x0B0B0CFF" visible="false" />
+  </children>
+</component>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Player de filmes e episódios (design/plasma-player.html: pausa da P3, botão Episódios da
+     C3, próximo episódio da P4).
+     Tocando: OK mostra a linha de progresso com os tempos; esquerda/direita voltam e avançam
+     10 s (ff/rew 60 s). Pausado: título grande com a sinopse e os botões Continuar e Episódios;
+     para baixo vai para a barra, onde esquerda/direita andam no vídeo.
+     item = { url, onde, t: "f"|"e", id, titulo, total, nome, sub, sinopse,
+              [serie, temp, ep, temporadas, ti, ei] }. -->
+<component name="PlasmaPlayer" extends="Group">
+  <interface>
+    <field id="item" type="assocarray" onChange="onItem" />
+    <field id="fechado" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaPlayer.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x000000FF" />
+    <Video id="video" width="1920" height="1080" enableUI="false" />
+
+    <!-- carregando: as três células da marca pulsando -->
+    <Group id="loading" visible="false">
+      <Poster id="celR" uri="libpkg:/images/plasma/cel-r.png" width="77" height="161" translation="[888,460]" />
+      <Poster id="celG" uri="libpkg:/images/plasma/cel-g.png" width="77" height="161" translation="[923,460]" />
+      <Poster id="celB" uri="libpkg:/images/plasma/cel-b.png" width="77" height="161" translation="[958,460]" />
+      <Animation id="pulsoR" duration="1.2" repeat="true" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celR.opacity" />
+      </Animation>
+      <Animation id="pulsoG" duration="1.2" repeat="true" delay="0.2" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celG.opacity" />
+      </Animation>
+      <Animation id="pulsoB" duration="1.2" repeat="true" delay="0.4" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celB.opacity" />
+      </Animation>
+    </Group>
+
+    <!-- véu da pausa e da lista de episódios -->
+    <Rectangle id="veu" width="1920" height="1080" color="0x000000FF" opacity="0" />
+
+    <!-- barra: só a linha e os tempos -->
+    <Group id="bar" visible="false">
+      <Poster uri="libpkg:/images/ui/grad_bottom.png" blendColor="0xC9C9C0FF" translation="[0,760]" width="1920" height="320" />
+      <Poster id="trilho" uri="libpkg:/images/ui/barra8.9.png" blendColor="0xFFFFFF40" translation="[96,960]" width="1728" height="8" />
+      <Poster id="fill" uri="libpkg:/images/ui/barra8.9.png" blendColor="0x0A84FFFF" translation="[96,960]" width="0" height="8" />
+      <Poster id="knobRing" uri="libpkg:/images/ui/pill.9.png" blendColor="0x0A84FFFF" translation="[96,950]" width="36" height="36" visible="false" />
+      <Poster id="knob" uri="libpkg:/images/ui/pill.9.png" blendColor="0xFFFFFFFF" translation="[96,952]" width="24" height="24" />
+      <Label id="timeNow" translation="[96,986]" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="28" /></Label>
+      <Label id="timeLeft" translation="[1424,986]" width="400" horizAlign="right" color="0x9A9AA4FF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="28" /></Label>
+      <Label id="clock" translation="[1524,40]" width="300" horizAlign="right" color="0xFFFFFFFF"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+    </Group>
+
+    <!-- pausa (P3 com os botões da C3) -->
+    <Group id="pausa" visible="false" translation="[96,0]">
+      <Label id="pKick" text="VOCÊ ESTÁ ASSISTINDO" color="0xADADB8FF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      <Label id="pTitulo" width="1500" wrap="true" maxLines="2" lineSpacing="-16" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="104" /></Label>
+      <Label id="pSub" width="1500" color="0xFFFFFFFF"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+      <Label id="pSin" width="1040" wrap="true" maxLines="3" lineSpacing="6" color="0xD0D0D6FF"><Font role="font" uri="font:SystemFontFile" size="28" /></Label>
+      <Group id="pBtns" />
+    </Group>
+
+    <!-- lista de episódios (C3) -->
+    <Group id="eps" visible="false">
+      <Label id="eSerie" translation="[96,70]" color="0xADADB8FF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      <Group id="eTemps" translation="[96,116]" />
+      <Group id="eRow" translation="[0,230]" />
+      <Rectangle translation="[96,600]" width="1728" height="2" color="0xFFFFFF1A" />
+      <Label id="eKick" translation="[96,640]" color="0x9A9AA4FF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      <Label id="eTitulo" translation="[96,676]" width="1700" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="56" /></Label>
+      <Label id="eSin" translation="[96,756]" width="1200" wrap="true" maxLines="3" lineSpacing="6" color="0xD0D0D6FF"><Font role="font" uri="font:SystemFontFile" size="28" /></Label>
+    </Group>
+
+    <PlasmaAviso id="msg" visible="false" modo="erro" cor="0x0A84FFFF" etiqueta="Esse vídeo não abriu" titulo="Não deu para abrir" />
+
+    <!-- próximo episódio (P4): nos últimos segundos -->
+    <Group id="next" visible="false">
+      <Poster uri="libpkg:/images/ui/grad_bottom.png" blendColor="0xC9C9C0FF" translation="[0,560]" width="1920" height="520" />
+      <Label id="nKick" translation="[96,770]" color="0xADADB8FF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      <Label id="nTitulo" translation="[96,806]" width="1180" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="56" /></Label>
+      <Group id="nBtns" translation="[96,900]" />
+      <Group id="nCard" translation="[1340,700]" />
+    </Group>
+
+    <Timer id="saveTimer" duration="15" repeat="true" />
+    <Timer id="hideTimer" duration="4" />
+    <Timer id="seekTimer" duration="0.7" />
+    <Timer id="travaTimer" duration="40" />
+  </children>
+</component>

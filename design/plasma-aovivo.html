@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Ao vivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Ao vivo</h1>
+  <p class="lead">Duas partes: o aviso que aparece ao trocar de canal (por cima do vídeo) e o guia que abre com OK. A imagem atrás faz o papel do vídeo. Tudo com a identidade nova: fundo da categoria, logo na moldura escura, Space Grotesk e foco azul.</p>
+  <h2 style="font-family:var(--tit);font-size:30px;margin:48px 0 0">Aviso de canal (escolhido: P1)</h2>
+  <div id="osd"></div>
+  <h2 style="font-family:var(--tit);font-size:30px;margin:64px 0 0">Guia, rodada 2</h2>
+  <div id="guia"></div>
+</div>
+<script>
+var IMG = "https://image.tmdb.org/t/p/";
+var hero = { bd: IMG + "w1280/j9AqsMJxuq7NEYJX4Q1vSfKb5CG.jpg", nome: "A Justiceira", tipo: "Série", nota: "8,0", ano: "2026", gen: "Drama, Ação, Mistério",
+  syn: "Uma assassina de aluguel a serviço de uma organização secreta retorna após uma licença-maternidade de três anos. Seu marido jornalista fica cada vez mais desconfiado." };
+var hero2 = { bd: IMG + "w1280/e7SHsekFWjI57IsXKvbG6METSPp.jpg", nome: "190: O Assassino Ligou?" };
+var cont = [["w780/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg","Operação Fronteira","T1:E3",60],["w780/yA6tnlZpulCsWgq4jq5yEk0qLZk.jpg","Rumo ao Desconhecido","T2:E1",25],["w780/fypGcrQCyb9vQ7L8AM6PHCjQSBC.jpg","O Espetacular Homem-Aranha","T1:E7",80],["w780/6Vtd3EMdOuoT3GIUKDbkDzSFp0Q.jpg","Zatima","T3:E2",40],["w780/jHXCvrLya8G7U4P2pH0tsFjVSZi.jpg","Taste the Nation","T1:E1",10],["w780/LdcSeybOK0xoWTkDjyy1P49KvA.jpg","The Oval","T4:E9",55]];
+var caps = ["wp3RtMCFryYxhGzjoUneribSlN0","6T3460J6bt2yvycBeVxAaUBv91E","n5kJfZs3dvudnNxdynXNiq3AfVF","A49jkFKNWCzP2jooJDEnORRFUe9","1itqTin2l94KcsVQ0K4sYdawWtu","ctC2sVTloVKVU3To9E0VmkeC4aO","4hRKYx0GLW5uKjCZ4z1eOvRX51U","zXHXNOoFlLgXMOXBz7r8fCZCBXC","yIdcqN6o9Fa75IoecrqGbDxzEz0","mTVR33Bz1eaCfsdYeRDZvU9vnoW"].map(function (c) { return IMG + "w342/" + c + ".jpg" });
+var canais = [["GLOBO", 101], ["SBT", 102], ["RECORD", 103], ["BAND", 104], ["CNN", 201], ["SPORTV", 301]];
+
+function cel(h) { h = h || 36; var w = h * 0.28; return '<span class="cel" style="gap:' + (w * 0.5) + 'px">' + [0, 1, 2].map(function () { return '<i style="width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px"></i>' }).join('') + '</span>' }
+function logo(sz) { sz = sz || 44; return '<span class="logo" style="font-size:' + sz + 'px;gap:' + (sz * 0.36) + 'px">' + cel(sz * 0.8) + 'plasma</span>' }
+function largos(n, foco, x) { return cont.slice(0, n).map(function (c, i) { return '<div class="lar' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + IMG + c[0] + ')"><div class="t">' + c[1] + '</div><div class="pg"><b style="width:' + c[3] + '%"></b></div></div>' }).join('') }
+function capas(n, foco, de) { return caps.slice(de || 0, (de || 0) + n).map(function (u, i) { return '<div class="cap' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + u + ')"></div>' }).join('') }
+function canaisH(n, foco) { return canais.slice(0, n).map(function (c, i) { return '<div class="canal' + (foco && i === 0 ? ' ' + foco : '') + '">' + c[0] + '<span class="vivo">AO VIVO</span><span class="num">' + c[1] + '</span></div>' }).join('') }
+function botoes(focoPrimeiro) { return '<span class="btn' + (focoPrimeiro ? ' on' : '') + '"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span>' }
+function metaH() { return '<div class="meta"><span class="n">Nota ' + hero.nota + '</span><span>' + hero.ano + '</span><span>1 temporada</span><span>' + hero.gen + '</span><span class="sel">DUB</span><span class="sel">LEG</span></div>' }
+
+
+
+var L = "file:///tmp/claude-1000/s/376664904502/scratchpad/logos/", F = "../images/canais/";
+var VID = "https://image.tmdb.org/t/p/w1280/xLJvgWNd56QLsucR8AbILzabSpr.jpg";
+var CAT = { geral: ["Geral", "#8E9BB0"], noticias: ["Notícias", "#FF3B30"], esportes: ["Esportes", "#34C759"], infantil: ["Infantil", "#FFCC00"], filmes: ["Filmes e Séries", "#0A84FF"], variedades: ["Variedades", "#FF9500"], musica: ["Música", "#FF2D78"], educacao: ["Educação", "#30C0D8"], religiao: ["Religião", "#AF52DE"] };
+var ch = [["globo", 228, "Globo Minas HD", "geral"], ["sbt", 229, "SBT SP HD", "geral"], ["record", 230, "Record SP HD", "geral"], ["band", 231, "Band SP HD", "geral"], ["redetv", 232, "RedeTV FHD", "geral"], ["bandnews", 312, "Band News FHD", "noticias"], ["cnnbrasil", 313, "CNN Brasil HD", "noticias"], ["espn", 401, "ESPN HD", "esportes"], ["cartoonnetwork", 520, "Cartoon Network", "infantil"], ["telecineaction", 611, "Telecine Action", "filmes"], ["multishow", 705, "Multishow FHD", "variedades"], ["discoverychannel", 803, "Discovery", "educacao"]];
+var anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px #0A84FF;";
+function sq(n, t, extra) { return '<div style="position:absolute;' + extra + 'width:' + t + 'px;height:' + t + 'px;border-radius:' + Math.round(t * .12) + 'px;background:#0B0B0C;box-shadow:0 8px 24px rgba(0,0,0,.5)"><div style="position:absolute;inset:' + Math.max(3, Math.round(t * .05)) + 'px;border-radius:' + Math.round(t * .08) + 'px;overflow:hidden;background:url(' + L + n + '.png) center/112% auto no-repeat #0B0F11"></div></div>' }
+function tv(h) { return '<div class="tv"><div class="s">' + h + '</div></div>' }
+function A(st, inner) { return '<div class="a" style="' + st + '">' + (inner || '') + '</div>' }
+function video(st) { return A('background:url(' + VID + ') center/cover;' + (st || 'left:0;top:0;width:1920px;height:1080px')) }
+function ponto(c) { return '<i style="width:12px;height:12px;border-radius:6px;background:' + (c || '#FF3B30') + ';display:inline-block;margin-right:10px"></i>' }
+var c0 = ch[5];
+var rel = A('left:1700px;top:40px;width:124px;text-align:right;font-size:30px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.8)', '17:31');
+var cat0 = CAT[c0[3]];
+var vizinhos = [[310, "Record News", "bandnews", "noticias"], [311, "Jovem Pan News", "cnnbrasil", "noticias"], [312, "Band News FHD", "bandnews", "noticias"], [313, "CNN Brasil HD", "cnnbrasil", "noticias"], [314, "GloboNews HD", "bandnews", "noticias"]];
+var viz7 = [[309, "SBT News", "bandnews", "noticias"]].concat(vizinhos).concat([[315, "BBC News", "cnnbrasil", "noticias"]]);
+function atual(c, x, y, w, hh, t, big) {
+  return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + hh + 'px;border-radius:18px;overflow:hidden;background:rgba(22,24,27,.88)', '<div style="position:absolute;inset:0;background:transparent"></div>') + sq(c[2], t, 'left:' + (x + (hh - t) / 2) + 'px;top:' + (y + (hh - t) / 2) + 'px;') + A('left:' + (x + hh) + 'px;top:' + (y + hh / 2 - (big ? 62 : 48)) + 'px;font-size:' + (big ? 18 : 16) + 'px;font-weight:800;letter-spacing:1.5px;display:flex;gap:14px;white-space:nowrap', '<span style="display:flex;align-items:center">' + ponto() + 'AO VIVO</span><span style="color:' + CAT[c[3]][1] + '">' + CAT[c[3]][0].toUpperCase() + '</span>') + A('left:' + (x + hh) + 'px;top:' + (y + hh / 2 - (big ? 30 : 22)) + 'px;font-family:var(--tit);font-size:' + (big ? 48 : 38) + 'px;font-weight:700;white-space:nowrap', '<span style="color:#c9c9cf">' + c[0] + '</span>  ' + c[1]);
+}
+function mini(c, x, y, op, t, tam) { t = t || 56; tam = tam || 28; return A('left:' + x + 'px;top:' + y + 'px;opacity:' + op + ';display:flex;align-items:center;gap:18px;white-space:nowrap', '<div style="position:relative;width:' + t + 'px;height:' + t + 'px">' + sq(c[2], t, 'left:0;top:0;') + '</div><span style="font-family:var(--tit);font-size:' + tam + 'px;font-weight:700;color:#9A9AA4">' + c[0] + '</span><span style="font-size:' + tam + 'px;font-weight:700">' + c[1] + '</span>') }
+var P = viz7[2], C = viz7[3], N = viz7[4];
+function seta(up, cor) { return '<span style="display:inline-block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;' + (up ? 'border-bottom' : 'border-top') + ':10px solid ' + (cor || '#9A9AA4') + ';margin-right:10px;vertical-align:middle"></span>' }
+function kick(c, tam) { return '<span style="display:inline-flex;align-items:center;font-size:' + (tam || 18) + 'px;font-weight:800;letter-spacing:1.5px;gap:14px;white-space:nowrap"><span style="display:flex;align-items:center">' + ponto() + 'AO VIVO</span><span style="color:' + CAT[c[3]][1] + '">' + CAT[c[3]][0].toUpperCase() + '</span></span>' }
+function nomeG(c, tam, cor) { return '<span style="font-family:var(--tit);font-size:' + tam + 'px;font-weight:700;white-space:nowrap"><span style="color:' + (cor || '#9A9AA4') + '">' + c[0] + '</span>  ' + c[1] + '</span>' }
+var degr = A('left:0;top:640px;width:1920px;height:440px;background:linear-gradient(0deg,rgba(11,11,12,.95) 30%,transparent)');
+var OSD = [
+ ["P1", "Título solto, como no início", "Sem cartão: o canal atual escrito grande sobre o degradê, no mesmo estilo do título do destaque da tela inicial (etiqueta, nome em Space Grotesk, dados). O anterior e o próximo viram uma linha discreta embaixo.",
+  video() + degr + sq(C[2], 120, 'left:96px;top:806px;') + A('left:246px;top:812px', kick(C)) + A('left:246px;top:846px', nomeG(C, 64)) + A('left:96px;top:968px;font-size:22px;font-weight:700;color:#9A9AA4;white-space:nowrap', seta(false) + P[0] + '  ' + P[1] + '<span style="display:inline-block;width:48px"></span>' + seta(true) + N[0] + '  ' + N[1]) + rel],
+];
+// guia
+function chips(estilo) {
+  var nomes = ["Todos", "Geral", "Notícias", "Esportes", "Infantil", "Filmes e Séries", "Variedades", "Música", "Educação"], ks = [null, "geral", "noticias", "esportes", "infantil", "filmes", "variedades", "musica", "educacao"];
+  var x = 96, h = '';
+  nomes.forEach(function (n, i) {
+    var w = n.length * 13 + 34, at = i === 2;
+    if (estilo === "traco") { h += A('left:' + x + 'px;top:52px;font-size:26px;font-weight:700;color:' + (at ? '#fff' : 'rgba(255,255,255,.6)'), n) + (at ? A('left:' + x + 'px;top:94px;width:' + (w - 34) + 'px;height:6px;border-radius:3px;background:#0A84FF') : ''); x += w + 6; }
+    else { h += A('left:' + x + 'px;top:48px;height:48px;padding:0 20px;border-radius:24px;display:flex;align-items:center;font-size:22px;font-weight:700;' + (at ? 'background:#fff;color:#111' : 'background:rgba(255,255,255,.08);color:#c9c9cf'), (ks[i] && estilo === "cor" ? ponto(CAT[ks[i]][1]) : '') + n); x += w + 40; }
+  });
+  return h;
+}
+var lista = ch.slice(5, 7).concat([["bandnews", 314, "GloboNews HD", "noticias"], ["cnnbrasil", 315, "Jovem Pan News", "noticias"], ["bandnews", 316, "Record News", "noticias"], ["cnnbrasil", 317, "BBC News", "noticias"], ["bandnews", 318, "SBT News", "noticias"]]);
+function linhasLista(foc) {
+  var h = '';
+  lista.forEach(function (c, i) {
+    var y = 160 + i * 112, f = i === foc;
+    h += A('left:96px;top:' + y + 'px;width:1000px;height:96px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.08);' + anelF : ''), sq(c[0], 76, 'left:12px;top:10px;') + '<div style="position:absolute;left:112px;top:18px;font-family:var(--tit);font-size:24px;font-weight:700;color:#9A9AA4">' + c[1] + '</div><div style="position:absolute;left:186px;top:16px;font-size:30px;font-weight:700">' + c[2] + '</div><div style="position:absolute;left:186px;top:56px;font-size:17px;font-weight:800;letter-spacing:1.5px;color:' + CAT[c[3]][1] + '">' + CAT[c[3]][0].toUpperCase() + '</div>' + (i === 0 ? '<div style="position:absolute;right:24px;top:34px;font-size:18px;font-weight:800;color:#FF3B30;display:flex;align-items:center">' + ponto() + 'NO AR</div>' : ''));
+  });
+  return h;
+}
+function noAr(x, y, w) {
+  var hh = Math.round(w * 9 / 16), c = lista[2];
+  return A('left:' + x + 'px;top:' + (y - 34) + 'px;font-size:20px;font-weight:800;letter-spacing:1.5px;color:#9A9AA4', 'NO AR AGORA') + video('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + hh + 'px;border-radius:14px') + A('left:' + x + 'px;top:' + (y + hh + 20) + 'px;font-size:24px;font-weight:700', '312  Band News FHD');
+}
+var CATS = [["Todos", null], ["Geral", "geral"], ["Notícias", "noticias"], ["Esportes", "esportes"], ["Infantil", "infantil"], ["Filmes e Séries", "filmes"], ["Variedades", "variedades"], ["Música", "musica"], ["Educação", "educacao"]];
+var LST = [["bandnews", 312, "Band News FHD", "noticias", "FHD"], ["cnnbrasil", 313, "CNN Brasil HD", "noticias", "HD"], ["bandnews", 314, "GloboNews HD", "noticias", "HD"], ["cnnbrasil", 315, "Jovem Pan News", "noticias", ""], ["bandnews", 316, "Record News", "noticias", "HD"], ["cnnbrasil", 317, "BBC News", "noticias", ""], ["bandnews", 318, "SBT News", "noticias", "FHD"], ["cnnbrasil", 319, "Bloomberg", "noticias", ""]];
+var FOC = 2;
+function abas(y, x0) { var x = x0 || 96, h = ''; CATS.forEach(function (c, i) { var w = c[0].length * 14 + 10, at = i === 2; h += A('left:' + x + 'px;top:' + y + 'px;font-size:26px;font-weight:700;white-space:nowrap;color:' + (at ? '#fff' : 'rgba(255,255,255,.55)'), c[0]) + (at ? A('left:' + x + 'px;top:' + (y + 42) + 'px;width:' + (w - 10) + 'px;height:6px;border-radius:3px;background:#0A84FF') : ''); x += w + 34; }); return h }
+function linha(c, x, y, w, f, tocando, alt) { alt = alt || 92; var t = alt - 20; return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + alt + 'px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.08);' + anelF : ''), sq(c[0], t, 'left:10px;top:10px;') + '<div style="position:absolute;left:' + (t + 30) + 'px;top:' + (alt / 2 - 18) + 'px;width:80px;font-family:var(--tit);font-size:28px;font-weight:700;color:#9A9AA4">' + c[1] + '</div><div style="position:absolute;left:' + (t + 110) + 'px;top:' + (alt / 2 - 19) + 'px;right:150px;font-size:28px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c[2] + '</div>' + (tocando ? '<div style="position:absolute;right:22px;top:' + (alt / 2 - 11) + 'px;font-size:18px;font-weight:800;letter-spacing:1px;color:#FF3B30;display:flex;align-items:center">' + ponto() + 'NO AR</div>' : (c[4] ? '<div style="position:absolute;right:22px;top:' + (alt / 2 - 12) + 'px;font-size:18px;font-weight:700;color:#9A9AA4">' + c[4] + '</div>' : ''))) }
+function info(c, x, y, w) { return sq(c[0], 120, 'left:' + x + 'px;top:' + y + 'px;') + A('left:' + (x + 146) + 'px;top:' + (y + 4) + 'px', kick(c)) + A('left:' + (x + 146) + 'px;top:' + (y + 36) + 'px;width:' + (w - 146) + 'px;font-family:var(--tit);font-size:40px;font-weight:700;line-height:1.1', '<span style="color:#9A9AA4">' + c[1] + '</span>  ' + c[2]) + A('left:' + (x + 146) + 'px;top:' + (y + 92) + 'px;font-size:20px;color:#9A9AA4', 'OK para assistir') }
+var fundoG = A('left:0;top:0;width:1920px;height:1080px;background:#0B0B0C');
+var GUIA = [
+ ["G2", "Lista com prévia", "Abas com o traço azul, como o menu do início. Lista com logo na moldura, número em Space Grotesk e nome; foco com o anel azul; o canal tocando marcado com NO AR. À direita, o vídeo e os dados do canal em foco, sem fundo de pixels.",
+  fundoG + abas(52) + (function () { var h = ''; LST.forEach(function (c, i) { h += linha(c, 96, 150 + i * 104, 1000, i === FOC, i === 0) }); return h })() + A('left:1180px;top:150px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:#9A9AA4', 'NO AR AGORA') + video('left:1180px;top:186px;width:644px;height:362px;border-radius:14px') + A('left:1180px;top:566px;font-size:24px;font-weight:700', '312  Band News FHD') + A('left:1180px;top:630px;width:644px;height:2px;background:rgba(255,255,255,.1)') + info(LST[FOC], 1180, 668, 644) + rel.replace('17:31', '17:31')],
+ ["G4", "Painel sobre o vídeo", "O vídeo continua em tela cheia; o guia é um painel escuro à esquerda, por cima dele. Abas em cima do painel e a lista embaixo. Não precisa de prévia: o próprio vídeo atrás é o canal no ar.",
+  video() + A('left:0;top:0;width:900px;height:1080px;background:linear-gradient(90deg,rgba(11,11,12,.96) 70%,rgba(11,11,12,.6) 90%,transparent)') + (function () { var h = '', x = 96; CATS.slice(0, 5).forEach(function (c, i) { var w = c[0].length * 14 + 10, at = i === 2; h += A('left:' + x + 'px;top:60px;font-size:24px;font-weight:700;color:' + (at ? '#fff' : 'rgba(255,255,255,.55)'), c[0]) + (at ? A('left:' + x + 'px;top:100px;width:' + (w - 10) + 'px;height:6px;border-radius:3px;background:#0A84FF') : ''); x += w + 28; }); return h + A('left:' + x + 'px;top:60px;font-size:24px;font-weight:700;color:rgba(255,255,255,.35)', '›') })() + (function () { var h = ''; LST.forEach(function (c, i) { h += linha(c, 72, 150 + i * 104, 720, i === FOC, i === 0) }); return h })() + rel],
+ ["G5", "Categorias na lateral", "Três colunas: as categorias numa coluna à esquerda (com a cor de cada uma), a lista de canais no meio e o vídeo com os dados à direita. Esquerda/direita muda de coluna, como nos menus de ajustes.",
+  fundoG + (function () { var h = ''; CATS.forEach(function (c, i) { var at = i === 2; h += A('left:72px;top:' + (130 + i * 78) + 'px;width:300px;height:60px;border-radius:12px;' + (at ? 'background:rgba(255,255,255,.08);' : ''), '<div style="position:absolute;left:20px;top:16px;font-size:24px;font-weight:700;display:flex;align-items:center;color:' + (at ? '#fff' : 'rgba(255,255,255,.6)') + '">' + (c[1] ? ponto(CAT[c[1]][1]) : '<i style="width:12px;height:12px;display:inline-block;margin-right:10px"></i>') + c[0] + '</div>') }); return h })() + A('left:72px;top:60px;font-family:var(--tit);font-size:32px;font-weight:700', 'Ao vivo') + A('left:400px;top:120px;width:2px;height:880px;background:rgba(255,255,255,.08)') + (function () { var h = ''; LST.forEach(function (c, i) { h += linha(c, 430, 120 + i * 104, 720, i === FOC, i === 0) }); return h })() + video('left:1210px;top:120px;width:614px;height:345px;border-radius:14px') + A('left:1210px;top:480px;font-size:22px;font-weight:700', '312  Band News FHD') + info(LST[FOC], 1210, 560, 614)],
+ ["G6", "Grade de logos", "Abas em cima e os canais numa grade de quadrados com o logo, número e nome embaixo (como apps). Vê mais canais de uma vez; o vídeo fica pequeno no canto de cima.",
+  fundoG + abas(52) + video('left:1440px;top:124px;width:384px;height:216px;border-radius:12px') + (function () { var h = ''; for (var i = 0; i < 12; i++) { var c = LST[i % 8], col = i % 6, lin = Math.floor(i / 6), x = 96 + col * 290, y = 380 + lin * 330, f = i === FOC; h += A('left:' + (x - (f ? 8 : 0)) + 'px;top:' + (y - (f ? 8 : 0)) + 'px;width:' + (f ? 236 : 220) + 'px;height:' + (f ? 236 : 220) + 'px;border-radius:24px;' + (f ? anelF : ''), sq(c[0], f ? 236 : 220, 'left:0;top:0;')) + A('left:' + x + 'px;top:' + (y + 240) + 'px;width:240px;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (f ? '' : 'color:#c9c9cf'), '<span style="font-family:var(--tit);color:#9A9AA4">' + c[1] + '</span>  ' + c[2]) } return h })()]
+];
+var h1 = '', h2 = '';
+OSD.forEach(function (o) { h1 += '<section class="op"><h2><span' + (o[1] === "Hoje" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + tv(o[3]) + '</section>' });
+GUIA.forEach(function (o) { h2 += '<section class="op"><h2><span' + (o[1] === "Hoje" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + tv(o[3]) + '</section>' });
+document.getElementById("osd").innerHTML = h1; document.getElementById("guia").innerHTML = h2;
+document.querySelector("h1").insertAdjacentHTML("afterbegin", cel(30));
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

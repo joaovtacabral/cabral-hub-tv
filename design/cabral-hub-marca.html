@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabral Hub, marca</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B0B0C;color:#fff;font-family:Inter,sans-serif;padding:48px 50px 80px}
+h1{font-family:'Space Grotesk';font-size:40px;letter-spacing:-1px}
+.lead{color:#B8B8C0;font-size:16px;line-height:1.55;max-width:900px;margin-top:10px}
+.op{margin-top:60px}
+.op h2{font-family:'Space Grotesk';font-size:24px;display:flex;align-items:center;gap:12px}
+.op h2 span{background:#fff;color:#0B0B0C;font-size:15px;font-weight:800;padding:3px 10px;border-radius:6px}
+.op p{color:#B8B8C0;font-size:16px;margin:8px 0 16px;max-width:1000px;line-height:1.5}
+.par{display:grid;grid-template-columns:740px 300px 400px;gap:20px;align-items:start}
+.rot{font-size:12px;font-weight:800;letter-spacing:1.2px;color:#8A8A94;margin-bottom:8px}
+.tv{position:relative;overflow:hidden;border-radius:14px;border:1px solid #22222A;background:#0B0B0C}
+.tv .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.A{position:absolute}
+.N{font-family:'Space Grotesk';font-weight:700;line-height:1;color:#fff}
+</style>
+</head>
+<body>
+<h1>Cabral Hub, marca</h1>
+<p class="lead">Rebranding de Cabral TV para Cabral Hub. Cada opção aparece no canto do hub, no ícone da tela inicial da Roku e na abertura. As cores dos apps (azul do Plasma, roxo da Twitch, âmbar do Tubo, amarelo do Combo) entram em algumas como sinal de que o hub junta tudo.</p>
+<div id="ops"></div>
+<script>
+var AP = ["#0A84FF", "#9146FF", "#E8A33C", "#FFD60A"];
+function N(sz, t, ls, extra) { return '<span class="N" style="font-size:' + sz + 'px;letter-spacing:' + (ls == null ? -sz * .035 : ls) + 'px;' + (extra || '') + '">' + t + '</span>' }
+function row(sz, a, b, gap) { return '<span style="display:inline-flex;align-items:center;gap:' + (gap == null ? sz * .25 : gap) + 'px">' + a + b + '</span>' }
+
+// cada marca recebe o tamanho da fonte e devolve o html
+var M = {
+  pill: function (sz) { return row(sz, N(sz, 'cabral'), '<span style="display:inline-flex;align-items:center;height:' + sz * 1.02 + 'px;padding:0 ' + sz * .32 + 'px;border-radius:' + sz * .51 + 'px;background:#8B5CF6;font-family:Space Grotesk;font-weight:700;font-size:' + sz * .66 + 'px;letter-spacing:' + (-sz * .01) + 'px">hub</span>', sz * .18) },
+  grade: function (sz) { var q = sz * .34, g = sz * .1; var c = AP.map(function (x) { return '<i style="display:block;width:' + q + 'px;height:' + q + 'px;border-radius:' + q * .3 + 'px;background:' + x + '"></i>' }).join(''); return row(sz, '<span style="display:grid;grid-template-columns:' + q + 'px ' + q + 'px;gap:' + g + 'px">' + c + '</span>', N(sz, 'cabral <span style="color:#8A8A94;font-weight:500">hub</span>'), sz * .3) },
+  barras: function (sz) { var h = sz * .78, w = sz * .16, g = sz * .07; var c = AP.map(function (x) { return '<i style="display:block;width:' + w + 'px;height:' + h + 'px;border-radius:' + w / 2 + 'px;background:' + x + '"></i>' }).join(''); return row(sz, '<span style="display:inline-flex;gap:' + g + 'px">' + c + '</span>', N(sz, 'cabral hub'), sz * .28) },
+  mono: function (sz) { var s = sz * 1.15; return row(sz, '<span style="width:' + s + 'px;height:' + s + 'px;border-radius:' + s * .28 + 'px;background:#fff;color:#0B0B0C;display:flex;align-items:center;justify-content:center;font-family:Space Grotesk;font-weight:700;font-size:' + sz * .74 + 'px;letter-spacing:' + (-sz * .06) + 'px">ch</span>', N(sz, 'cabral hub'), sz * .3) },
+  nos: function (sz) { var s = sz * 1.1, r = s * .16; var p = [[.5, .5, 1.25], [.12, .12, 1], [.88, .12, 1], [.12, .88, 1], [.88, .88, 1]]; var cor = ['#fff'].concat(AP); var lin = ''; for (var i = 1; i < 5; i++) lin += '<line x1="50" y1="50" x2="' + p[i][0] * 100 + '" y2="' + p[i][1] * 100 + '" stroke="#55555F" stroke-width="7"/>'; var d = p.map(function (q, i) { return '<circle cx="' + q[0] * 100 + '" cy="' + q[1] * 100 + '" r="' + 12 * q[2] + '" fill="' + cor[i] + '"/>' }).join(''); return row(sz, '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100">' + lin + d + '</svg>', N(sz, 'cabral hub'), sz * .3) },
+  empilhado: function (sz) { return '<span style="display:inline-flex;flex-direction:column;gap:' + sz * .12 + 'px">' + N(sz, 'cabral') + '<span style="display:flex;align-items:center;gap:' + sz * .14 + 'px">' + AP.map(function (x) { return '<i style="display:block;width:' + sz * .3 + 'px;height:' + sz * .1 + 'px;border-radius:' + sz * .05 + 'px;background:' + x + '"></i>' }).join('') + '<span style="font-family:Inter;font-weight:800;font-size:' + sz * .3 + 'px;letter-spacing:' + sz * .12 + 'px;color:#B8B8C0;margin-left:' + sz * .06 + 'px">HUB</span></span></span>' }
+};
+var OPS = [
+  ["M1", "Pílula", "Mantém a cara do Cabral TV: o nome e uma pílula, agora com \"hub\" no lugar do ▶TV. A troca mais leve.", 'pill'],
+  ["M2", "Grade de apps", "Quatro quadradinhos nas cores dos apps, como uma tela de apps em miniatura. \"hub\" em cinza para o nome pesar.", 'grade'],
+  ["M3", "Barras do Plasma", "As barras do Plasma, agora quatro e nas cores dos apps. Deixa o hub e o Plasma da mesma família.", 'barras'],
+  ["M4", "Monograma", "Um quadrado branco com \"ch\", que funciona sozinho em tamanho pequeno, e o nome ao lado.", 'mono'],
+  ["M5", "Conexões", "Um ponto no centro ligado a quatro pontos nas cores dos apps: o hub no meio, os apps em volta.", 'nos'],
+  ["M6", "Empilhado", "\"cabral\" grande e embaixo uma linha com as cores dos apps e HUB espaçado. Mais editorial.", 'empilhado']
+];
+var FUNDO = "radial-gradient(45% 70% at 78% 40%,rgba(139,92,246,.35),transparent 65%),radial-gradient(35% 55% at 25% 80%,rgba(10,132,255,.28),transparent 60%),linear-gradient(180deg,#141418,#0B0B0C)";
+function tv(w, h, iw, ih, inner) { var s = w / iw; return '<div class="tv" style="width:' + w + 'px;height:' + h + 'px"><div class="in" style="width:' + iw + 'px;height:' + ih + 'px;transform:scale(' + s + ')">' + inner + '</div></div>' }
+function hub(k) {
+  // print do hub V4 na TV, com o logo antigo coberto
+  return '<img class="A" src="hub-ref/v4-plasma.jpg" style="left:0;top:0;width:1920px;height:1080px"><div class="A" style="left:0;top:0;width:700px;height:150px;background:#0B0B0C"></div>' +
+    '<div class="A" style="left:96px;top:' + (k == 'empilhado' ? 30 : 48) + 'px">' + M[k](k == 'empilhado' ? 46 : 52) + '</div>'
+}
+function icone(k) { return '<div class="A" style="left:0;top:0;width:540px;height:405px;background:' + FUNDO + ';display:flex;align-items:center;justify-content:center">' + M[k](k == 'empilhado' ? 92 : 70) + '</div>' }
+function splash(k) { return '<div class="A" style="left:0;top:0;width:1920px;height:1080px;background:' + FUNDO + ';display:flex;align-items:center;justify-content:center">' + M[k](k == 'empilhado' ? 230 : 170) + '</div>' }
+var h = '';
+OPS.forEach(function (o) { h += '<section class="op"><h2><span>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p><div class="par"><div><div class="rot">NO HUB</div>' + tv(740, 416, 1920, 1080, hub(o[3])) + '</div><div><div class="rot">ÍCONE NA ROKU</div>' + tv(300, 225, 540, 405, icone(o[3])) + '</div><div><div class="rot">ABERTURA</div>' + tv(400, 225, 1920, 1080, splash(o[3])) + '</div></div></section>' });
+document.getElementById('ops').innerHTML = h;
+</script>
+</body>
+</html>

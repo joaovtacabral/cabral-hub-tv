@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Busca: teclado da própria Roku (DynamicMiniKeyboard, aceita voz e o app da Roku no celular)
+     à esquerda e os resultados enquanto digita à direita, em seções (S1 de design/plasma-busca.html).
+     modo "canais" (guia do ao vivo): procura nos canais que já estão na TV.
+     modo "tudo" (início): canais e também filmes e séries (/vod/buscar). -->
+<component name="PlasmaSearch" extends="Group">
+  <interface>
+    <field id="canais" type="array" onChange="onCanais" />
+    <!-- índice em canais do escolhido; fechar = saiu sem escolher -->
+    <field id="escolhido" type="integer" alwaysNotify="true" />
+    <field id="fechar" type="boolean" alwaysNotify="true" />
+    <field id="modo" type="string" value="canais" onChange="onModo" />
+    <!-- no modo "tudo": id do canal escolhido, ou { t, id, nome } do filme/série -->
+    <field id="escolhidoCanal" type="string" alwaysNotify="true" />
+    <field id="escolhidoVod" type="assocarray" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaSearch.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x0B0B0CFF" />
+    <Label id="titulo" translation="[96,56]" text="Buscar" color="0xFFFFFFFF">
+      <Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="52" />
+    </Label>
+    <Label id="count" translation="[1224,72]" width="600" horizAlign="right" color="0x9A9AA4FF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+    </Label>
+    <DynamicMiniKeyboard id="kb" translation="[96,170]" />
+    <Label id="empty" translation="[1000,190]" width="820" wrap="true" color="0x6E6E78FF"
+      text="Digite ou fale o nome do canal. Os resultados aparecem enquanto você digita, de todas as categorias.">
+      <Font role="font" uri="font:SystemFontFile" size="28" />
+    </Label>
+    <Group id="rows" translation="[1000,190]" focusable="true" />
+    <HintBar id="hint" translation="[96,1004]" size="34" gap="26" />
+    <Timer id="vodTimer" duration="0.45" />
+  </children>
+</component>

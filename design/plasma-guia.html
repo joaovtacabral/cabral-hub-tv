@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Guia de canais</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Guia de canais</h1>
+  <p class="lead">Variações do guia ocupando a tela toda, sobre o vídeo. A imagem atrás faz o papel do vídeo (na TV o vídeo continua tocando atrás do guia). Os logos aqui são siglas, porque as imagens dos logos não estão mais nesta máquina.</p>
+  <div id="guia"></div>
+  <div class="nota"><b>Como ler:</b> todas partem do formato de hoje com o número na cor da categoria. A partir da N2 a lista mostra a aba Todos, para ver as cores misturadas. Em todas, cima e baixo andam pelos canais, esquerda e direita trocam a categoria, OK assiste e voltar fecha. Dá para misturar partes de opções diferentes.</div>
+</div>
+<script>
+var VID = "https://image.tmdb.org/t/p/w1280/xLJvgWNd56QLsucR8AbILzabSpr.jpg";
+var CAT = { geral: ["Geral", "#8E9BB0"], noticias: ["Notícias", "#FF3B30"], esportes: ["Esportes", "#34C759"], infantil: ["Infantil", "#FFCC00"], filmes: ["Filmes e Séries", "#0A84FF"], variedades: ["Variedades", "#FF9500"], musica: ["Música", "#FF2D78"], educacao: ["Educação", "#30C0D8"] };
+var CATS = [["Buscar", null], ["Todos", null], ["Geral", "geral"], ["Notícias", "noticias"], ["Esportes", "esportes"], ["Infantil", "infantil"], ["Filmes e Séries", "filmes"], ["Variedades", "variedades"], ["Música", "musica"], ["Educação", "educacao"]];
+var AT = 3;
+var LST = [[312, "Band News FHD", "FHD", "BN"], [313, "CNN Brasil HD", "HD", "CNN"], [314, "GloboNews HD", "HD", "GN"], [315, "Jovem Pan News", "", "JP"], [316, "Record News", "HD", "RN"], [317, "BBC News", "", "BBC"], [318, "SBT News", "FHD", "SBT"], [319, "Bloomberg", "", "BL"], [320, "CNBC Brasil", "HD", "CB"], [321, "TV Cultura", "", "TC"], [322, "Euronews", "HD", "EN"], [323, "Al Jazeera", "", "AJ"], [324, "DW Brasil", "", "DW"], [325, "France 24", "HD", "F24"], [326, "TV Senado", "", "TS"], [327, "TV Câmara", "", "TV"]];
+var FOC = 2, TOC = 0, COR = CAT.noticias[1];
+var anelF = "box-shadow:0 0 0 4px rgba(11,11,12,.9),0 0 0 8px #0A84FF;";
+function A(st, inner) { return '<div class="a" style="' + st + '">' + (inner || '') + '</div>' }
+function tv(h) { return '<div class="tv"><div class="s">' + h + '</div></div>' }
+function video() { return A('left:0;top:0;width:1920px;height:1080px;background:url(' + VID + ') center/cover') }
+function veu(a) { return A('left:0;top:0;width:1920px;height:1080px;background:rgba(11,11,12,' + (a || .72) + ')') }
+function ponto(c, t) { t = t || 12; return '<i style="width:' + t + 'px;height:' + t + 'px;border-radius:' + t + 'px;background:' + (c || '#FF3B30') + ';display:inline-block;margin-right:10px;flex:none"></i>' }
+function sq(c, t, extra) { var s = c[3]; return '<div style="position:absolute;' + (extra || '') + 'width:' + t + 'px;height:' + t + 'px;border-radius:' + Math.round(t * .12) + 'px;background:#0B0B0C;box-shadow:0 8px 24px rgba(0,0,0,.45)"><div style="position:absolute;inset:' + Math.max(3, Math.round(t * .05)) + 'px;border-radius:' + Math.round(t * .08) + 'px;background:#F1EFE8;display:flex;align-items:center;justify-content:center;font-family:var(--tit);font-weight:700;color:#141417;font-size:' + Math.round(t * (s.length > 2 ? .26 : .34)) + 'px;letter-spacing:-1px">' + s + '</div></div>' }
+var rel = A('left:1700px;top:40px;width:124px;text-align:right;font-size:30px;font-weight:700', '17:31');
+function abas(y, x0, max) { var x = x0 || 72, h = ''; CATS.forEach(function (c, i) { if (max && x > max) return; var w = c[0].length * 14 + 10, at = i === AT; h += A('left:' + x + 'px;top:' + y + 'px;font-size:26px;font-weight:700;white-space:nowrap;color:' + (at ? '#fff' : 'rgba(255,255,255,.55)'), c[0]) + (at ? A('left:' + x + 'px;top:' + (y + 42) + 'px;width:' + (w - 10) + 'px;height:6px;border-radius:3px;background:#0A84FF') : ''); x += w + 36; }); return h }
+function lado(c, i, alt) { var y = alt / 2 - 11; if (i === TOC) return '<div style="position:absolute;right:24px;top:' + y + 'px;font-size:18px;font-weight:800;letter-spacing:1px;color:#FF3B30;display:flex;align-items:center">' + ponto() + 'NO AR</div>'; return c[2] ? '<div style="position:absolute;right:24px;top:' + (y - 1) + 'px;font-size:18px;font-weight:700;color:#9A9AA4">' + c[2] + '</div>' : '' }
+function linha(c, i, x, y, w, alt, tam) { alt = alt || 92; tam = tam || 28; var t = alt - 20, f = i === FOC; return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + alt + 'px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), sq(c, t, 'left:10px;top:10px;') + '<div style="position:absolute;left:' + (t + 30) + 'px;top:' + (alt / 2 - tam * .65) + 'px;font-family:var(--tit);font-size:' + tam + 'px;font-weight:700;color:#9A9AA4">' + c[0] + '</div><div style="position:absolute;left:' + (t + 30 + tam * 3.1) + 'px;top:' + (alt / 2 - tam * .67) + 'px;right:140px;font-size:' + tam + 'px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c[1] + '</div>' + lado(c, i, alt)) }
+function dicas(y, x) { var k = function (s) { return '<span style="display:inline-flex;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.14);align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-right:10px">' + s + '</span>' }; return A('left:' + (x || 72) + 'px;top:' + y + 'px;display:flex;gap:28px;font-size:19px;color:#ADADB8;white-space:nowrap;align-items:center', '<span>' + k('↕') + 'canal</span><span>' + k('↔') + 'categoria</span><span>' + k('OK') + 'sintonizar</span><span>' + k('✱') + 'buscar</span><span>' + k('↩') + 'fechar</span>') }
+function kick(i) { return '<span style="display:inline-flex;align-items:center;font-size:18px;font-weight:800;letter-spacing:1.5px;gap:14px;white-space:nowrap">' + (i === TOC ? '<span style="display:flex;align-items:center;color:#FF3B30">' + ponto() + 'NO AR</span>' : '') + '<span style="color:' + COR + '">NOTÍCIAS</span></span>' }
+function lista(n, fn, y0, passo) { var h = ''; LST.slice(0, n).forEach(function (c, i) { h += fn(c, i, y0 + i * passo) }); return h }
+function base(a) { return video() + veu(a) + abas(52) + rel }
+var TOD = [[101, "Globo Minas HD", "HD", "GL", "geral"], [102, "SBT SP HD", "HD", "SBT", "geral"], [312, "Band News FHD", "FHD", "BN", "noticias"], [313, "CNN Brasil HD", "HD", "CNN", "noticias"], [401, "ESPN HD", "HD", "ES", "esportes"], [402, "SporTV FHD", "FHD", "ST", "esportes"], [520, "Cartoon Network", "", "CN", "infantil"], [611, "Telecine Action", "HD", "TC", "filmes"], [705, "Multishow FHD", "FHD", "MS", "variedades"], [803, "Discovery", "", "DC", "educacao"]];
+function corDe(c) { return c[4] ? CAT[c[4]][1] : COR }
+function nomeCat(c) { return c[4] ? CAT[c[4]][0] : "Notícias" }
+// linha de hoje com o número na cor da categoria
+function linhaC(c, i, x, y, w, alt, tam, foco) { alt = alt || 92; tam = tam || 28; var t = alt - 20, f = i === (foco === undefined ? FOC : foco); return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + alt + 'px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), sq(c, t, 'left:10px;top:10px;') + '<div style="position:absolute;left:' + (t + 30) + 'px;top:' + (alt / 2 - tam * .65) + 'px;font-family:var(--tit);font-size:' + tam + 'px;font-weight:700;color:' + corDe(c) + '">' + c[0] + '</div><div style="position:absolute;left:' + (t + 30 + tam * 3.1) + 'px;top:' + (alt / 2 - tam * .67) + 'px;right:140px;font-size:' + tam + 'px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c[1] + '</div>' + lado(c, i, alt)) }
+function listaDe(arr, n, fn, y0, passo) { var h = ''; arr.slice(0, n).forEach(function (c, i) { h += fn(c, i, y0 + i * passo) }); return h }
+function lista(n, fn, y0, passo) { return listaDe(LST, n, fn, y0, passo) }
+function base(a, aba) { var s = AT; if (aba !== undefined) AT = aba; var h = video() + veu(a) + abas(52) + rel; AT = s; return h }
+function nomeL(c, f, tam) { return '<span style="font-family:var(--tit);color:' + corDe(c) + ';margin-right:22px">' + c[0] + '</span>' + c[1] }
+var G = [
+ ["N1", "Hoje, com o número na cor", "A lista de hoje, só trocando o cinza do número pela cor da categoria. Em Notícias fica tudo vermelho.",
+  base() + lista(8, function (c, i, y) { return linhaC(c, i, 72, y, 1776) }, 150, 104) + dicas(1004)],
+ ["N2", "Na aba Todos", "A mesma N1 na aba Todos: cada número fica na cor da sua categoria, então dá para ver onde muda de categoria sem ler nada.",
+  base(undefined, 1) + listaDe(TOD, 8, function (c, i, y) { return linhaC(c, i, 72, y, 1776, 92, 28, 3) }, 150, 104) + dicas(1004)],
+ ["N3", "Número em etiqueta", "O número vai para dentro de uma etiqueta com fundo na cor da categoria bem fraco e o texto na cor cheia, logo depois do logo.",
+  base(undefined, 1) + listaDe(TOD, 8, function (c, i, y) { var f = i === 3, k = corDe(c); return A('left:72px;top:' + y + 'px;width:1776px;height:92px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), sq(c, 72, 'left:10px;top:10px;') + '<div style="position:absolute;left:104px;top:24px;height:44px;padding:0 14px;border-radius:10px;display:flex;align-items:center;font-family:var(--tit);font-size:26px;font-weight:700;color:' + k + ';background:' + k + '26">' + c[0] + '</div><div style="position:absolute;left:214px;top:28px;font-size:28px;font-weight:700;white-space:nowrap">' + c[1] + '</div>' + lado(c, i, 92)) }, 150, 104) + dicas(1004)],
+ ["N4", "Número primeiro, grande", "O número vira a primeira coluna, grande, em Space Grotesk e na cor da categoria, como o número do canal no controle remoto. O logo vem depois, menor.",
+  base(undefined, 1) + listaDe(TOD, 8, function (c, i, y) { var f = i === 3; return A('left:72px;top:' + y + 'px;width:1776px;height:92px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), '<div style="position:absolute;left:24px;top:14px;width:120px;font-family:var(--tit);font-size:48px;font-weight:700;letter-spacing:-1px;color:' + corDe(c) + '">' + c[0] + '</div>' + sq(c, 64, 'left:150px;top:14px;') + '<div style="position:absolute;left:240px;top:28px;font-size:28px;font-weight:700;white-space:nowrap">' + c[1] + '</div>' + lado(c, i, 92)) }, 150, 104) + dicas(1004)],
+ ["N5", "Seções por categoria", "Na aba Todos, um título pequeno na cor da categoria aparece toda vez que ela muda, como seções de uma lista. O número segue a mesma cor.",
+  base(undefined, 1) + (function () { var h = '', y = 140, ult = ''; TOD.slice(0, 7).forEach(function (c, i) { if (c[4] !== ult) { h += A('left:84px;top:' + (y + 8) + 'px;font-size:16px;font-weight:800;letter-spacing:2px;color:' + corDe(c) + ';display:flex;align-items:center', ponto(corDe(c), 10) + nomeCat(c).toUpperCase()); y += 40; ult = c[4] } h += linhaC(c, i, 72, y, 1776, 84, 26, 3); y += 92 }); return h })() + dicas(1004)],
+ ["N6", "Só tipografia, colorida", "A H7 de antes com o número na cor: sem logo nas linhas, número e nome grandes em Space Grotesk; o logo aparece só no foco.",
+  base(undefined, 1) + listaDe(TOD, 8, function (c, i, y) { var f = i === 3; return A('left:72px;top:' + y + 'px;width:1776px;height:92px;border-radius:14px;' + (f ? 'background:rgba(255,255,255,.1);' + anelF : ''), (f ? sq(c, 72, 'left:10px;top:10px;') : '') + '<div style="position:absolute;left:' + (f ? 112 : 24) + 'px;top:18px;font-family:var(--tit);font-size:40px;font-weight:700;white-space:nowrap;letter-spacing:-1px">' + nomeL(c) + '</div>' + lado(c, i, 92)) }, 150, 104) + dicas(1004)],
+ ["N7", "Foco que abre", "As linhas como na N1; a linha em foco fica mais alta, com logo maior e uma segunda linha com a categoria e a qualidade, tudo na cor da categoria.",
+  base(undefined, 1) + (function () { var h = '', y = 150; TOD.slice(0, 7).forEach(function (c, i) { var f = i === 3, k = corDe(c); if (f) { h += A('left:72px;top:' + y + 'px;width:1776px;height:140px;border-radius:16px;background:rgba(255,255,255,.1);' + anelF, sq(c, 116, 'left:12px;top:12px;') + '<div style="position:absolute;left:156px;top:26px;font-family:var(--tit);font-size:44px;font-weight:700;white-space:nowrap;letter-spacing:-1px">' + nomeL(c) + '</div><div style="position:absolute;left:156px;top:88px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:' + k + '">' + nomeCat(c).toUpperCase() + '<span style="color:#9A9AA4;margin-left:16px">' + (c[2] || 'SD') + '  ·  OK PARA ASSISTIR</span></div>'); y += 152 } else { h += linhaC(c, i, 72, y, 1776, 92, 28, -1); y += 104 } }); return h })() + dicas(1004)],
+ ["N8", "Anel na cor da categoria", "Igual à N1, mas o anel de foco também pega a cor da categoria em vez do azul. Fica tudo amarrado pela cor, mas foge do foco azul que o resto do app usa.",
+  base(undefined, 1) + listaDe(TOD, 8, function (c, i, y) { return linhaC(c, i, 72, y, 1776, 92, 28, 3).replace(anelF, anelF.replace('#0A84FF', corDe(c))) }, 150, 104) + dicas(1004)]
+];
+var h2 = '';
+G.forEach(function (o) { h2 += '<section class="op"><h2><span' + '' + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + tv(o[3]) + '</section>' });
+document.getElementById("guia").innerHTML = h2;
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

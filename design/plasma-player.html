@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Player</h1>
+  <h2 style="margin-top:30px">Rodada 2: pausa da P3 com os episódios</h2>
+  <p class="lead">Pausa da P3 (título grande e sinopse) com a temporada na mesma tela. O próximo episódio no fim fica como na P4. Em cada uma: como aparece ao pausar e como fica com o foco nos episódios.</p>
+  <div id="ops2"></div>
+  <h2 style="margin-top:60px">Rodada 1</h2>
+  <p class="lead">Cada opção em dois momentos: pausado com a barra aberta (episódio de série) e o aviso de próximo episódio nos créditos. A imagem faz o papel do vídeo.</p>
+  <div id="ops"></div>
+  <div class="nota"><b>Carregando:</b> em todas, no lugar do texto "Carregando", as três células da marca pulsando no meio da tela (as mesmas da tela de abertura).</div>
+</div>
+<script>
+var V = "https://image.tmdb.org/t/p/w1280/xLJvgWNd56QLsucR8AbILzabSpr.jpg";
+var EP = "https://image.tmdb.org/t/p/w1280/j9AqsMJxuq7NEYJX4Q1vSfKb5CG.jpg";
+var anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px #0A84FF;";
+function A(st, inner) { return '<div class="a" style="' + st + '">' + (inner || '') + '</div>' }
+function tv(h) { return '<div class="tv"><div class="s">' + h + '</div></div>' }
+function video(escuro) { return A('left:0;top:0;width:1920px;height:1080px;background:url(' + V + ') center/cover') + (escuro ? A('left:0;top:0;width:1920px;height:1080px;background:rgba(0,0,0,' + escuro + ')') : '') }
+function grad(top, h, a) { return A('left:0;top:' + top + 'px;width:1920px;height:' + h + 'px;background:linear-gradient(0deg,rgba(11,11,12,' + (a || .95) + ') 15%,transparent)') }
+function gradTopo(h) { return A('left:0;top:0;width:1920px;height:' + h + 'px;background:linear-gradient(180deg,rgba(11,11,12,.85),transparent)') }
+function barra(x, y, w, p, alt, knob) { alt = alt || 8; return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + alt + 'px;border-radius:' + alt + 'px;background:rgba(255,255,255,.25)', '<b style="display:block;height:100%;width:' + p + '%;background:#0A84FF;border-radius:' + alt + 'px"></b>') + (knob ? A('left:' + (x + w * p / 100 - 12) + 'px;top:' + (y + alt / 2 - 12) + 'px;width:24px;height:24px;border-radius:12px;background:#fff') : '') }
+function pausa(x, y, t) { t = t || 40; return A('left:' + x + 'px;top:' + y + 'px;display:flex;gap:' + (t * .25) + 'px', '<i style="display:block;width:' + (t * .3) + 'px;height:' + t + 'px;background:#fff;border-radius:3px"></i><i style="display:block;width:' + (t * .3) + 'px;height:' + t + 'px;background:#fff;border-radius:3px"></i>') }
+function tri(x, y, t) { return A('left:' + x + 'px;top:' + y + 'px;width:0;height:0;border-left:' + t + 'px solid #fff;border-top:' + (t * .6) + 'px solid transparent;border-bottom:' + (t * .6) + 'px solid transparent') }
+function kick(t, cor) { return '<span style="font-size:20px;font-weight:800;letter-spacing:2px;color:' + (cor || '#ADADB8') + '">' + t + '</span>' }
+function rel(x) { return A('left:' + (x || 1600) + 'px;top:44px;width:224px;text-align:right;font-size:30px;font-weight:700', '21:42') }
+function botao(x, y, txt, f, w) { return A('left:' + x + 'px;top:' + y + 'px;height:64px;' + (w ? 'width:' + w + 'px;' : 'padding:0 30px;') + 'border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;font-weight:700;' + (f ? 'background:#fff;color:#0B0B0C' : 'background:rgba(255,255,255,.16);color:#fff'), txt) }
+function proxCard(x, y, w, f, contagem) { var h = Math.round(w * 9 / 16); return A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:16px;background:url(' + EP + ') center/cover;' + (f ? anelF : '')) + (contagem ? A('left:' + x + 'px;top:' + (y + h - 6) + 'px;width:' + w + 'px;height:6px;background:rgba(255,255,255,.25)', '<b style="display:block;height:100%;width:65%;background:#0A84FF"></b>') : '') }
+var O = [
+ ["H", "Hoje", "Barra com título em Inter, ícone, tempo atual e total e a linha de progresso. O próximo episódio é um cartão escuro pequeno no canto.",
+  video() + grad(700, 380, .9) + A('left:96px;top:846px;font-size:40px;font-weight:700', 'Desejo Proibido  ·  T1:E3') + pausa(100, 926, 40) + A('left:156px;top:930px;font-size:30px;font-weight:700', '24:12') + A('left:1324px;top:930px;width:500px;text-align:right;font-size:30px;color:#A9A9B3', '42:00') + barra(96, 992, 1728, 57, 10, true),
+  video() + A('left:1300px;top:700px;width:524px;height:124px;border-radius:12px;background:rgba(14,14,16,.9)', '<div style="position:absolute;left:28px;top:22px;font-size:28px;font-weight:700">Próximo: T1:E4 em 10 s</div><div style="position:absolute;left:28px;top:68px;font-size:24px;color:#A9A9B3">OK para ir agora</div>')],
+ ["P1", "Título como no aviso de canal", "O mesmo estilo do aviso do ao vivo e do destaque: etiqueta pequena (SÉRIE · T1:E3), nome em Space Grotesk grande, título do episódio embaixo. Barra fina azul com o tempo que falta e a hora em que termina. No fim, o próximo episódio vem num cartão grande com imagem e uma barra que enche até tocar sozinho.",
+  video() + grad(560, 520) + gradTopo(160) + rel() + A('left:96px;top:700px', kick('SÉRIE  ·  T1:E3')) + A('left:96px;top:732px;font-family:var(--tit);font-size:72px;font-weight:700;letter-spacing:-2px', 'Desejo Proibido') + A('left:96px;top:822px;font-size:28px;color:#D6D6DC', 'Segredos de Passaperto') + pausa(96, 918, 36) + barra(160, 932, 1460, 57) + A('left:1640px;top:916px;width:184px;text-align:right;font-size:26px;font-weight:700', '-17:48') + A('left:160px;top:960px;font-size:22px;color:#9A9AA4', '24:12 de 42:00  ·  termina às 21:59'),
+  video() + grad(520, 560) + A('left:96px;top:620px', kick('PRÓXIMO EPISÓDIO')) + proxCard(96, 660, 480, true, true) + A('left:610px;top:672px;font-size:20px;font-weight:800;letter-spacing:2px;color:#9A9AA4', 'T1:E4  ·  41 MIN') + A('left:610px;top:704px;font-family:var(--tit);font-size:52px;font-weight:700;letter-spacing:-1px', 'A promessa') + A('left:610px;top:776px;width:1000px;font-size:26px;line-height:1.45;color:#D0D0D6', 'Laura faz uma promessa que pode mudar tudo entre os dois.') + botao(610, 860, '<span class="tri" style="border-left-width:16px;border-top-width:10px;border-bottom-width:10px"></span>Assistir agora', true) + botao(890, 860, 'Ver os créditos', false) + A('left:96px;top:946px;font-size:22px;color:#9A9AA4', 'Começa sozinho em 8 s')],
+ ["P2", "Barra limpa, título no topo", "Embaixo só o essencial: a barra e os tempos. O nome e o episódio sobem para o canto de cima, pequenos, como nos apps de streaming. O próximo episódio vira um botão no canto direito de baixo, sobre os créditos, que vão diminuindo.",
+  video() + gradTopo(220) + grad(800, 280) + A('left:96px;top:56px', kick('DESEJO PROIBIDO', '#fff')) + A('left:96px;top:88px;font-size:28px;color:#D6D6DC', 'T1:E3  ·  Segredos de Passaperto') + rel() + barra(96, 960, 1728, 57, 8, true) + A('left:96px;top:990px;font-size:24px;font-weight:700', '24:12') + A('left:1600px;top:990px;width:224px;text-align:right;font-size:24px;color:#9A9AA4', '-17:48') + pausa(940, 500, 80),
+  A('left:0;top:0;width:1920px;height:1080px;background:#000') + A('left:96px;top:110px;width:1040px;height:585px;border-radius:14px;overflow:hidden;background:url(' + V + ') center/cover;opacity:.9') + A('left:96px;top:56px', kick('CRÉDITOS')) + proxCard(1240, 110, 584, false) + A('left:1240px;top:460px', kick('PRÓXIMO  ·  T1:E4')) + A('left:1240px;top:494px;font-family:var(--tit);font-size:44px;font-weight:700', 'A promessa') + botao(1240, 600, '<span class="tri" style="border-left-width:16px;border-top-width:10px;border-bottom-width:10px"></span>Próximo episódio em 8', true, 584)],
+ ["P3", "Pausa que mostra o título", "Ao pausar, a tela escurece e mostra o título grande com a sinopse do episódio, como a pausa da Netflix. Com o vídeo tocando, a barra é só a linha e os tempos.",
+  video(.62) + A('left:96px;top:300px', kick('VOCÊ ESTÁ ASSISTINDO')) + A('left:96px;top:340px;font-family:var(--tit);font-size:104px;font-weight:700;letter-spacing:-3px', 'Desejo Proibido') + A('left:96px;top:466px;font-size:30px;font-weight:700', 'T1:E3  ·  Segredos de Passaperto') + A('left:96px;top:520px;width:1000px;font-size:28px;line-height:1.45;color:#D0D0D6', 'Uma carta antiga revela o que aconteceu na noite do acidente.') + pausa(96, 640, 48) + A('left:150px;top:648px;font-size:26px;font-weight:700;color:#D6D6DC', 'Pausado') + barra(96, 960, 1728, 57, 8, true) + A('left:96px;top:990px;font-size:24px;font-weight:700', '24:12') + A('left:1600px;top:990px;width:224px;text-align:right;font-size:24px;color:#9A9AA4', '-17:48') + rel(),
+  video() + grad(600, 480) + A('left:1240px;top:640px', kick('PRÓXIMO EPISÓDIO')) + proxCard(1240, 680, 584, true, true) + A('left:1240px;top:1020px;font-size:24px;font-weight:700', 'T1:E4  ·  A promessa')],
+ ["P4", "Botões embaixo", "A barra ganha uma fileira de botões: voltar 10 s, pausar, avançar 10 s, próximo episódio, episódios (abre a lista da temporada por cima do vídeo) e idioma. Mais coisas à mão, mas a barra fica mais alta.",
+  video() + grad(520, 560) + A('left:96px;top:640px', kick('SÉRIE  ·  T1:E3')) + A('left:96px;top:672px;font-family:var(--tit);font-size:56px;font-weight:700;letter-spacing:-1.5px', 'Desejo Proibido') + A('left:96px;top:744px;font-size:26px;color:#D6D6DC', 'Segredos de Passaperto') + barra(96, 830, 1728, 57, 8, true) + A('left:96px;top:858px;font-size:24px;font-weight:700', '24:12') + A('left:1600px;top:858px;width:224px;text-align:right;font-size:24px;color:#9A9AA4', '-17:48') + botao(96, 920, '↺ 10', false, 110) + botao(222, 920, '<span style="display:inline-flex;gap:6px"><i style="display:block;width:8px;height:24px;background:#0B0B0C"></i><i style="display:block;width:8px;height:24px;background:#0B0B0C"></i></span>', true, 110) + botao(348, 920, '10 ↻', false, 110) + botao(500, 920, '⏭  Próximo episódio', false) + botao(800, 920, '☰  Episódios', false) + botao(1020, 920, 'Dublado', false) + rel(),
+  video() + grad(600, 480) + A('left:96px;top:700px', kick('PRÓXIMO EM 8 S')) + A('left:96px;top:734px;font-family:var(--tit);font-size:56px;font-weight:700', 'T1:E4  ·  A promessa') + botao(96, 830, '<span class="tri" style="border-left-width:16px;border-top-width:10px;border-bottom-width:10px"></span>Assistir agora', true) + botao(376, 830, 'Ver os créditos', false) + proxCard(1340, 640, 484, false, true)],
+ ["P5", "Faixa compacta", "Tudo numa faixa só embaixo: ícone de pausa, título e episódio à esquerda, barra no meio, tempo à direita. Ocupa pouco da imagem. O próximo episódio usa a mesma faixa, trocando o conteúdo.",
+  video() + grad(860, 220) + A('left:96px;top:930px;width:1728px;height:100px;border-radius:20px;background:rgba(20,20,23,.88)') + pausa(132, 960, 40) + A('left:200px;top:950px;font-size:26px;font-weight:700;white-space:nowrap', 'Desejo Proibido') + A('left:200px;top:984px;font-size:20px;color:#9A9AA4', 'T1:E3  ·  Segredos de Passaperto') + barra(560, 976, 1040, 57, 8, true) + A('left:1620px;top:966px;width:180px;text-align:right;font-size:26px;font-weight:700', '-17:48') + rel(),
+  video() + grad(860, 220) + A('left:96px;top:930px;width:1728px;height:100px;border-radius:20px;background:rgba(20,20,23,.88)') + A('left:116px;top:942px;width:136px;height:76px;border-radius:10px;background:url(' + EP + ') center/cover') + A('left:276px;top:950px;font-size:20px;font-weight:800;letter-spacing:2px;color:#9A9AA4', 'PRÓXIMO  ·  T1:E4') + A('left:276px;top:978px;font-size:28px;font-weight:700', 'A promessa') + barra(820, 976, 640, 65, 8) + A('left:1480px;top:946px;height:60px;padding:0 26px;border-radius:12px;background:#fff;color:#0B0B0C;display:flex;align-items:center;font-size:22px;font-weight:700', 'Assistir agora (8)')]
+];
+var h = '';
+O.forEach(function (o) { h += '<section class="op"><h2><span' + (o[0] === "H" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p><div class="par"><div><div class="rot">PAUSADO, BARRA ABERTA</div>' + tv(o[3]) + '</div><div><div class="rot">PRÓXIMO EPISÓDIO</div>' + tv(o[4]) + '</div></div></section>' });
+document.getElementById("ops").innerHTML = h;
+var EPS = [["T1:E1","Chegada a Passaperto",100,V],["T1:E2","O baile",100,EP],["T1:E3","Segredos de Passaperto",57,V],["T1:E4","A promessa",0,EP],["T1:E5","A carta",0,V],["T1:E6","Volta para casa",0,EP],["T1:E7","O casamento",0,V]];
+function epCard(x, y, w, e, foc, atual, txt) { var h = Math.round(w * 9 / 16); var r = A('left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:14px;background:url(' + e[3] + ') center/cover;' + (foc ? anelF : '') + (atual ? '' : '')) ; if (e[2] > 0) r += A('left:' + (x + 12) + 'px;top:' + (y + h - 16) + 'px;width:' + (w - 24) + 'px;height:5px;border-radius:5px;background:rgba(255,255,255,.3)', '<b style="display:block;height:100%;width:' + e[2] + '%;background:#0A84FF;border-radius:5px"></b>'); if (atual) r += A('left:' + (x + 12) + 'px;top:' + (y + 12) + 'px;padding:4px 10px;border-radius:8px;background:#0A84FF;font-size:16px;font-weight:800;letter-spacing:1px', 'ASSISTINDO'); if (txt !== false) r += A('left:' + x + 'px;top:' + (y + h + 14) + 'px;width:' + w + 'px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:#9A9AA4', e[0]) + A('left:' + x + 'px;top:' + (y + h + 40) + 'px;width:' + w + 'px;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (foc ? '#fff' : '#D0D0D6'), e[1]); return r }
+function fileira(y, w, foco, ini) { var r = ''; ini = ini || 0; for (var i = ini; i < EPS.length; i++) { var x = 96 + (i - ini) * (w + 24); if (x > 1920) break; r += epCard(x, y, w, EPS[i], i === foco, i === 2) } return r }
+function cabeca(top, sz, sin) { return A('left:96px;top:' + top + 'px', kick('VOCÊ ESTÁ ASSISTINDO')) + A('left:96px;top:' + (top + 40) + 'px;font-family:var(--tit);font-size:' + sz + 'px;font-weight:700;letter-spacing:-3px', 'Desejo Proibido') + A('left:96px;top:' + (top + 50 + sz) + 'px;font-size:30px;font-weight:700', 'T1:E3  ·  Segredos de Passaperto') + (sin ? A('left:96px;top:' + (top + 104 + sz) + 'px;width:1000px;font-size:28px;line-height:1.45;color:#D0D0D6', 'Uma carta antiga revela o que aconteceu na noite do acidente.') : '') }
+function tempos(y) { return barra(96, y, 1728, 57, 8, true) + A('left:96px;top:' + (y + 26) + 'px;font-size:24px;font-weight:700', '24:12') + A('left:1600px;top:' + (y + 26) + 'px;width:224px;text-align:right;font-size:24px;color:#9A9AA4', '-17:48') }
+function temporada(y) { return A('left:96px;top:' + y + 'px;font-size:26px;font-weight:700', 'Temporada 1') + A('left:96px;top:' + (y + 38) + 'px;width:150px;height:4px;border-radius:4px;background:#0A84FF') + A('left:290px;top:' + (y + 2) + 'px;font-size:26px;font-weight:700;color:#8A8A94', 'Temporada 2') + A('left:500px;top:' + (y + 4) + 'px;font-size:22px;color:#8A8A94', '24 episódios') }
+var O2 = [
+ ["C1", "Fileira espiando embaixo", "Ao pausar, a tela escurece com o título e a sinopse, a barra e, abaixo dela, a fileira de episódios aparecendo pela metade. Para baixo sobe a fileira inteira e o título encolhe. OK num episódio começa ele.",
+  video(.62) + rel() + cabeca(250, 104, true) + pausa(96, 590, 48) + A('left:150px;top:598px;font-size:26px;font-weight:700;color:#D6D6DC', 'Pausado') + tempos(730) + A('left:96px;top:810px;font-size:22px;font-weight:700;color:#9A9AA4', '⌄  Episódios') + fileira(860, 330, -1),
+  video(.72) + rel() + cabeca(120, 72, false) + tempos(330) + temporada(440) + fileira(520, 330, 3)],
+ ["C2", "Lista na lateral", "A pausa da P3 à esquerda e a temporada numa coluna à direita, já visível ao pausar. Direita entra na lista, que rola na vertical com imagem, título e duração.",
+  video(.62) + rel() + cabeca(250, 96, true) + pausa(96, 600, 48) + A('left:150px;top:608px;font-size:26px;font-weight:700;color:#D6D6DC', 'Pausado') + A('left:1180px;top:0;width:740px;height:1080px;background:linear-gradient(90deg,transparent,rgba(11,11,12,.85) 25%)') + A('left:1290px;top:150px;font-size:26px;font-weight:700', 'Temporada 1') + A('left:1290px;top:188px;width:150px;height:4px;border-radius:4px;background:#0A84FF') + (function () { var r = ''; for (var i = 1; i < 6; i++) { var y = 230 + (i - 1) * 140; r += epCard(1290, y, 200, EPS[i], false, i === 2, false) + A('left:1510px;top:' + (y + 22) + 'px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:#9A9AA4', EPS[i][0] + '  ·  42 MIN') + A('left:1510px;top:' + (y + 50) + 'px;width:320px;font-size:24px;font-weight:700', EPS[i][1]) } return r })() + tempos(960),
+  video(.72) + rel() + cabeca(250, 96, false) + A('left:1180px;top:0;width:740px;height:1080px;background:linear-gradient(90deg,transparent,rgba(11,11,12,.9) 25%)') + A('left:1290px;top:150px;font-size:26px;font-weight:700', 'Temporada 1') + A('left:1290px;top:188px;width:150px;height:4px;border-radius:4px;background:#0A84FF') + (function () { var r = ''; for (var i = 1; i < 6; i++) { var y = 230 + (i - 1) * 140; r += A('left:1274px;top:' + (y - 10) + 'px;width:580px;height:132px;border-radius:16px;' + (i === 3 ? 'background:rgba(255,255,255,.1);box-shadow:0 0 0 3px #0A84FF' : '')) + epCard(1290, y, 200, EPS[i], false, i === 2, false) + A('left:1510px;top:' + (y + 22) + 'px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:#9A9AA4', EPS[i][0] + '  ·  42 MIN') + A('left:1510px;top:' + (y + 50) + 'px;width:320px;font-size:24px;font-weight:700', EPS[i][1]) } return r }) () + tempos(960)],
+ ["C3", "Botão Episódios na pausa", "A pausa da P3 limpa, com dois botões embaixo do título: Continuar e Episódios. Episódios abre a temporada por cima do vídeo escurecido, com as abas de temporada, como nos detalhes da série.",
+  video(.62) + rel() + cabeca(250, 104, true) + botao(96, 600, '<span class="tri" style="border-left-width:16px;border-top-width:10px;border-bottom-width:10px"></span>Continuar', true) + botao(330, 600, '☰  Episódios', false) + tempos(960),
+  video(.85) + rel() + A('left:96px;top:70px', kick('DESEJO PROIBIDO')) + temporada(110) + fileira(220, 400, 3, 1) + A('left:96px;top:560px;width:1728px;height:2px;background:rgba(255,255,255,.1)') + A('left:96px;top:600px', kick('T1:E4  ·  42 MIN')) + A('left:96px;top:634px;font-family:var(--tit);font-size:56px;font-weight:700', 'A promessa') + A('left:96px;top:712px;width:1100px;font-size:28px;line-height:1.45;color:#D0D0D6', 'Laura faz uma promessa que pode mudar tudo entre os dois.')]
+];
+var h2 = '';
+O2.forEach(function (o) { h2 += '<section class="op"><h2><span>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p><div class="par"><div><div class="rot">AO PAUSAR</div>' + tv(o[3]) + '</div><div><div class="rot">FOCO NOS EPISÓDIOS</div>' + tv(o[4]) + '</div></div></section>' });
+document.getElementById("ops2").innerHTML = h2;
+
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

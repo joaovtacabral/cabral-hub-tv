@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Testa os links. lista = [{ id, url, hdr }] -> status = { id: true|false } -->
+<component name="PlasmaTeste" extends="Task">
+  <interface>
+    <field id="lista" type="array" />
+    <field id="status" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaTeste.brs" />
+</component>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Hub" extends="Group">
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/Hub.brs" />
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" color="0x0B0B0CFF" />
+    <!-- hub V4 de design/cabral-hub.html: apps numa lista à esquerda, prévia do app em foco
+         ocupando a direita e sumindo no fundo escuro -->
+    <Group id="home">
+      <Poster id="heroImg" translation="[700,0]" width="1220" height="1080" loadDisplayMode="scaleToZoom" />
+      <Poster uri="libpkg:/images/ui/grad_hub_base.png" translation="[700,480]" width="1220" height="600" />
+      <Poster uri="libpkg:/images/ui/grad_hub_topo.png" translation="[700,0]" width="1220" height="240" />
+      <Poster uri="libpkg:/images/ui/grad_hub.png" translation="[700,0]" width="560" height="1080" />
+      <Rectangle width="712" height="1080" color="0x0B0B0CFF" />
+
+      <Poster id="brand" uri="libpkg:/images/ui/logo_word.png" translation="[96,56]" width="333" height="44" />
+      <Label id="clock" translation="[1424,52]" width="400" horizAlign="right" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+      </Label>
+
+      <Group id="lista" translation="[96,220]" />
+
+      <Group id="hero" translation="[900,0]">
+        <Label id="heroKicker" width="920" color="0xFFFFFFFF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+        </Label>
+        <Label id="heroName" width="920" maxLines="2" wrap="true" lineSpacing="-10" color="0xFFFFFFFF">
+          <Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="76" />
+        </Label>
+        <Label id="heroTitle" width="900" color="0xD0D0D6FF" wrap="true" maxLines="2">
+          <Font role="font" uri="font:SystemFontFile" size="28" />
+        </Label>
+        <Group id="heroMeta" />
+      </Group>
+
+      <Group id="foco" focusable="true" />
+      <HintBar id="hint" translation="[96,990]" size="34" gap="26" />
+    </Group>
+    <Timer id="clockTimer" duration="20" repeat="true" />
+  </children>
+</component>

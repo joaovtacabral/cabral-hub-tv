@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabral Hub, peças</title>
+<!-- Marca M2 (grade de apps) de design/cabral-hub-marca.html. Cada peça sai por um endereço com #:
+     design/gerar-marca-hub.sh tira o print no Chromium no tamanho exato e salva em images/. -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;overflow:hidden}
+.p{position:fixed;left:0;top:0;display:flex;align-items:center;justify-content:center}
+.N{font-family:'Space Grotesk';font-weight:700;line-height:1;color:#fff;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="p" class="p"></div>
+<script>
+var AP = ["#0A84FF", "#9146FF", "#E8A33C", "#FFD60A"];
+function marca(sz) {
+  var q = sz * .34, g = sz * .1;
+  var c = AP.map(function (x) { return '<i style="display:block;width:' + q + 'px;height:' + q + 'px;border-radius:' + q * .3 + 'px;background:' + x + '"></i>' }).join('');
+  return '<span style="display:inline-flex;align-items:center;gap:' + sz * .3 + 'px"><span style="display:grid;grid-template-columns:' + q + 'px ' + q + 'px;gap:' + g + 'px">' + c +
+    '</span><span class="N" style="font-size:' + sz + 'px;letter-spacing:' + (-sz * .035) + 'px">cabral <span style="color:#8A8A94;font-weight:500">hub</span></span></span>';
+}
+var FUNDO = "radial-gradient(45% 70% at 78% 40%,rgba(139,92,246,.35),transparent 65%),radial-gradient(35% 55% at 25% 80%,rgba(10,132,255,.28),transparent 60%),linear-gradient(180deg,#141418,#0B0B0C)";
+var pecas = {
+  logo: { w: 600, h: 120, esq: true, html: function () { return marca(80) } },
+  icon: { w: 540, h: 405, bg: FUNDO, html: function () { return marca(70) } },
+  iconhd: { w: 290, h: 218, bg: FUNDO, html: function () { return marca(38) } },
+  splash: { w: 1920, h: 1080, bg: FUNDO, html: function () { return marca(170) } }
+};
+var k = location.hash.slice(1) || 'icon', pc = pecas[k], el = document.getElementById('p');
+el.style.width = pc.w + 'px'; el.style.height = pc.h + 'px';
+if (pc.bg) el.style.background = pc.bg;
+if (pc.esq) { el.style.justifyContent = 'flex-start'; el.style.paddingLeft = '4px' }
+el.innerHTML = pc.html();
+</script>
+</body>
+</html>

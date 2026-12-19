@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Plasma: entrada do app. Topo = opção B (Cinema) de design/plasma-inicio.html: destaque em
+     tela cheia, título grande embaixo à esquerda, menu discreto e relógio. Fileiras = opção 1 de
+     design/plasma-fileiras.html: a imagem do título em foco fica no alto à direita, os dados à
+     esquerda e as fileiras na metade de baixo. Ao vivo é o PlasmaScreen de sempre, por cima.
+     autoplay = "live" abre direto no último canal. -->
+<component name="PlasmaHome" extends="Group">
+  <interface>
+    <field id="autoplay" type="string" onChange="onAutoplay" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaHome.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x0B0B0CFF" />
+
+    <!-- destaque: imagem, sombras e textos. No modo fileiras a imagem encolhe para a direita -->
+    <Group id="heroArt">
+      <Poster id="heroImg" width="1920" height="1080" loadDisplayMode="scaleToZoom" />
+      <Poster id="shadeL" uri="libpkg:/images/ui/grad_left.png" blendColor="0xC9C9C0FF" width="1920" height="1080" />
+      <Poster id="shadeB" uri="libpkg:/images/ui/grad_bottom.png" blendColor="0xC9C9C0FF" translation="[0,460]" width="1920" height="620" />
+      <Rectangle id="shadeFill" color="0x0B0B0CFF" visible="false" />
+      <!-- canal: logo grande na moldura, sobre o fundo da categoria (V2 de design/plasma-canais-fundos.html) -->
+      <PlasmaLogo id="heroLogo" visible="false" quadrado="true" largura="220" altura="220" />
+    </Group>
+    <Poster uri="libpkg:/images/ui/grad_top.png" width="1920" height="200" opacity="0.8" />
+
+    <Group id="heroText">
+      <Group id="hTag">
+        <Label id="hTagTxt" color="0xCCCCD2FF"><Font role="font" uri="font:BoldSystemFontFile" size="22" /></Label>
+      </Group>
+      <Label id="hTitle" width="1300" wrap="true" maxLines="2" lineSpacing="-39" color="0xFFFFFFFF"><Font role="font" uri="libpkg:/fonts/SpaceGrotesk-Bold.ttf" size="128" /></Label>
+      <Group id="hMeta" />
+      <Label id="hSyn" width="920" wrap="true" maxLines="3" lineSpacing="6" color="0xDADAE0FF"><Font role="font" uri="font:SystemFontFile" size="30" /></Label>
+      <Group id="hButtons" />
+    </Group>
+
+    <Group id="rows" />
+
+    <!-- só no topo: quais destaques estão girando e a seta avisando que tem mais embaixo -->
+    <Group id="dots" translation="[96,998]" />
+    <Poster id="hint" uri="libpkg:/images/ui/seta_baixo.png" width="48" height="28" translation="[936,996]" opacity="0.75" />
+    <Animation id="hintAnim" duration="1.6" repeat="true" easeFunction="inOutQuad">
+      <Vector2DFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[[936,990], [936,1006], [936,990]]" fieldToInterp="hint.translation" />
+    </Animation>
+
+    <!-- menu: logo à esquerda, seções no meio, relógio à direita -->
+    <Group id="nav" translation="[96,38]">
+      <Poster id="logo" uri="libpkg:/images/plasma/logo.png" width="259" height="55" translation="[0,2]" />
+      <Group id="navItems" />
+      <Label id="clock" translation="[1528,0]" width="200" height="60" horizAlign="right" vertAlign="center" color="0xFFFFFFCC"><Font role="font" uri="font:BoldSystemFontFile" size="28" /></Label>
+    </Group>
+
+    <!-- carregando (identidade B de design/plasma-identidade.html): as três células pulsam -->
+    <Group id="carga" visible="false">
+      <Rectangle width="1920" height="1080" color="0x0B0B0CFF" />
+      <Poster id="celR" uri="libpkg:/images/plasma/cel-r.png" width="110" height="230" translation="[855,355]" />
+      <Poster id="celG" uri="libpkg:/images/plasma/cel-g.png" width="110" height="230" translation="[905,355]" />
+      <Poster id="celB" uri="libpkg:/images/plasma/cel-b.png" width="110" height="230" translation="[955,355]" />
+      <Label id="cargaEtapa" translation="[0,601]" width="1920" horizAlign="center" color="0xFFFFFFFF"><Font role="font" uri="font:BoldSystemFontFile" size="34" /></Label>
+      <Label id="cargaDetalhe" translation="[0,653]" width="1920" horizAlign="center" color="0x8E8E93FF"><Font role="font" uri="font:SystemFontFile" size="26" /></Label>
+      <Animation id="pulsoR" duration="1.2" repeat="true" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celR.opacity" />
+      </Animation>
+      <Animation id="pulsoG" duration="1.2" repeat="true" delay="0.2" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celG.opacity" />
+      </Animation>
+      <Animation id="pulsoB" duration="1.2" repeat="true" delay="0.4" easeFunction="inOutQuad">
+        <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[1.0, 0.35, 1.0]" fieldToInterp="celB.opacity" />
+      </Animation>
+      <Timer id="cargaTimer" duration="1" repeat="true" />
+    </Group>
+
+    <PlasmaAviso id="aviso" visible="false" voltar="false" />
+
+    <Timer id="focusTimer" duration="0.35" />
+    <!-- menu: Início, Filmes e Séries abrem só de passar o foco (espera um instante para não carregar cada um no caminho) -->
+    <Timer id="navTimer" duration="0.2" />
+    <Timer id="rotateTimer" duration="9" repeat="true" />
+    <Timer id="clockTimer" duration="15" repeat="true" />
+
+    <!-- abertura do Plasma ao entrar pelo hub (a da Roku é do Cabral Hub); some sozinha -->
+    <Poster id="abertura" uri="libpkg:/images/plasma/splash.png" width="1920" height="1080" />
+    <Animation id="aberturaSai" duration="0.35" delay="0.9" easeFunction="inQuad">
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="abertura.opacity" />
+    </Animation>
+  </children>
+</component>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Baixa o catálogo do painel para cachefs:/plasma/vod.json. resultado = { ok } -->
+<component name="PlasmaCatalogo" extends="Task">
+  <interface>
+    <field id="resultado" type="assocarray" />
+    <field id="progresso" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaCatalogo.brs" />
+</component>

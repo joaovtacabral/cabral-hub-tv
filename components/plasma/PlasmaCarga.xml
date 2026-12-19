@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Lê as listas da configuração. resultado = { ok, canais, t } -->
+<component name="PlasmaCarga" extends="Task">
+  <interface>
+    <field id="resultado" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/plasmautil.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaCarga.brs" />
+</component>

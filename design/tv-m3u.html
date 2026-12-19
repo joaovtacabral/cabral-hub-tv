@@ -1,0 +1,339 @@
+<title>TV ao vivo do Cabral TV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&family=Unbounded:wght@800&family=VT323&display=swap">
+<style>
+  /* Layout: mesma página escura dos outros mockups do Cabral TV; cada opção aparece no tamanho da TV (16:9) ou na fileira real do hub */
+  :root {
+    color-scheme: dark;
+    --page: #08080A; --bg: #0E0E10; --panel: #18181B; --line: #2F2F35;
+    --text: #EFEFF1; --muted: #ADADB8; --accent: #FFD60A; --purple: #9146FF;
+    --live: #FF3B3B; --crt: #3CFF6B; --sky: #1E4FD8;
+    --font-ui: Inter, "Noto Sans", system-ui, sans-serif;
+    --font-brand: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+    --font-vt: VT323, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--text); font-family: var(--font-ui); padding-block: 40px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  header h1 { font-family: var(--font-brand); font-weight: 800; font-size: 30px; text-wrap: balance; }
+  header p, .sec > p { color: var(--muted); margin-top: 8px; font-size: 15px; line-height: 1.55; max-width: 72ch; }
+  .sec { display: flex; flex-direction: column; gap: 18px; }
+  .sec h2 { font-family: var(--font-brand); font-weight: 800; font-size: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card h3 { font-size: 16px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+  .card h3 .k { font-size: 12px; font-weight: 700; color: #111; background: var(--accent); padding: 2px 9px; border-radius: 999px; }
+  .card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .card.off { opacity: .35; }
+  .card h3 .ok { font-size: 12px; font-weight: 700; color: #111; background: var(--crt); padding: 2px 9px; border-radius: 999px; margin-left: auto; }
+
+  /* fileira do hub */
+  .hub { background: var(--bg); border-radius: 12px; padding: 22px 16px; display: flex; gap: 3%; align-items: center; overflow: hidden; }
+  .tile { position: relative; width: 22.5%; aspect-ratio: 300 / 190; max-width: 100%; flex: none; }
+  .tile svg, .tile img { display: block; width: 100%; height: 100%; border-radius: 6%/9.5%; }
+  .tile.focus::after { content: ""; position: absolute; inset: -5%; border: 3px solid #fff; border-radius: 9%/14%; }
+  .tw { width: 100%; height: 100%; background: var(--purple); border-radius: 6%/9.5%; display: grid; place-items: center; font: 800 clamp(11px, 1.6vw, 20px) var(--font-brand); color: #fff; }
+
+  /* tela da TV em 16:9; tudo dentro usa cqw (1cqw = 19,2px na TV) */
+  .tv { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden; container-type: inline-size; background: #000; }
+  .tv .vid { position: absolute; inset: 0; background:
+      radial-gradient(60% 70% at 30% 35%, #2b5d8c 0%, transparent 70%),
+      radial-gradient(50% 60% at 75% 70%, #8c5a2b 0%, transparent 70%),
+      linear-gradient(160deg, #12324d, #3a2a1a); }
+  .tv .vid.dim { filter: brightness(.35); }
+  .mono { display: grid; place-items: center; border-radius: .5cqw; font-weight: 700; color: #fff; flex: none; }
+
+  /* guia A: lista + prévia */
+  .gA { position: absolute; inset: 0; background: rgba(14,14,16,.94); padding: 3.4cqw 5cqw; display: grid; grid-template-columns: 1fr 30cqw; gap: 4cqw; }
+  .chips { display: flex; gap: .8cqw; margin-bottom: 1.6cqw; }
+  .chip { font-size: 1.15cqw; font-weight: 600; padding: .4cqw 1cqw; border-radius: 99px; background: var(--panel); color: var(--muted); white-space: nowrap; }
+  .chip.on { background: #fff; color: #111; }
+  .row { display: flex; align-items: center; gap: 1.2cqw; padding: .7cqw 1cqw; border-radius: .6cqw; font-size: 1.5cqw; }
+  .row .n { font-family: var(--font-vt); font-size: 2.2cqw; color: var(--muted); width: 3.4cqw; font-variant-numeric: tabular-nums; }
+  .row .mono { width: 3.2cqw; height: 2.4cqw; font-size: 1cqw; }
+  .row .g { margin-left: auto; color: var(--muted); font-size: 1.1cqw; }
+  .row.on { background: #fff; color: #111; }
+  .row.on .n, .row.on .g { color: #444; }
+  .row.dead { opacity: .35; }
+  .prev { display: flex; flex-direction: column; gap: 1cqw; padding-top: 3.6cqw; }
+  .prev .box { aspect-ratio: 4/3; border-radius: .6cqw; background: linear-gradient(160deg, #12324d, #3a2a1a); position: relative; }
+  .pill { display: inline-flex; align-items: center; gap: .4cqw; background: var(--live); color: #fff; font-weight: 700; font-size: 1cqw; padding: .2cqw .7cqw; border-radius: 99px; letter-spacing: .05em; }
+  .prev .box .pill { position: absolute; left: 1cqw; top: 1cqw; }
+  .prev b { font-size: 1.9cqw; }
+  .prev span { font-size: 1.2cqw; color: var(--muted); }
+
+  /* guia B: fileiras por categoria */
+  .gB { position: absolute; inset: 0; background: rgba(14,14,16,.94); padding: 3.4cqw 5cqw; display: flex; flex-direction: column; gap: 2cqw; }
+  .gB .top { display: flex; justify-content: space-between; font-size: 1.4cqw; color: var(--muted); font-weight: 600; }
+  .cat h4 { font-size: 1.6cqw; margin-bottom: .9cqw; }
+  .cat .line { display: flex; gap: 1.2cqw; }
+  .lt { width: 13cqw; flex: none; display: flex; flex-direction: column; gap: .5cqw; font-size: 1.15cqw; }
+  .lt .mono { width: 13cqw; height: 7.3cqw; font-size: 2cqw; }
+  .lt.on .mono { outline: .3cqw solid #fff; outline-offset: .3cqw; }
+  .lt span { color: var(--muted); }
+
+  /* guia C: grade de canais estilo videocassete, no azul do menu do Tubo */
+  .gC { position: absolute; inset: 0; background: #1A2FD6; padding: 3.6cqw 6cqw; font-family: var(--font-vt); color: #fff; display: flex; flex-direction: column; gap: 1.4cqw; }
+  .gC .hd { display: flex; justify-content: space-between; font-size: 4.6cqw; line-height: 1; }
+  .gC hr { border: 0; height: .3cqw; background: #fff; }
+  .gC .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; row-gap: .2cqw; font-size: 2.6cqw; line-height: 1.15; }
+  .gC .cols div { display: flex; gap: 1.4cqw; padding: 0 .6cqw; }
+  .gC .cols .on { background: #fff; color: #1A2FD6; }
+  .gC .ft { margin-top: auto; font-size: 2.2cqw; opacity: .85; }
+
+  /* avisos de canal */
+  .oA .num { position: absolute; right: 7cqw; top: 2cqw; font: 11.4cqw/1 var(--font-vt); color: var(--crt); text-shadow: .3cqw .3cqw 0 #000; }
+  .oA .nm { position: absolute; right: 7cqw; top: 13cqw; font: 4.2cqw/1 var(--font-vt); color: var(--crt); text-shadow: .3cqw .3cqw 0 #000; }
+  .oA .bar { position: absolute; left: 12.5cqw; right: 12.5cqw; bottom: 2.6cqw; background: rgba(0,0,0,.69); padding: 1cqw 3.3cqw; font: 3.4cqw/1.15 var(--font-vt); color: var(--crt); display: flex; justify-content: space-between; }
+  .oB .card2 { position: absolute; left: 5cqw; bottom: 4.4cqw; display: flex; gap: 1.6cqw; align-items: center; background: rgba(14,14,16,.88); border-radius: 1cqw; padding: 1.4cqw 2cqw 1.4cqw 1.4cqw; }
+  .oB .mono { width: 9cqw; height: 6.4cqw; font-size: 2cqw; }
+  .oB .t { display: flex; flex-direction: column; gap: .4cqw; }
+  .oB .t small { font-size: 1.2cqw; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .oB .t b { font-size: 2.6cqw; display: flex; gap: 1cqw; align-items: center; }
+  .oB .t b i { font-style: normal; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .oB .clock { position: absolute; right: 5cqw; top: 4cqw; font-size: 1.8cqw; font-weight: 700; background: rgba(14,14,16,.7); padding: .5cqw 1.2cqw; border-radius: .6cqw; }
+
+  /* busca */
+  .sbg { position: absolute; inset: 0; background: #0E0E10; }
+  .field { position: absolute; display: flex; align-items: center; gap: .3cqw; background: var(--panel); border: .25cqw solid #E11D48; border-radius: 1cqw; padding: 0 2cqw; font-size: 2.4cqw; font-weight: 700; color: #fff; }
+  .field i { display: inline-block; width: .25cqw; height: 2.6cqw; background: #E11D48; }
+  .field span { color: var(--muted); font-weight: 400; font-size: 1.4cqw; margin-left: auto; }
+  .kbd { position: absolute; display: grid; grid-template-columns: repeat(7, 1fr); gap: .6cqw; }
+  .kbd b { display: grid; place-items: center; background: #1F1F23; border-radius: .6cqw; font-size: 1.8cqw; color: #EFEFF1; aspect-ratio: 1.2; }
+  .kbd b.on { background: #fff; color: #111; }
+  .kbd b.w2 { grid-column: span 2; aspect-ratio: auto; font-size: 1.2cqw; }
+  .kbd b.w3 { grid-column: span 3; aspect-ratio: auto; font-size: 1.2cqw; }
+  .res { position: absolute; display: flex; flex-direction: column; gap: .4cqw; }
+  .res .row { font-size: 1.6cqw; }
+  .res .lbl { font-size: 1.15cqw; color: var(--muted); font-weight: 700; letter-spacing: .05em; margin-bottom: .6cqw; }
+  .res mark { background: none; color: #FF5C7A; font-weight: 700; }
+  .row.on mark { color: #E11D48; }
+  .dlg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60cqw; background: #2A2A30; border-radius: 1.2cqw; padding: 2.4cqw; display: flex; flex-direction: column; gap: 1.6cqw; box-shadow: 0 1cqw 4cqw rgba(0,0,0,.6); }
+  .dlg h5 { font-size: 2cqw; color: #fff; }
+  .dlg .f { background: #fff; color: #111; border-radius: .5cqw; padding: .8cqw 1.2cqw; font-size: 2cqw; }
+  .dlg .q { display: grid; grid-template-columns: repeat(10, 1fr); gap: .4cqw; }
+  .dlg .q b { display: grid; place-items: center; background: #3A3A42; color: #fff; border-radius: .4cqw; font-size: 1.5cqw; aspect-ratio: 1.3; }
+  .dlg .q b.on { background: #6C3BD8; }
+  .dlg .bt { display: flex; gap: 1cqw; justify-content: flex-end; }
+  .dlg .bt span { background: #3A3A42; color: #fff; border-radius: .5cqw; padding: .6cqw 1.6cqw; font-size: 1.4cqw; }
+  .dlg .bt span.on { background: #6C3BD8; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .fact b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+  @media (max-width: 640px) { .tile { width: 30%; } .hub .tile:nth-child(2) { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>TV ao vivo pela lista M3U</h1>
+    <p>Novo app do hub com os canais abertos da lista do Brasil da iptv-org. O PC lê a lista, testa os links e manda a grade pronta pra Roku. Nome, guia e aviso já escolhidos (zap, G1 e A2). Novo: onde fica a busca de canais, no bloco 4.</p>
+  </header>
+
+  <div class="facts">
+    <div class="fact"><b>402 canais na lista</b>Quase todos em HLS (.m3u8), que a Roku toca direto. Uns 10 são outros formatos e passam pelo PC.</div>
+    <div class="fact"><b>Numeração por faixa</b>Cada categoria ganha uma centena: 100 Geral, 200 Notícias, 300 Esportes, 400 Infantil, 500 Filmes e Séries…</div>
+    <div class="fact"><b>Canal fora do ar some</b>O PC testa os links de tempos em tempos; canal morto sai da grade em vez de virar tela preta.</div>
+  </div>
+
+  <section class="sec">
+    <h2>1. Nome e tile</h2>
+    <p>Rodada 2. Na fileira real do hub, ao lado de Twitch, Tubo e Combo. O tile novo está com o foco.</p>
+    <div class="grid" id="tiles"></div>
+  </section>
+
+  <section class="sec">
+    <h2>2. Guia de canais</h2>
+    <p>Abre com a seta pra esquerda, como no Tubo. Os quadradinhos coloridos são onde entram os logos que vêm na lista.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="k">G1</span>Lista com prévia<span class="ok">escolhida</span></h3>
+        <div class="tv"><div class="vid dim"></div>
+          <div class="gA">
+            <div>
+              <div class="chips"><span class="chip">Todos</span><span class="chip">Geral</span><span class="chip on">Notícias</span><span class="chip">Esportes</span><span class="chip">Infantil</span><span class="chip">Filmes</span></div>
+              <div id="gArows"></div>
+            </div>
+            <div class="prev"><div class="box"><span class="pill">● AO VIVO</span></div><b>CNN Brasil</b><span>203 · Notícias · 1080p</span></div>
+          </div>
+        </div>
+        <p>O mesmo jeito do guia do Tubo: lista à esquerda, prévia do canal à direita, categorias no topo. A mais rápida de navegar com 400 canais.</p>
+      </div>
+      <div class="card off">
+        <h3><span class="k">G2</span>Fileiras por categoria</h3>
+        <div class="tv"><div class="vid dim"></div>
+          <div class="gB"><div class="top"><span>Canais ao vivo</span><span>21:40</span></div><div id="gBcats"></div></div>
+        </div>
+        <p>Estilo app de streaming, com logos grandes. Bonito, mas mostra menos canais por vez.</p>
+      </div>
+      <div class="card off">
+        <h3><span class="k">G3</span>Grade de videocassete</h3>
+        <div class="tv">
+          <div class="gC">
+            <div class="hd"><span>CANAIS · NOTÍCIAS</span><span>21:40</span></div><hr>
+            <div class="cols" id="gCcols"></div>
+            <div class="ft">ESQ/DIR CATEGORIA   OK SINTONIZAR   VOLTAR SAIR</div>
+          </div>
+        </div>
+        <p>Combina com o menu azul do Tubo. Sem logos, só número e nome, bem anos 90.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>3. Aviso ao trocar de canal</h2>
+    <p>Aparece por 4 segundos com cima/baixo. A lista não traz programação, então o aviso mostra canal e categoria.</p>
+    <div class="grid">
+      <div class="card off">
+        <h3><span class="k">A1</span>Igual ao Tubo</h3>
+        <div class="tv oA"><div class="vid"></div>
+          <div class="num">203</div><div class="nm">CNN BRASIL</div>
+          <div class="bar"><span>NOTÍCIAS · AO VIVO</span><span>21:40</span></div>
+        </div>
+        <p>Número verde em VT323, tarja embaixo. Os dois apps ficam irmãos.</p>
+      </div>
+      <div class="card">
+        <h3><span class="k">A2</span>Cartão com logo<span class="ok">escolhida</span></h3>
+        <div class="tv oB"><div class="vid"></div>
+          <div class="clock">21:40</div>
+          <div class="card2"><div class="mono" style="background:#CC0000">CNN</div><div class="t"><small>Notícias · 1080p</small><b><i>203</i>CNN Brasil <span class="pill">● AO VIVO</span></b></div></div>
+        </div>
+        <p>No visual do hub, com o logo do canal. Mais cara de TV de hoje.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>4. Busca de canais</h2>
+    <p>Exemplo buscando "glo". Os resultados aparecem enquanto você digita, em qualquer categoria, e OK sintoniza.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="k">B1</span>Tela de busca, igual à da Twitch</h3>
+        <div class="tv"><div class="sbg"></div>
+          <div class="field" style="left:6cqw;right:6cqw;top:4.6cqw;height:5.6cqw">glo<i></i><span>3 canais</span></div>
+          <div class="kbd" id="kb1" style="left:6cqw;top:14cqw;width:40cqw"></div>
+          <div class="res" id="res1" style="left:50cqw;right:6cqw;top:14cqw"></div>
+        </div>
+        <p>Abre pelo chip "Buscar" no começo das categorias do guia. Mesmo teclado da busca da Twitch, então o hub fica com uma busca só. Tela cheia, o vídeo fica tocando por trás sem aparecer.</p>
+      </div>
+      <div class="card">
+        <h3><span class="k">B2</span>Dentro do guia</h3>
+        <div class="tv"><div class="sbg"></div>
+          <div class="field" style="left:5cqw;width:56cqw;top:3.4cqw;height:4.4cqw;font-size:2cqw">glo<i></i><span>3 canais</span></div>
+          <div class="res" id="res2" style="left:5cqw;width:56cqw;top:10.4cqw"></div>
+          <div class="kbd" id="kb2" style="left:65cqw;width:30cqw;top:10.4cqw"></div>
+        </div>
+        <p>O guia vira busca: o campo entra no lugar das categorias e o teclado no lugar do "no ar agora". A lista é a mesma do guia, só que filtrada. Abre com o botão de asterisco (*) no guia.</p>
+      </div>
+      <div class="card">
+        <h3><span class="k">B3</span>Teclado da própria Roku</h3>
+        <div class="tv"><div class="vid dim"></div>
+          <div class="dlg"><h5>Buscar canal</h5><div class="f">glo</div><div class="q" id="kb3"></div><div class="bt"><span class="on">Buscar</span><span>Cancelar</span></div></div>
+        </div>
+        <p>A caixa de digitar do sistema. Mais simples de fazer e aceita voz se o controle tiver microfone. Depois de buscar, o guia mostra só os resultados. Tem a cara da Roku, não a do Cabral TV.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const kb = (id, on) => { const el = document.getElementById(id); el.innerHTML = [..."abcdefghijklmnopqrstu"].map(c => `<b class="${c === on ? "on" : ""}">${c}</b>`).join("") + [..."vwxyz"].map(c => `<b>${c}</b>`).join("") + `<b>_</b><b>⌫</b><b class="w3">espaço</b><b class="w2">123</b><b class="w2">limpar</b>`; };
+    kb("kb1", "o"); kb("kb2", "o");
+    document.getElementById("kb3").innerHTML = [..."qwertyuiopasdfghjklçzxcvbnm-."].map(c => `<b class="${c === "o" ? "on" : ""}">${c}</b>`).join("");
+    const R = [["116", "Globoplay Novelas", "Geral", "GN", "#1E5BB8"], ["154", "TV Globo Brasília", "Geral", "TVG", "#0F62C8"], ["206", "GloboNews", "Notícias", "GN", "#C8102E"]];
+    const hl = n => n.replace(/(glo)/i, "<mark>$1</mark>");
+    const rows = sel => `<div class="lbl">RESULTADOS</div>` + R.map(([n, nm, cat, m, c], i) => `<div class="row${i === sel ? " on" : ""}"><span class="n">${n}</span><span class="mono" style="background:${c}">${m}</span>${hl(nm)}<span class="g">${cat}</span></div>`).join("");
+    document.getElementById("res1").innerHTML = rows(-1);
+    document.getElementById("res2").innerHTML = rows(-1);
+  })();
+</script>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const TUBO = "data:image/png;base64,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", COMBO = "data:image/png;base64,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";
+
+  // tiles: cada um desenhado em 300x190, como os PNG do hub
+  const TICKS = Array.from({ length: 23 }, (_, i) => `<rect x="${40 + i * 10}" y="${i % 5 ? 140 : 134}" width="2" height="${i % 5 ? 8 : 14}" fill="#FFB547"/>`).join("");
+  const TILES = [
+    { k: "N1", nome: "sinal", txt: "Curto, como tubo e combo. As barrinhas de sinal dizem que é coisa ao vivo, pegando de longe.",
+      svg: `<rect width="300" height="190" fill="#166534"/>
+        <text x="122" y="116" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="46" fill="#fff">sinal</text>
+        <g fill="#FFD60A"><rect x="222" y="100" width="10" height="16" rx="2"/><rect x="236" y="88" width="10" height="28" rx="2"/><rect x="250" y="76" width="10" height="40" rx="2"/><rect x="264" y="64" width="10" height="52" rx="2" opacity=".35"/></g>` },
+    { k: "N2", nome: "no ar", txt: "O que se diz quando o programa está passando. A bolinha vermelha com ondas é o transmissor.",
+      svg: `<rect width="300" height="190" fill="#141416"/>
+        <circle cx="70" cy="95" r="14" fill="#FF3B3B"/>
+        <g fill="none" stroke="#FF3B3B" stroke-width="5" stroke-linecap="round"><path d="M50 75 a28 28 0 0 0 0 40 M90 75 a28 28 0 0 1 0 40"/><path d="M38 63 a45 45 0 0 0 0 64 M102 63 a45 45 0 0 1 0 64" opacity=".5"/></g>
+        <text x="200" y="120" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="76" fill="#fff" letter-spacing="2">NO AR</text>` },
+    { k: "N3", nome: "sintonia", txt: "Lembra girar o botão do rádio até achar a estação. O mostrador com o ponteiro vermelho é o desenho.",
+      svg: `<rect width="300" height="190" fill="#2B1D14"/>
+        <text x="150" y="98" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="52" fill="#FFB547">sintonia</text>
+        ${TICKS}<rect x="178" y="124" width="4" height="34" rx="2" fill="#FF3B3B"/>` },
+    { k: "N4", nome: "onda", txt: "As ondas do ar que trazem o sinal. Também tem o sentido de pegar a onda, zapear sem compromisso.",
+      svg: `<rect width="300" height="190" fill="#0B2A6F"/>
+        <text x="150" y="104" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="64" fill="#fff">onda</text>
+        <path d="M40 142 q20 -18 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#5EC8FF" stroke-width="7" fill="none" stroke-linecap="round"/>` },
+    { k: "N5", nome: "aberta", txt: "De TV aberta, que é exatamente o que a lista tem: canais livres, sem assinatura.",
+      svg: `<rect width="300" height="190" fill="#FFD60A"/>
+        <text x="150" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="20" letter-spacing="8" fill="#141416">TV</text>
+        <text x="150" y="136" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="56" fill="#141416">aberta</text>` },
+    { k: "N6", nome: "zap", txt: "De zapear. Três letras, fica enorme no tile, e o raio dá a ideia de trocar rápido.",
+      svg: `<rect width="300" height="190" fill="#E11D48"/>
+        <text x="138" y="128" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="84" fill="#fff">zap</text>
+        <path d="M268 52 l-26 42 h20 l-14 40 40 -54 h-20 l14 -28z" fill="#FFD60A"/>` },
+    { k: "N7", nome: "dial", txt: "O botão giratório de escolher canal das TVs antigas. Ele aparece desenhado do lado do nome.",
+      svg: `<rect width="300" height="190" fill="#1F1F23"/>
+        <text x="128" y="122" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="80" fill="#fff">dial</text>
+        <circle cx="244" cy="96" r="30" fill="#3A3A42" stroke="#ADADB8" stroke-width="4"/><path d="M244 96 L262 76" stroke="#FFD60A" stroke-width="6" stroke-linecap="round"/>` },
+    { k: "N8", nome: "canais", txt: "O mais direto de todos. Os números em cima mostram a numeração por faixa.",
+      svg: `<rect width="300" height="190" fill="#155E75"/>
+        <g font-family="VT323, monospace" font-size="28" text-anchor="middle" fill="#155E75"><rect x="62" y="34" width="52" height="30" rx="6" fill="#fff"/><text x="88" y="57">101</text><rect x="124" y="34" width="52" height="30" rx="6" fill="#FFD60A"/><text x="150" y="57">203</text><rect x="186" y="34" width="52" height="30" rx="6" fill="#fff"/><text x="212" y="57">301</text></g>
+        <text x="150" y="140" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="64" fill="#fff">canais</text>` }
+  ];
+  const OLD = [
+    { k: "T1", nome: "parabólica", txt: "A antena que todo quintal do interior tinha e que pegava os canais abertos. Bem brasileiro e diz o que o app faz.",
+      svg: `<rect width="300" height="190" fill="#1E4FD8"/>
+        <g transform="translate(150 70)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+          <path d="M-38 -10 A44 44 0 0 0 22 40" /><path d="M-30 18 L-2 -4" /><circle cx="-2" cy="-4" r="5" fill="#FFD60A" stroke="none"/>
+          <path d="M-8 44 L-14 58 M-14 58 L14 58"/></g>
+        <path d="M168 34 a14 14 0 0 1 14 14 M168 20 a28 28 0 0 1 28 28" fill="none" stroke="#FFD60A" stroke-width="5" stroke-linecap="round"/>
+        <text x="150" y="160" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="34" fill="#fff">parabólica</text>` },
+    { k: "T2", nome: "antena", txt: "A antena de dois chifres em cima da TV. Curto, então a letra fica grande no tile.",
+      svg: `<rect width="300" height="190" fill="#F26B1D"/>
+        <g stroke="#2A1608" stroke-width="6" stroke-linecap="round"><path d="M150 72 L112 20"/><path d="M150 72 L190 24"/></g>
+        <circle cx="112" cy="20" r="7" fill="#2A1608"/><circle cx="190" cy="24" r="7" fill="#2A1608"/>
+        <rect x="118" y="66" width="64" height="14" rx="7" fill="#2A1608"/>
+        <text x="150" y="150" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="56" fill="#2A1608">antena</text>` },
+    { k: "T3", nome: "ao vivo", txt: "A plaquinha vermelha de estúdio que acende quando está no ar. Direto ao ponto.",
+      svg: `<rect width="300" height="190" fill="#141416"/>
+        <rect x="46" y="54" width="208" height="82" rx="14" fill="#FF3B3B"/>
+        <circle cx="86" cy="95" r="14" fill="#fff"/>
+        <text x="172" y="120" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="72" fill="#fff" letter-spacing="2">AO VIVO</text>` },
+    { k: "T4", nome: "zapping", txt: "O ato de ficar pulando canal no controle. Os números ao fundo lembram o mostrador.",
+      svg: `<rect width="300" height="190" fill="#0E3B2E"/>
+        <text x="150" y="80" text-anchor="middle" font-family="VT323, monospace" font-size="54" fill="#3CFF6B" opacity=".35">101 203 304</text>
+        <text x="150" y="140" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="62" fill="#fff">zapping</text>
+        <path d="M232 98 l-14 22 h12 l-8 20 22 -28 h-12 l8 -14z" fill="#FFD60A"/>` }
+  ];
+  const tg = document.getElementById("tiles");
+  for (const t of TILES) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<h3><span class="k">${t.k}</span>${t.nome}</h3>
+      <div class="hub"><div class="tile"><div class="tw">twitch</div></div><div class="tile"><img src="${TUBO}" alt="Tubo"></div><div class="tile"><img src="${COMBO}" alt="Combo"></div>
+      <div class="tile focus"><svg viewBox="0 0 300 190" role="img" aria-label="${t.nome}">${t.svg}</svg></div></div><p>${t.txt}</p>`;
+    tg.appendChild(c);
+  }
+
+  // canais reais da lista, numerados por faixa
+  const NEWS = [["201","BandNews","BN","#0050A0"],["202","Canal 38","38","#2E7D32"],["203","CNN Brasil","CNN","#CC0000"],["204","Canal UOL","UOL","#E0A100"],["205","Canal Metropolitano","CM","#6A1B9A"],["206","Canal Gov","GOV","#00796B"],["207","Jovem Pan News","JP","#B71C1C", true],["208","Record News","RN","#1565C0"]];
+  document.getElementById("gArows").innerHTML = NEWS.map(([n, nm, m, c, dead]) =>
+    `<div class="row${n === "203" ? " on" : ""}${dead ? " dead" : ""}"><span class="n">${n}</span><span class="mono" style="background:${c}">${m}</span>${nm}<span class="g">${dead ? "fora do ar" : "Notícias"}</span></div>`).join("");
+
+  const CATS = [["Notícias", NEWS.slice(0, 5)], ["Esportes", [["301","Band Sports","BS","#0050A0"],["302","Canal do Inter","INT","#C62828"],["303","Canal do Boi","BOI","#6D4C41"],["304","Canal Rural","CR","#558B2F"],["305","AgroCanal","AG","#2E7D32"]]]];
+  document.getElementById("gBcats").innerHTML = CATS.map(([cat, list], i) =>
+    `<div class="cat"><h4>${cat}</h4><div class="line">${list.map(([n, nm, m, c]) =>
+      `<div class="lt${i === 0 && n === "203" ? " on" : ""}"><span class="mono" style="background:${c}">${m}</span>${nm}<span>${n}</span></div>`).join("")}</div></div>`).join("");
+
+  document.getElementById("gCcols").innerHTML = NEWS.concat([["209","SBT News"],["210","TV Câmara"]]).filter(r => !r[4]).map(([n, nm]) =>
+    `<div class="${n === "203" ? "on" : ""}"><span>${n}</span><span>${nm.toUpperCase()}</span></div>`).join("");
+</script>

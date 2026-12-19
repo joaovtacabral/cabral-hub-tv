@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabral TV · Logos</title>
+<style>
+  @font-face { font-family: "NS Black"; src: url("../../fonts/NotoSans-Black.ttf"); font-weight: 900; }
+  :root { --bg: #0E0E10; --card: #18181B; --line: #2A2A30; --txt: #EFEFF1; --mut: #ADADB8; --p: #A970FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070708; color: var(--txt); font: 16px/1.5 system-ui, sans-serif; padding: 40px 16px 80px; }
+  h1 { font: 900 34px "NS Black", sans-serif; margin: 0 auto 6px; max-width: 1240px; }
+  .intro { color: var(--mut); max-width: 1240px; margin: 0 auto 36px; }
+  .opt { max-width: 1240px; margin: 0 auto 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .opt h2 { margin: 0 0 4px; font-size: 22px; }
+  .opt h2 b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--p); color: #fff; margin-right: 10px; font-size: 18px; }
+  .opt p { margin: 0 0 18px; color: var(--mut); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .lbl { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px; }
+  .tile, .head, .small { background: var(--bg); border-radius: 14px; display: grid; place-items: center; }
+  .tile { width: 360px; height: 270px; }
+  .head { width: 420px; height: 120px; justify-items: start; padding-left: 28px; }
+  .small { width: 168px; height: 105px; }
+  .tile svg, .head svg, .small svg { display: block; }
+  .word { font-family: "NS Black", sans-serif; font-weight: 900; }
+</style>
+</head>
+<body>
+<h1>Cabral TV · opções de logo</h1>
+<p class="intro">Cada opção aparece em três tamanhos: o ícone na lista de apps da Roku, o topo da tela inicial do app e o ícone pequeno. Me diz a letra que você aprova, ou o que misturar.</p>
+
+<!-- A: atual -->
+<div class="opt">
+  <h2><b>A</b>TV com C de play (a que está na TV agora)</h2>
+  <p>Televisão roxa com antenas, e um C que vira botão de play.</p>
+  <div class="row" data-logo="A"></div>
+</div>
+
+<div class="opt">
+  <h2><b>B</b>Monograma redondo</h2>
+  <p>Só um círculo roxo com o C e o play recortados. Mais limpo, sem desenho de TV.</p>
+  <div class="row" data-logo="B"></div>
+</div>
+
+<div class="opt">
+  <h2><b>C</b>Só escrita, TV na pílula</h2>
+  <p>Sem símbolo: "cabral" em minúsculas e "tv" dentro de uma pílula roxa.</p>
+  <div class="row" data-logo="C"></div>
+</div>
+
+<div class="opt">
+  <h2><b>D</b>Tela em contorno</h2>
+  <p>Televisão desenhada só com linha, com um play cheio no meio. Mais leve.</p>
+  <div class="row" data-logo="D"></div>
+</div>
+
+<div class="opt">
+  <h2><b>E</b>TV retrô em degradê</h2>
+  <p>Televisão antiga com botões do lado, degradê do roxo pro rosa e um play.</p>
+  <div class="row" data-logo="E"></div>
+</div>
+
+<div class="opt">
+  <h2><b>F</b>Selo CTV</h2>
+  <p>Quadrado arredondado com as iniciais CTV empilhadas, estilo selo de canal.</p>
+  <div class="row" data-logo="F"></div>
+</div>
+
+<script>
+const G = `<defs>
+  <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A970FF"/><stop offset="1" stop-color="#6420D8"/></linearGradient>
+  <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9146FF"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient>
+</defs>`;
+
+// símbolos em caixa 200x200
+const MARK = {
+  A: `<g stroke="#A970FF" stroke-width="9" stroke-linecap="round"><line x1="100" y1="44" x2="70" y2="16"/><line x1="100" y1="44" x2="130" y2="16"/></g>
+      <rect x="12" y="40" width="176" height="140" rx="40" fill="url(#gP)"/>
+      <path d="M128 84A34 34 0 1 0 128 136" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+      <path d="M116 98L142 110L116 122Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>`,
+  B: `<circle cx="100" cy="100" r="92" fill="url(#gP)"/>
+      <path d="M134 70A44 44 0 1 0 134 130" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+      <path d="M118 86L150 100L118 114Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>`,
+  D: `<rect x="16" y="34" width="168" height="120" rx="30" fill="none" stroke="#A970FF" stroke-width="14"/>
+      <line x1="70" y1="180" x2="130" y2="180" stroke="#A970FF" stroke-width="14" stroke-linecap="round"/>
+      <path d="M86 70L134 94L86 118Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>`,
+  E: `<rect x="8" y="30" width="184" height="144" rx="34" fill="url(#gR)"/>
+      <rect x="26" y="48" width="118" height="108" rx="22" fill="#0E0E10" opacity=".35"/>
+      <path d="M70 80L108 102L70 124Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+      <circle cx="168" cy="74" r="10" fill="#fff"/><circle cx="168" cy="106" r="10" fill="#fff" opacity=".6"/>
+      <rect x="40" y="174" width="18" height="16" rx="4" fill="#9146FF"/><rect x="142" y="174" width="18" height="16" rx="4" fill="#FF4FA3"/>`,
+  F: `<rect x="10" y="10" width="180" height="180" rx="46" fill="url(#gP)"/>
+      <text x="100" y="104" text-anchor="middle" class="word" font-size="74" fill="#fff" letter-spacing="-2">C</text>
+      <text x="100" y="162" text-anchor="middle" class="word" font-size="54" fill="#fff" letter-spacing="2">TV</text>`
+};
+
+// escrita: devolve svg do texto (x inicial, baseline, tamanho)
+function word(v, x, y, s, anchor) {
+  const a = anchor ? `text-anchor="${anchor}"` : "";
+  if (v === "C") {
+    // cabral + pílula tv
+    const tw = s * 2.95, pw = s * 1.25, ph = s * 0.92;
+    const total = tw + s * 0.25 + pw;
+    const x0 = anchor === "middle" ? x - total / 2 : x;
+    return `<text x="${x0}" y="${y}" class="word" font-size="${s}" fill="#fff" letter-spacing="-1">cabral</text>
+      <rect x="${x0 + tw + s * 0.25}" y="${y - ph * 0.86}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="#9146FF"/>
+      <text x="${x0 + tw + s * 0.25 + pw / 2}" y="${y - ph * 0.12}" text-anchor="middle" class="word" font-size="${s * 0.62}" fill="#fff">tv</text>`;
+  }
+  const tv = v === "E" ? "#FF7CC0" : "#A970FF";
+  return `<text x="${x}" y="${y}" ${a} class="word" font-size="${s}" fill="#fff" letter-spacing="-1">Cabral<tspan dx="0.22em" fill="${tv}">TV</tspan></text>`;
+}
+
+function render(v) {
+  const m = MARK[v];
+  let tile, head, small;
+  if (!m) {
+    tile = `<svg width="360" height="270">${G}${word(v, 180, 150, 66, "middle")}</svg>`;
+    head = `<svg width="380" height="70">${G}${word(v, 0, 52, 48)}</svg>`;
+    small = `<svg width="168" height="105">${G}${word(v, 84, 64, 30, "middle")}</svg>`;
+  } else {
+    tile = `<svg width="360" height="270">${G}<g transform="translate(120,24) scale(.6)">${m}</g>${word(v, 180, 228, 50, "middle")}</svg>`;
+    head = `<svg width="380" height="70">${G}<g transform="scale(.35)">${m}</g>${word(v, 88, 52, 44)}</svg>`;
+    small = `<svg width="168" height="105">${G}<g transform="translate(54,10) scale(.3)">${m}</g>${word(v, 84, 94, 22, "middle")}</svg>`;
+  }
+  return `<div><div class="tile">${tile}</div><div class="lbl">lista de apps da Roku</div></div>
+    <div><div class="head">${head}</div><div class="lbl">topo do app</div></div>
+    <div><div class="small">${small}</div><div class="lbl">pequeno</div></div>`;
+}
+
+document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = render(el.dataset.logo));
+// gradientes repetidos com o mesmo id funcionam, mas deixam só o primeiro: renomeia por svg
+document.querySelectorAll("svg").forEach((s, i) => {
+  s.innerHTML = s.innerHTML.replaceAll('id="gP"', `id="gP${i}"`).replaceAll("url(#gP)", `url(#gP${i})`)
+                           .replaceAll('id="gR"', `id="gR${i}"`).replaceAll("url(#gR)", `url(#gR${i})`);
+});
+</script>
+</body>
+</html>

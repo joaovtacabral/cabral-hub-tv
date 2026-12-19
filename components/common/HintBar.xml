@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Dicas de controle: hints = [ { key: "ok", label: "assistir" }, ... ]
+     key = nome do PNG em images/keys (ok, up, down, left, right, play, back, ff, rew, star, replay). -->
+<component name="HintBar" extends="Group">
+  <interface>
+    <field id="hints" type="array" onChange="draw" />
+    <field id="size" type="integer" value="40" />
+    <field id="color" type="string" value="0xADADB8FF" />
+    <!-- espaço entre uma dica e a próxima -->
+    <field id="gap" type="integer" value="40" />
+  </interface>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub draw()
+        m.top.removeChildrenIndex(m.top.getChildCount(), 0)
+        if m.top.hints = invalid then return
+        s = m.top.size
+        f = CreateObject("roSGNode", "Font")
+        f.uri = "font:SystemFontFile"
+        f.size = Int(s * 0.55)
+        x = 0
+        for each h in m.top.hints
+            p = m.top.createChild("Poster")
+            p.uri = "libpkg:/images/keys/" + h.key + ".png"
+            p.width = s
+            p.height = s
+            p.translation = [x, 0]
+            x = x + s + 12
+            l = m.top.createChild("Label")
+            l.font = f
+            l.text = h.label
+            l.color = m.top.color
+            l.height = s
+            l.vertAlign = "center"
+            l.translation = [x, 0]
+            x = x + l.boundingRect().width + m.top.gap
+        end for
+    end sub
+    ]]>
+  </script>
+</component>

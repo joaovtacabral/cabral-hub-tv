@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Avisos e erros</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Avisos e erros</h1>
+  <p class="lead">Hoje: título e texto centralizados na fonte do sistema, sem saída a não ser Voltar. Erros que travam a tela (Sem sinal, Nenhum canal no ar, Não deu para abrir) ganham botões: <b>Tentar de novo</b> e <b>Voltar</b>. Cada opção mostra o erro do Início e o do player.</p>
+  <div id="ops"></div>
+  <h2 style="margin-top:70px">Aviso de passagem: canal fora do ar</h2>
+  <p class="lead">Aparece por uns segundos enquanto o ao vivo pula para o canal seguinte. Também vale para "Sintonizando".</p>
+  <div id="ops2"></div>
+</div>
+<script>
+var V = "https://image.tmdb.org/t/p/w1280/xLJvgWNd56QLsucR8AbILzabSpr.jpg";
+var anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px #0A84FF;";
+function A(st, inner) { return '<div class="a" style="' + st + '">' + (inner || '') + '</div>' }
+function tv(h) { return '<div class="tv"><div class="s">' + h + '</div></div>' }
+function kick(t, cor) { return '<span style="font-size:22px;font-weight:800;letter-spacing:2px;color:' + (cor || '#ADADB8') + '">' + t + '</span>' }
+function btn(txt, f, prim) { return '<div style="height:72px;padding:0 42px;border-radius:14px;display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;' + (prim ? 'background:#fff;color:#0B0B0C;' : 'background:rgba(255,255,255,.2);color:#fff;') + (f ? anelF : '') + '">' + txt + '</div>' }
+function btns(x, y, centro) { return A('left:' + x + 'px;top:' + y + 'px;display:flex;gap:18px;' + (centro ? 'width:1920px;justify-content:center;left:0;' : ''), btn('↻  Tentar de novo', true, true) + btn('Voltar', false, false)) }
+function cel(x, y, s, apagadas) { var c = ['#FF3B30', '#34C759', '#0A84FF']; var r = ''; for (var i = 0; i < 3; i++) { var on = !apagadas || apagadas.indexOf(i) < 0; r += A('left:' + (x + i * s * .45) + 'px;top:' + y + 'px;width:' + (s * .32) + 'px;height:' + (s * 1.05) + 'px;border-radius:' + s + 'px;background:' + (on ? c[i] : 'rgba(255,255,255,.12)') + ';' + (on ? 'box-shadow:0 0 ' + (s * .3) + 'px ' + c[i] + '88' : '')) } return r }
+function topo() { return A('left:96px;top:40px', '<span class="logo" style="font-size:34px"><span class="cel"><i></i><i></i><i></i></span>plasma</span>') + A('left:1600px;top:44px;width:224px;text-align:right;font-size:30px;font-weight:700', '21:42') }
+var T = { home: ["Sem sinal", "O Plasma não conseguiu carregar. Confira a internet da TV e tente de novo."], play: ["Não deu para abrir", "O painel não respondeu ou recusou a conexão. A conta aceita uma por vez: feche em outro aparelho e tente de novo."] };
+function E1(k) { return (k === 'play' ? A('left:0;top:0;width:1920px;height:1080px;background:#000') : topo()) + cel(910, 330, 100, [0, 1, 2].filter(function (i) { return i !== 0 })) + A('left:0;top:480px;width:1920px;text-align:center;font-family:var(--tit);font-size:72px;font-weight:700;letter-spacing:-2px', T[k][0]) + A('left:460px;top:580px;width:1000px;text-align:center;font-size:30px;line-height:1.45;color:#ADADB8', T[k][1]) + btns(0, 720, true) }
+function E2(k) { return (k === 'play' ? A('left:0;top:0;width:1920px;height:1080px;background:url(' + V + ') center/cover;filter:blur(18px) brightness(.3)') : topo()) + A('left:96px;top:380px;display:flex;align-items:center;gap:14px', '<i style="display:block;width:14px;height:14px;border-radius:7px;background:#FF3B30"></i>' + kick(k === 'play' ? 'ERRO NO PLAYER' : 'SEM CONEXÃO', '#FF3B30')) + A('left:96px;top:420px;font-family:var(--tit);font-size:120px;font-weight:700;letter-spacing:-4px', T[k][0]) + A('left:96px;top:570px;width:1000px;font-size:32px;line-height:1.45;color:#D0D0D6', T[k][1]) + btns(96, 720) }
+function E3(k) { return (k === 'play' ? A('left:0;top:0;width:1920px;height:1080px;background:#000') : topo()) + A('left:560px;top:260px;width:800px;height:560px;border-radius:32px;background:#16161A;border:2px solid rgba(255,255,255,.06)') + A('left:900px;top:320px;width:120px;height:120px;border-radius:60px;background:rgba(255,59,48,.16)', '<div style="position:absolute;left:30px;top:30px;width:60px;height:60px;font-size:56px;line-height:60px;text-align:center;color:#FF3B30;font-weight:900">!</div>') + A('left:560px;top:470px;width:800px;text-align:center;font-family:var(--tit);font-size:60px;font-weight:700;letter-spacing:-1.5px', T[k][0]) + A('left:620px;top:556px;width:680px;text-align:center;font-size:28px;line-height:1.45;color:#ADADB8', T[k][1]) + btns(0, 700, true) }
+function E4(k) { var cor = k === 'play' ? '#0A84FF' : '#FF3B30'; return (k === 'play' ? A('left:0;top:0;width:1920px;height:1080px;background:#000') : topo()) + A('left:0;top:0;width:1920px;height:1080px;background:radial-gradient(800px 500px at 50% 45%,' + cor + '22,transparent)') + cel(880, 300, 140, [1, 2]) + A('left:0;top:500px;width:1920px;text-align:center', kick(k === 'play' ? 'ESSE VÍDEO NÃO ABRIU' : 'SEM INTERNET', cor)) + A('left:0;top:540px;width:1920px;text-align:center;font-family:var(--tit);font-size:88px;font-weight:700;letter-spacing:-3px', T[k][0]) + A('left:460px;top:650px;width:1000px;text-align:center;font-size:30px;line-height:1.45;color:#ADADB8', T[k][1]) + btns(0, 790, true) }
+var O = [
+ ["H", "Hoje", "Texto centralizado na fonte do sistema, sem botões.", function (k) { return (k === 'play' ? A('left:0;top:0;width:1920px;height:1080px;background:#000') : '') + A('left:0;top:440px;width:1920px;text-align:center;font-size:52px;font-weight:700', T[k][0]) + A('left:360px;top:520px;width:1200px;text-align:center;font-size:30px;color:#A9A9B3', T[k][1]) }],
+ ["E1", "Marca com célula apagada", "As três células da marca, só a vermelha acesa (o sinal que caiu). Título em Space Grotesk e os botões no meio.", E1],
+ ["E2", "Como o destaque", "Alinhado à esquerda como o topo do Início: etiqueta vermelha com ponto, título enorme, texto e botões. No player, o último quadro do vídeo desfocado no fundo.", E2],
+ ["E3", "Cartão no meio", "Um cartão escuro com ícone de alerta vermelho, título, texto e botões, por cima da tela.", E3],
+ ["E4", "Brilho da cor", "Fundo com um brilho suave da cor do erro (vermelho para sinal, azul para vídeo), a célula acesa grande, etiqueta, título e botões.", E4]
+];
+var h = '';
+O.forEach(function (o) { h += '<section class="op"><h2><span' + (o[0] === "H" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p><div class="par"><div><div class="rot">INÍCIO SEM SINAL</div>' + tv(o[3]('home')) + '</div><div><div class="rot">PLAYER NÃO ABRIU</div>' + tv(o[3]('play')) + '</div></div></section>' });
+document.getElementById("ops").innerHTML = h;
+var LOGO = '<div style="width:100%;height:100%;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--tit);font-weight:700;font-size:34px;color:#111"><span id=lg>CNN</span></div>';
+function osd(tag, cor, num, nome) { num = num || '201'; nome = nome || 'CNN Brasil'; return A('left:0;top:700px;width:1920px;height:380px;background:linear-gradient(0deg,rgba(11,11,12,.95) 15%,transparent)') + A('left:96px;top:840px;width:124px;height:124px', LOGO) + A('left:250px;top:842px;display:flex;align-items:center;gap:10px', '<i style="display:block;width:12px;height:12px;border-radius:6px;background:' + cor + '"></i>' + kick(tag, '#fff') + '<span style="margin-left:14px">' + kick('NOTÍCIAS', '#0A84FF') + '</span>') + A('left:250px;top:878px;font-family:var(--tit);font-size:80px;font-weight:700;letter-spacing:-2px', '<span style="color:rgba(255,255,255,.4)">' + num + '</span> ' + nome) }
+var O2 = [
+ ["H", "Hoje", "Texto no meio da tela preta.", A('left:0;top:440px;width:1920px;text-align:center;font-size:56px;font-weight:700', 'Canal fora do ar') + A('left:0;top:530px;width:1920px;text-align:center;font-size:30px;color:#ADADB8', 'Pulando para o próximo')],
+ ["T1", "No aviso do canal", "Usa o aviso do canal que já existe: a etiqueta troca SINTONIZANDO por FORA DO AR em vermelho, e uma linha embaixo diz para onde vai. Sem nada no meio da tela.", osd('FORA DO AR', '#FF3B30') + A('left:250px;top:982px;font-size:28px;color:#ADADB8', 'Pulando para <b style="color:#fff">202 Globo News</b>')],
+ ["T2", "Pílula no topo", "Uma pílula escura no alto, no meio, com ponto vermelho. O aviso do canal embaixo continua normal, já com o canal seguinte sintonizando.", osd('SINTONIZANDO', '#ADADB8', '202', 'Globo News') + A('left:660px;top:60px;width:600px;height:72px;border-radius:36px;background:rgba(20,20,23,.92);display:flex;align-items:center;justify-content:center;gap:14px;font-size:26px;font-weight:700', '<i style="display:block;width:12px;height:12px;border-radius:6px;background:#FF3B30"></i>201 CNN Brasil está fora do ar')],
+ ["T3", "Células no meio", "As três células no meio da tela, a vermelha piscando, com o texto embaixo. Mesmo desenho do carregamento, para mostrar que está trocando.", cel(905, 400, 90, [1, 2]) + A('left:0;top:520px;width:1920px;text-align:center;font-family:var(--tit);font-size:52px;font-weight:700', 'Canal fora do ar') + A('left:0;top:592px;width:1920px;text-align:center;font-size:28px;color:#ADADB8', 'Pulando para 202 Globo News')]
+];
+var h2 = '';
+O2.forEach(function (o) { h2 += '<section class="op"><h2><span' + (o[0] === "H" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p><div class="par"><div>' + tv(o[3]) + '</div><div></div></div></section>' });
+document.getElementById("ops2").innerHTML = h2;
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

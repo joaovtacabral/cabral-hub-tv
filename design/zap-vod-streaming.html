@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zap Estilo Streaming</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#050505; --bg:#0B0B0C; --panel:#17171A; --panel2:#232327; --line:#2F2F35;
+  --text:#F2F2F4; --muted:#A9A9B3; --zap:#FF3B3B; --accent:#FFD60A;
+  --ui: Inter, system-ui, sans-serif; --brand: Unbounded, Inter, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 80px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--brand);font-size:34px;letter-spacing:-.5px}
+h1 b{color:var(--zap)}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.5}
+h2{font-size:22px;margin:52px 0 6px}
+.q{color:var(--muted);margin-bottom:18px;line-height:1.5;max-width:920px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:28px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.opt h3{font-size:17px;margin-bottom:4px}
+.opt h3 span{display:inline-block;background:var(--zap);color:#fff;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:14px}
+.opt p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:10px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:18px;font-size:15px}
+.note b{color:var(--text)}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.full{grid-column:1/-1}
+
+.bb{position:absolute;inset:0;background:center/cover no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.96) 0%,rgba(11,11,12,.7) 35%,rgba(11,11,12,0) 65%),linear-gradient(0deg,var(--bg) 0%,rgba(11,11,12,.85) 30%,rgba(11,11,12,0) 60%)}
+.logo{font-family:var(--brand);color:var(--zap);font-size:44px}
+.nav{position:absolute;left:96px;top:52px;display:flex;align-items:center;gap:56px;font-size:30px;font-weight:700;color:var(--muted)}
+.nav .on{color:var(--text);position:relative}
+.nav .on:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:5px;border-radius:3px;background:var(--zap)}
+.clock{position:absolute;right:96px;top:60px;font-size:30px;font-weight:700;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:800;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.tag:before{content:"";width:28px;height:28px;border-radius:7px;background:var(--zap)}
+.title{font-size:96px;font-weight:900;line-height:.95;letter-spacing:-2px}
+.meta{font-size:28px;color:#d4d4da;display:flex;gap:22px;align-items:center}
+.meta .m{color:#4ade80;font-weight:800}
+.meta .b{border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:22px;font-weight:700}
+.syn{font-size:30px;line-height:1.42;color:#dadae0}
+.btn{display:inline-flex;align-items:center;gap:16px;font-size:32px;font-weight:800;padding:20px 46px;border-radius:12px;background:rgba(110,110,120,.55);color:var(--text);margin-right:18px}
+.btn.on{background:var(--text);color:#111}
+.tri{width:0;height:0;border-left:24px solid currentColor;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.rowt{font-size:32px;font-weight:800;margin-bottom:18px}
+.row{display:flex;gap:18px;align-items:flex-end}
+.card{flex:none;border-radius:12px;background:var(--panel2) center/cover no-repeat;position:relative;transition:none}
+.card.sel{outline:6px solid var(--text);outline-offset:3px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.25);border-radius:0 0 12px 12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--zap)}
+.live{position:absolute;left:14px;top:14px;background:var(--zap);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px}
+.chlogo{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:#111;background:#f1efe8}
+.rail{position:absolute;left:0;top:0;bottom:0;width:140px;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,0));display:flex;flex-direction:column;align-items:center;padding-top:70px;gap:44px}
+.rail .ic{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--muted)}
+.rail .ic.on{background:var(--text);color:#111}
+.hint{position:absolute;right:96px;bottom:36px;display:flex;gap:34px;font-size:22px;color:var(--muted)}
+.hint i{font-style:normal;display:inline-block;border:2px solid var(--line);border-radius:8px;padding:0 10px;margin-right:10px;color:var(--text);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><b>zap</b> · estilo streaming</h1>
+  <p class="lead">Estrutura inspirada nos apps de streaming: destaque grande no topo, fileiras horizontais e tela de detalhes sobre a imagem do título. A identidade continua a do Zap. Capas, imagens e textos vêm do painel.</p>
+
+  <h2>1. Tela inicial</h2>
+  <p class="q">Ao vivo, Filmes e Séries ficam no mesmo lugar. Os canais entram como uma fileira, e abrir um deles volta para o Zap de hoje, com a guia.</p>
+  <div class="grid">
+    <div class="opt"><h3><span>E1</span>Menu no topo</h3><p>O menu fica em cima do destaque e some quando você desce para as fileiras.</p><div class="tv" data-m="e1"></div></div>
+    <div class="opt"><h3><span>E2</span>Menu lateral recolhido</h3><p>Como nos apps de streaming na TV: ícones na esquerda, que abrem com os nomes ao apertar esquerda.</p><div class="tv" data-m="e2"></div></div>
+  </div>
+
+  <h2>2. Navegando nas fileiras</h2>
+  <p class="q">Ao descer, o destaque encolhe e passa a mostrar o título em foco: imagem, nota, duração e sinopse mudam conforme você anda pela fileira.</p>
+  <div class="grid">
+    <div class="opt full"><h3><span>F1</span>Destaque acompanha o foco</h3><p>Fileira em cima de fileira, com a capa em foco maior que as outras. Filmes com progresso mostram a barra vermelha.</p><div class="tv" data-m="f1"></div></div>
+  </div>
+
+  <h2>3. Filme e série</h2>
+  <div class="grid">
+    <div class="opt"><h3><span>T1</span>Filme</h3><p>Tela de detalhes sobre a imagem do filme. Se já começou, o botão principal vira "Continuar".</p><div class="tv" data-m="t1"></div></div>
+    <div class="opt"><h3><span>T2</span>Série</h3><p>Episódios em fileira com seletor de temporada. Como o painel não manda imagem por episódio, cada cartão usa a imagem da série com o número por cima.</p><div class="tv" data-m="t2"></div></div>
+  </div>
+
+  <div class="note">
+    <b>Limites dos dados do painel:</b> as listas trazem só capas em pé. A imagem larga de fundo é buscada quando o título entra em foco ou é aberto, então o destaque pode levar meio segundo para trocar de imagem. Os episódios vêm sem título e sem descrição. A categoria adulta fica oculta. Como a conta aceita 1 conexão, não há vídeo de prévia tocando no destaque.
+  </div>
+</div>
+
+<script>
+const T="https://image.tmdb.org/t/p/";
+const F=[["The Mosquito Bowl","zTCY09GmAd3ZtIIiOTs2sqfVoLG","7,6","2h09","Guerra, Drama","nfcXn5yvBejpbljQIBrTlOMQZoC","Depois de Pearl Harbor, quatro astros do futebol americano universitário se alistam nos fuzileiros navais e descobrem o poder da amizade e o preço da guerra."],
+["Vicentina Pede Desculpas","v6JBUlm6nIYx3ixF38I5ZVpQZgq","8,0","2h26","Drama","tTevcc0y0EQLeEyg4aMsrGyy7NO"],
+["Pregadore$ no Horário Nobre","2DhObi3tET5JtvGP1BwvXdbkQv2","6,3","1h55","Documentário","kWuGqljCzwqRm36qDXU85Yh6VhM"],
+["A Última Refeição","uDsZs8kzMayn3mbuinu4YNXuldZ","7,9","2h03","Romance, Drama","u3riq0UYL2aowB6u1xScMfDUFmr"],
+["Perfeitos Mentirosos","lKgbxuLuupPgIUAw0Ren7ZlOHLg","7,5","1h48","Drama, Thriller","mdBElS5YjpZPkB9DNYjgxwWgXcv"],
+["Tipo Irmãs","fLOzL7A81v6V0BKWXXjfeT1ehkw","7,2","1h47","Animação, Família","g1bEboMx1a8JCg1jXeDCh24RtgW"],
+["Correndo para o Natal","38xHqU2bKbsXs0KD8bXtrDFpc8n"],["Chiara Ferragni: De Frente","feygypjrjjPS0OroINFLjJ5AiK5"],["Rob Lowe: The Outsider","dydflxYhZ0UCS5gaz8iCKFcEAvE"],["O Pequeno Guerreiro","79VKzdDYRCvfZWNAEYBoPxeEHm6"],["Mickey: Esqueceram de Mim","kP0b3TwI3sb4nuzIvwjbM5NuTgf"],["Quasímodo","gs5gsFA8FN9Oxur6utsCwjVDh78"],["Stargate","2wk4HYvaROrDJ1AgXo7lWI3c5zs"],["Ajuste de Contas","AfYLe1Kr73eXOyEaagBbQdWP0pO"]];
+const S=[["Desejo Proibido","jWDIAVWrgRGtMKxe1nb14eU8sGi","xLJvgWNd56QLsucR8AbILzabSpr"],["Berserk: The Golden Age Arc","nBfvjoAeEBGaMA5W4vUrvTmSSHe","d5KadFqzjnT4jkjxcdOkcvaCGLx"],["Leão: A Alcateia Marsh","2X7Kv5y3lQWrhBlieva6Q56qdGZ","xc5PQ22igs1F3OyJ1vXVTZW6793"],["Lovesick","pWXx3zHzIX91VWM0oJGJtisce0Q","p88etcwHyxZqmKn2j8dGBC2EcpS"],["Além Das Nuvens","lUZohwRbOHriUm5Y9yyItDEJ1bh","aYtWVJ5mUkPRFghrCHbc3I2v4WE"],["Mistérios Sem Solução","1bOXbWqNsRU2ykPiE586I18coLf"],["HIGH SCORE","5NYXyNKU9GyyTCsY7qIPSeeW0FH"],["Nero","hsFdvnWW0SutEzgrt3OL6HprQOr"],["Mo","x3ojdK36AKestQaL2nAE6A7JYWO"],["Cilada","A5NUs3P4NvuZe1FZBorA8qdHdBk"]];
+const CH=[["SBT","#1E4FD8","1916"],["Globo","#0b0b0b","1902"],["Band","#d42b2b","1871"],["Record","#2b56d4","1955"],["CNN","#cc0000","1882"],["ESPN","#111","1887"]];
+const p=(id,w="w500")=>`url(${T}${w}/${id}.jpg)`;
+const card=(id,w,h,o={})=>`<div class="card${o.sel?" sel":""}" style="width:${w}px;height:${h}px;background-image:${p(id,o.big?"w780":"w500")}">${o.prog?`<div class="prog"><i style="width:${o.prog}%"></i></div>`:""}</div>`;
+const hint=a=>`<div class="hint">${a.map(([k,t])=>`<span><i>${k}</i>${t}</span>`).join("")}</div>`;
+const chRow=(sel)=>`<div class="row">${CH.map((c,i)=>`<div class="card chlogo" style="width:300px;height:170px;${i==sel?"outline:6px solid var(--text);outline-offset:3px":""}"><span class="live">AO VIVO</span><span style="color:${c[1]}">${c[0]}</span><span style="position:absolute;right:14px;bottom:10px;font-size:20px;color:#666;font-weight:700">${c[2]}</span></div>`).join("")}</div>`;
+const hero=(f,top,w=900)=>`
+  <div style="position:absolute;left:96px;top:${top}px;width:${w}px">
+    <div class="tag" style="margin-bottom:22px">Filme</div>
+    <div class="title" style="margin-bottom:26px">${f[0]}</div>
+    <div class="meta" style="margin-bottom:24px"><span class="m">★ ${f[2]}</span><span>${f[3]}</span><span>${f[4]}</span></div>
+    ${f[6]?`<div class="syn" style="margin-bottom:40px">${f[6]}</div>`:""}`;
+
+const M={
+e1:()=>`
+  <div class="bb" style="background-image:${p(F[0][5],"original")}"></div><div class="shade"></div>
+  <div class="nav"><span class="logo">zap</span><span class="on">Início</span><span>Ao vivo</span><span>Filmes</span><span>Séries</span><span style="display:flex;align-items:center;gap:14px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Buscar</span></div><div class="clock">20:41</div>
+  ${hero(F[0],230)}<span class="btn on"><span class="tri"></span>Assistir</span><span class="btn">ⓘ Detalhes</span></div>
+  <div style="position:absolute;left:96px;top:820px"><div class="rowt">Continuar assistindo</div>
+    <div class="row">${[3,5,1,4,2,9].map((k,i)=>`<div class="card" style="width:300px;height:170px;background-image:${p(F[k][5]||F[k][1],"w780")}"><div class="prog"><i style="width:${[40,72,15,55,88,30][i]}%"></i></div></div>`).join("")}</div></div>`,
+e2:()=>`
+  <div class="bb" style="background-image:${p(S[1][2],"original")}"></div><div class="shade"></div>
+  <div class="rail"><span class="logo" style="font-size:30px">z</span>${["🔍","⌂","📡","🎬","🎞"].map((e,i)=>`<div class="ic${i==1?" on":""}">${e}</div>`).join("")}</div>
+  <div class="clock">20:41</div>
+  <div style="position:absolute;left:200px;top:200px;width:900px">
+    <div class="tag" style="margin-bottom:22px">Série</div>
+    <div class="title" style="margin-bottom:26px">Berserk: The Golden Age Arc</div>
+    <div class="meta" style="margin-bottom:24px"><span class="m">★ 9,0</span><span>1 temporada</span><span>Animação, Drama</span></div>
+    <div class="syn" style="margin-bottom:40px">Guts é um mercenário solitário em uma terra arrasada por uma guerra de cem anos. Seu talento atrai a atenção de Griffith, que o recruta para o Bando do Falcão.</div>
+    <span class="btn on"><span class="tri"></span>Assistir</span><span class="btn">ⓘ Detalhes</span></div>
+  <div style="position:absolute;left:200px;top:820px"><div class="rowt">Canais ao vivo</div>${chRow(-1)}</div>`,
+f1:()=>`
+  <div class="bb" style="background-image:${p(F[3][5],"original")};height:640px;left:560px;background-position:center 25%"></div>
+  <div style="position:absolute;left:560px;right:0;top:0;height:640px;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,12,.3) 40%,rgba(11,11,12,0) 100%),linear-gradient(0deg,var(--bg) 2%,rgba(11,11,12,0) 45%)"></div>
+  <div class="nav" style="opacity:0"></div><div class="clock">20:41</div>
+  <div style="position:absolute;left:96px;top:90px;width:980px">
+    <div class="tag" style="margin-bottom:18px">Filme</div>
+    <div class="title" style="font-size:80px;margin-bottom:22px">${F[3][0]}</div>
+    <div class="meta" style="margin-bottom:22px"><span class="m">★ ${F[3][2]}</span><span>${F[3][3]}</span><span>${F[3][4]}</span></div>
+    <div class="syn" style="font-size:28px">Durante uma missão secreta, a rota de fuga de Bekir se cruza com a da jovem pianista Sebahat, dando início a acontecimentos que selarão o destino dos dois.</div>
+  </div>
+  <div style="position:absolute;left:96px;top:540px"><div class="rowt">Lançamentos</div>
+    <div class="row">${[0,1,2,3,4,5,6,7,8].map((k,i)=>card(F[k][1],i==3?236:196,i==3?354:294,{sel:i==3})).join("")}</div></div>
+  <div style="position:absolute;left:96px;top:968px"><div class="rowt" style="color:var(--muted)">Séries em alta</div>
+    <div class="row">${S.slice(0,9).map(s=>`<div class="card" style="width:196px;height:120px;background-image:${p(s[1])};background-position:center 20%"></div>`).join("")}</div></div>`,
+t1:()=>`
+  <div class="bb" style="background-image:${p(F[0][5],"original")}"></div><div class="shade"></div><div class="clock">20:41</div>
+  ${hero(F[0],170,940)}
+    <div style="font-size:24px;color:var(--muted);margin:-14px 0 40px">Com Nicholas Galitzine, Bill Skarsgård, Ray Nicholson</div>
+    <span class="btn on"><span class="tri"></span>Continuar</span><span class="btn">↺ Do início</span><span class="btn">＋ Minha lista</span>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:34px;font-size:24px;color:var(--muted)"><div style="width:420px;height:8px;background:rgba(255,255,255,.25);border-radius:4px"><div style="width:33%;height:100%;background:var(--zap);border-radius:4px"></div></div>Faltam 1h27</div>
+  </div>
+  ${hint([["OK","assistir"],["⟵","voltar"]])}`,
+t2:()=>`
+  <div class="bb" style="background-image:${p(S[3][2],"original")};height:720px"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.95) 0%,rgba(11,11,12,.55) 40%,rgba(11,11,12,0) 70%),linear-gradient(0deg,var(--bg) 34%,rgba(11,11,12,0) 70%)"></div><div class="clock">20:41</div>
+  <div style="position:absolute;left:96px;top:110px;width:900px">
+    <div class="tag" style="margin-bottom:20px">Série</div>
+    <div class="title" style="margin-bottom:24px">Lovesick</div>
+    <div class="meta" style="margin-bottom:24px"><span class="m">★ 7,0</span><span>1 temporada</span><span>Comédia</span></div>
+    <div class="syn" style="margin-bottom:36px;font-size:28px">Em busca do amor verdadeiro, Dylan é diagnosticado com clamídia. Com os amigos Evie e Luke, ele revive seu passado amoroso ao informar o quadro a todas as ex.</div>
+    <span class="btn on"><span class="tri"></span>Continuar T1:E3</span><span class="btn">＋ Minha lista</span>
+  </div>
+  <div style="position:absolute;left:96px;top:690px;display:flex;align-items:center;gap:30px;font-size:32px;font-weight:800">
+    <span style="background:var(--panel2);padding:10px 26px;border-radius:10px">Temporada 1 ▾</span><span style="color:var(--muted);font-weight:600;font-size:26px">7 episódios</span></div>
+  <div style="position:absolute;left:96px;top:780px" class="row">
+    ${[1,2,3,4,5,6].map(n=>`<div class="card" style="width:${n==3?330:290}px;height:${n==3?186:164}px;background-image:${p(S[3][2],"w780")};${n==3?"outline:6px solid var(--text);outline-offset:3px":""}">
+      <div style="position:absolute;inset:0;border-radius:12px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15))"></div>
+      <div style="position:absolute;left:18px;bottom:16px;font-size:${n==3?30:26}px;font-weight:800">Episódio ${n}</div>
+      ${n<3?`<div class="prog"><i style="width:100%"></i></div>`:n==3?`<div class="prog"><i style="width:45%"></i></div>`:""}
+    </div>`).join("")}
+  </div>
+  ${hint([["↑","temporada"],["⟵ ⟶","episódio"]])}`
+};
+document.querySelectorAll(".tv").forEach(tv=>{const s=document.createElement("div");s.className="s";s.innerHTML=M[tv.dataset.m]();tv.appendChild(s);});
+function fit(){document.querySelectorAll(".tv").forEach(tv=>{tv.firstElementChild.style.transform=`scale(${tv.clientWidth/1920})`;});}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>

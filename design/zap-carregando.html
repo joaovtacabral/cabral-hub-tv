@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zap Carregando</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#050505; --bg:#0E0E10; --panel:#17171A; --panel2:#232327; --line:#2F2F35;
+  --text:#F2F2F4; --muted:#A9A9B3; --zap:#FF3B3B; --tile:#E11D48;
+  --ui: Inter, system-ui, sans-serif; --brand: Unbounded, Inter, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 80px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--brand);font-size:34px;letter-spacing:-.5px}
+h1 b{color:var(--zap)}
+.lead{color:var(--muted);margin:10px 0 28px;max-width:920px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:36px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.opt h3{font-size:18px;margin-bottom:4px}
+.opt h3 span{display:inline-block;background:var(--zap);color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;margin-right:8px;font-size:14px}
+.opt p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:12px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:36px;font-size:15px}
+.note b{color:var(--text)}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+
+.logo{font-family:var(--brand);color:var(--zap)}
+.nav{position:absolute;left:96px;top:44px;display:flex;align-items:center;gap:22px;font-size:30px;font-weight:700;color:var(--muted)}
+.nav .logo{font-size:44px;margin-right:40px}
+.nav i{font-style:normal;padding:14px 24px;border-radius:18px}
+.nav i.on{background:var(--text);color:#111}
+
+/* A: logo e barra */
+.a .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.a .logo{font-size:150px;animation:resp 1.6s ease-in-out infinite}
+.a .bar{width:560px;height:8px;border-radius:4px;background:#26262b;margin-top:64px;overflow:hidden}
+.a .bar b{display:block;height:100%;width:40%;background:var(--zap);border-radius:4px;animation:enche 6s ease-in-out infinite}
+.a .t{margin-top:34px;font-size:30px;font-weight:700}
+.a .t2{margin-top:10px;font-size:24px;color:var(--muted)}
+@keyframes resp{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes enche{0%{width:4%}80%{width:92%}100%{width:92%}}
+
+/* B: esqueleto */
+.sk{background:linear-gradient(90deg,#1b1b1f 0%,#2a2a30 40%,#1b1b1f 80%);background-size:300% 100%;animation:brilho 1.6s linear infinite;border-radius:12px;position:absolute}
+@keyframes brilho{0%{background-position:100% 0}100%{background-position:-50% 0}}
+.b .foot{position:absolute;left:96px;bottom:60px;font-size:26px;color:var(--muted);display:flex;align-items:center;gap:16px}
+.spin{width:30px;height:30px;border-radius:50%;border:4px solid #3a3a42;border-top-color:var(--zap);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* C: etapas */
+.c3 .logo{position:absolute;left:180px;top:380px;font-size:130px}
+.c3 .sub{position:absolute;left:184px;top:560px;font-size:28px;color:var(--muted);width:520px;line-height:1.4}
+.c3 .lista{position:absolute;left:900px;top:330px;width:840px}
+.c3 .it{display:flex;align-items:center;gap:30px;padding:30px 0;border-bottom:2px solid #232328}
+.c3 .it:last-child{border:0}
+.c3 .ic{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+.c3 .ok{background:#16a34a;color:#fff}
+.c3 .vai{border:5px solid #3a3a42;border-top-color:var(--zap);animation:gira .9s linear infinite}
+.c3 .esp{border:4px solid #3a3a42}
+.c3 .n{font-size:36px;font-weight:800}
+.c3 .d{font-size:24px;color:var(--muted);margin-top:6px}
+.c3 .it.apag .n{color:#6b6b75}
+.c3 .mini{height:6px;border-radius:3px;background:#26262b;margin-top:14px;width:420px;overflow:hidden}
+.c3 .mini b{display:block;height:100%;width:40%;background:var(--zap);animation:enche 6s ease-in-out infinite}
+
+/* D: tela vermelha */
+.d4 .s{background:var(--tile)}
+.d4 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.d4 .marca{display:flex;align-items:center;gap:26px;animation:pulsa 1.4s ease-in-out infinite}
+.d4 .marca .logo{color:#fff;font-size:170px}
+.d4 svg{width:120px;height:170px}
+.d4 .t{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:28px;font-weight:700;color:rgba(255,255,255,.85)}
+.d4 .pts{display:inline-flex;gap:10px;margin-left:12px;vertical-align:middle}
+.d4 .pts i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pt 1.2s infinite}
+.d4 .pts i:nth-child(2){animation-delay:.2s}.d4 .pts i:nth-child(3){animation-delay:.4s}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes pt{0%,100%{opacity:.25}40%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tela de carregamento do <b>zap</b></h1>
+  <p class="lead">Quatro jeitos de mostrar que o Zap está buscando os canais e o catálogo. Hoje aparece só "Carregando" no meio da tela. Com o cache, a espera costuma ser de 1 ou 2 segundos; a demorada é a primeira vez numa TV (uns 20 a 60 s), quando o catálogo de filmes é baixado. As animações aqui são como ficariam na TV.</p>
+
+  <div class="grid">
+    <div class="opt a">
+      <h3><span>A</span>Logo e barra</h3>
+      <p>Logo "zap" respirando no centro, barra de progresso fina e a etapa atual embaixo. Simples, cara de abertura de app.</p>
+      <div class="tv"><div class="s"><div class="c">
+        <div class="logo">zap</div>
+        <div class="bar"><b></b></div>
+        <div class="t">Baixando filmes e séries</div>
+        <div class="t2">18 de 45 categorias</div>
+      </div></div></div>
+    </div>
+
+    <div class="opt b">
+      <h3><span>B</span>Esqueleto da tela</h3>
+      <p>A tela inicial já aparece, com blocos cinza brilhando no lugar do destaque e das fileiras, e vai sendo preenchida. É o que Netflix e Prime fazem.</p>
+      <div class="tv"><div class="s">
+        <div class="nav"><span class="logo">zap</span><i>Ao vivo</i><i class="on">Início</i><i>Filmes</i><i>Séries</i><i>Buscar</i></div>
+        <div class="sk" style="left:96px;top:200px;width:160px;height:30px"></div>
+        <div class="sk" style="left:96px;top:250px;width:760px;height:96px"></div>
+        <div class="sk" style="left:96px;top:370px;width:520px;height:30px"></div>
+        <div class="sk" style="left:96px;top:420px;width:900px;height:30px"></div>
+        <div class="sk" style="left:96px;top:460px;width:820px;height:30px"></div>
+        <div class="sk" style="left:96px;top:540px;width:200px;height:76px"></div>
+        <div class="sk" style="left:314px;top:540px;width:180px;height:76px"></div>
+        <div class="sk" style="left:96px;top:780px;width:340px;height:34px"></div>
+        <div class="sk" style="left:96px;top:840px;width:300px;height:170px"></div>
+        <div class="sk" style="left:414px;top:840px;width:300px;height:170px"></div>
+        <div class="sk" style="left:732px;top:840px;width:300px;height:170px"></div>
+        <div class="sk" style="left:1050px;top:840px;width:300px;height:170px"></div>
+        <div class="sk" style="left:1368px;top:840px;width:300px;height:170px"></div>
+        <div class="foot"><div class="spin"></div>Baixando filmes e séries, 18 de 45</div>
+      </div></div>
+    </div>
+
+    <div class="opt c3">
+      <h3><span>C</span>Lista de etapas</h3>
+      <p>Logo à esquerda e o que está acontecendo à direita, com marca de pronto em cada etapa e os números reais. Mostra bem a primeira carga, que é a mais longa.</p>
+      <div class="tv"><div class="s">
+        <div class="logo">zap</div>
+        <div class="sub">Preparando os canais e o catálogo desta TV.</div>
+        <div class="lista">
+          <div class="it"><div class="ic ok">✓</div><div><div class="n">Canais ao vivo</div><div class="d">2918 canais em 2 listas</div></div></div>
+          <div class="it"><div class="ic vai"></div><div><div class="n">Filmes e séries</div><div class="d">18 de 45 categorias</div><div class="mini"><b></b></div></div></div>
+          <div class="it apag"><div class="ic esp"></div><div><div class="n">Teste dos links</div><div class="d">continua com o Zap aberto</div></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="opt d4">
+      <h3><span>D</span>Tela vermelha</h3>
+      <p>Tela cheia na cor do tile, "zap" branco com o raio pulsando e pontinhos embaixo. Sem números, só a marca.</p>
+      <div class="tv"><div class="s"><div class="c">
+        <div class="marca">
+          <span class="logo">zap</span>
+          <svg viewBox="0 0 24 34"><path d="M15 0 2 19h8l-3 15 15-21h-8z" fill="#FFD60A"/></svg>
+        </div>
+      </div><div class="t">Buscando os canais<span class="pts"><i></i><i></i><i></i></span></div></div></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Em qualquer opção:</b> a etapa e o número de categorias vêm do motor de verdade (ele já baixa o catálogo uma categoria por vez). A mesma tela vale para o "Ao vivo" quando ele abre antes dos canais chegarem. Se a internet cair, a tela troca para o aviso de erro que já existe.</div>
+</div>
+<script>
+function ajusta(){document.querySelectorAll('.tv').forEach(function(t){var s=t.querySelector('.s');s.style.transform='scale('+(t.clientWidth/1920)+')'})}
+window.addEventListener('resize',ajusta);ajusta();
+</script>
+</body>
+</html>

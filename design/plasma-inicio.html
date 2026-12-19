@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Tela Inicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tela inicial do Plasma</h1>
+  <p class="lead">Quatro caminhos para a tela inicial com a marca Subpixel, mais a tela de hoje para comparar. Cada opção aparece em dois momentos: com o foco no destaque (como abre) e com o foco descendo nas fileiras. As capas são do catálogo de verdade. Tudo aqui é possível na Roku: sem desfoque, só degradês, cantos arredondados e brilho em imagem.</p>
+  <div id="ops"></div>
+  <div class="nota"><b>Em todas:</b> a fonte dos títulos passa a ser a Space Grotesk (a mesma do logo, gratuita e com licença aberta, vai dentro do app); o resto continua na fonte do sistema. O azul marca o foco e o progresso, o vermelho só o que é ao vivo. Dá para misturar: por exemplo o destaque da B com o menu lateral da C.</div>
+</div>
+
+<script>
+var IMG = "https://image.tmdb.org/t/p/";
+var hero = { bd: IMG + "w1280/j9AqsMJxuq7NEYJX4Q1vSfKb5CG.jpg", nome: "A Justiceira", tipo: "Série", nota: "8,0", ano: "2026", gen: "Drama, Ação, Mistério",
+  syn: "Uma assassina de aluguel a serviço de uma organização secreta retorna após uma licença-maternidade de três anos. Seu marido jornalista fica cada vez mais desconfiado." };
+var hero2 = { bd: IMG + "w1280/e7SHsekFWjI57IsXKvbG6METSPp.jpg", nome: "190: O Assassino Ligou?" };
+var cont = [["w780/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg","Operação Fronteira","T1:E3",60],["w780/yA6tnlZpulCsWgq4jq5yEk0qLZk.jpg","Rumo ao Desconhecido","T2:E1",25],["w780/fypGcrQCyb9vQ7L8AM6PHCjQSBC.jpg","O Espetacular Homem-Aranha","T1:E7",80],["w780/6Vtd3EMdOuoT3GIUKDbkDzSFp0Q.jpg","Zatima","T3:E2",40],["w780/jHXCvrLya8G7U4P2pH0tsFjVSZi.jpg","Taste the Nation","T1:E1",10],["w780/LdcSeybOK0xoWTkDjyy1P49KvA.jpg","The Oval","T4:E9",55]];
+var caps = ["wp3RtMCFryYxhGzjoUneribSlN0","6T3460J6bt2yvycBeVxAaUBv91E","n5kJfZs3dvudnNxdynXNiq3AfVF","A49jkFKNWCzP2jooJDEnORRFUe9","1itqTin2l94KcsVQ0K4sYdawWtu","ctC2sVTloVKVU3To9E0VmkeC4aO","4hRKYx0GLW5uKjCZ4z1eOvRX51U","zXHXNOoFlLgXMOXBz7r8fCZCBXC","yIdcqN6o9Fa75IoecrqGbDxzEz0","mTVR33Bz1eaCfsdYeRDZvU9vnoW"].map(function (c) { return IMG + "w342/" + c + ".jpg" });
+var canais = [["GLOBO", 101], ["SBT", 102], ["RECORD", 103], ["BAND", 104], ["CNN", 201], ["SPORTV", 301]];
+
+function cel(h) { h = h || 36; var w = h * 0.28; return '<span class="cel" style="gap:' + (w * 0.5) + 'px">' + [0, 1, 2].map(function () { return '<i style="width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px"></i>' }).join('') + '</span>' }
+function logo(sz) { sz = sz || 44; return '<span class="logo" style="font-size:' + sz + 'px;gap:' + (sz * 0.36) + 'px">' + cel(sz * 0.8) + 'plasma</span>' }
+function largos(n, foco, x) { return cont.slice(0, n).map(function (c, i) { return '<div class="lar' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + IMG + c[0] + ')"><div class="t">' + c[1] + '</div><div class="pg"><b style="width:' + c[3] + '%"></b></div></div>' }).join('') }
+function capas(n, foco, de) { return caps.slice(de || 0, (de || 0) + n).map(function (u, i) { return '<div class="cap' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + u + ')"></div>' }).join('') }
+function canaisH(n, foco) { return canais.slice(0, n).map(function (c, i) { return '<div class="canal' + (foco && i === 0 ? ' ' + foco : '') + '">' + c[0] + '<span class="vivo">AO VIVO</span><span class="num">' + c[1] + '</span></div>' }).join('') }
+function botoes(focoPrimeiro) { return '<span class="btn' + (focoPrimeiro ? ' on' : '') + '"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span>' }
+function metaH() { return '<div class="meta"><span class="n">Nota ' + hero.nota + '</span><span>' + hero.ano + '</span><span>1 temporada</span><span>' + hero.gen + '</span><span class="sel">DUB</span><span class="sel">LEG</span></div>' }
+
+var OPS = [
+{ l: "Hoje", hoje: true, nome: "Como está", desc: "A tela atual, já com o logo e o azul. Para comparar.",
+  topo: function () {
+    return '<div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(90deg,#0E0E10 0%,rgba(14,14,16,.85) 30%,transparent 62%),linear-gradient(0deg,#0E0E10 0%,transparent 40%)"></div>' +
+      '<div class="a" style="left:96px;top:44px;display:flex;align-items:center;gap:56px;font-size:30px;font-weight:700;color:#a9a9b3">' + logo(42) + '<span>Ao vivo</span><span style="background:#f2f2f4;color:#111;padding:12px 24px;border-radius:16px">Início</span><span>Filmes</span><span>Séries</span><span>Buscar</span></div>' +
+      '<div class="a" style="left:96px;top:200px;width:960px"><div style="font-size:24px;font-weight:800;letter-spacing:3px;color:#a9a9b3;display:flex;gap:12px;align-items:center"><i style="width:28px;height:28px;border-radius:7px;background:var(--b);display:block"></i>SÉRIE</div><div style="font-size:96px;font-weight:800;margin:14px 0;letter-spacing:-1px">' + hero.nome + '</div>' + metaH() + '<div class="syn" style="margin-top:22px;width:900px">' + hero.syn + '</div><div style="display:flex;gap:18px;margin-top:36px">' + botoes(false) + '</div></div>' +
+      '<div class="a row" style="left:96px;top:790px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5) + '</div></div>';
+  },
+  baixo: function () {
+    return '<div class="bd" style="left:760px;background-image:url(' + IMG + 'w1280/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg);height:600px"></div><div class="sh" style="background:linear-gradient(90deg,#0E0E10 0%,#0E0E10 38%,transparent 62%),linear-gradient(0deg,#0E0E10 0%,#0E0E10 45%,transparent 60%)"></div>' +
+      '<div class="a" style="left:96px;top:100px;font-size:72px;font-weight:800">Operação Fronteira</div><div class="a" style="left:96px;top:200px">' + metaH() + '</div>' +
+      '<div class="a row" style="left:96px;top:330px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5, "foc") + '</div></div>' +
+      '<div class="a row" style="left:96px;top:640px"><h4>Lançamentos em filmes</h4><div class="cards">' + capas(8) + '</div></div>';
+  } },
+
+{ l: "A", nome: "Refinado", desc: "Mesma estrutura de hoje, que já funciona bem com o controle, com o acabamento da marca: títulos na Space Grotesk, menu com o item ativo marcado por um traço azul em vez da pílula branca, e o foco com brilho azul.",
+  pontos: ["Menor mudança: dá para fazer rápido", "Foco azul brilhante no lugar do anel branco", "Cabeçalho das fileiras com as três células pequenas"],
+  topo: function () {
+    return '<div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(90deg,#0B0B0C 0%,rgba(11,11,12,.88) 30%,transparent 62%),linear-gradient(0deg,#0B0B0C 0%,transparent 42%),linear-gradient(180deg,rgba(11,11,12,.7) 0%,transparent 18%)"></div>' +
+      '<div class="a" style="left:96px;top:48px;display:flex;align-items:center;gap:60px;font-size:30px;font-weight:600;color:#a3a3ad">' + logo(42) + '<span>Ao vivo</span><span style="color:#fff;font-weight:700;position:relative">Início<i style="position:absolute;left:0;right:0;bottom:-14px;height:5px;border-radius:3px;background:var(--b)"></i></span><span>Filmes</span><span>Séries</span><span>Buscar</span></div>' +
+      '<div class="a" style="left:96px;top:210px;width:980px"><div style="font-size:22px;font-weight:700;letter-spacing:4px;color:var(--b)">SÉRIE</div><div class="tit" style="font-size:104px;margin:14px 0 22px">' + hero.nome + '</div>' + metaH() + '<div class="syn" style="margin-top:22px;width:900px">' + hero.syn + '</div><div style="display:flex;gap:18px;margin-top:38px"><span class="btn on focb"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span></div></div>' +
+      '<div class="a row" style="left:96px;top:800px"><h4>' + cel(22) + 'Continuar assistindo</h4><div class="cards">' + largos(5) + '</div></div>';
+  },
+  baixo: function () {
+    return '<div class="bd" style="left:760px;background-image:url(' + IMG + 'w1280/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg);height:600px"></div><div class="sh" style="background:linear-gradient(90deg,#0B0B0C 0%,#0B0B0C 38%,transparent 62%),linear-gradient(0deg,#0B0B0C 0%,#0B0B0C 45%,transparent 60%)"></div>' +
+      '<div class="a" style="left:96px;top:96px"><div style="font-size:22px;font-weight:700;letter-spacing:4px;color:var(--b)">SÉRIE · T1:E3</div><div class="tit" style="font-size:76px;margin-top:10px">Operação Fronteira</div></div><div class="a" style="left:96px;top:224px">' + metaH() + '</div>' +
+      '<div class="a row" style="left:96px;top:330px"><h4>' + cel(22) + 'Continuar assistindo</h4><div class="cards">' + largos(5, "focb") + '</div></div>' +
+      '<div class="a row" style="left:96px;top:640px"><h4>' + cel(22) + 'Lançamentos em filmes</h4><div class="cards">' + capas(8) + '</div></div>';
+  } },
+
+{ l: "B", nome: "Cinema", desc: "O destaque ocupa a tela inteira, como no Apple TV: imagem de ponta a ponta, título grande embaixo à esquerda e o menu discreto no topo, só texto. Ao descer, as fileiras sobem por cima da imagem, que escurece mas continua lá.",
+  pontos: ["A mais imersiva, valoriza as imagens do catálogo", "Indicador dos destaques que giram (os traços embaixo)", "Relógio no canto, como nos apps de TV"],
+  topo: function () {
+    return '<div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(0deg,#0B0B0C 0%,rgba(11,11,12,.75) 30%,transparent 60%),linear-gradient(90deg,rgba(11,11,12,.75) 0%,transparent 50%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 16%)"></div>' +
+      '<div class="a" style="left:96px;right:96px;top:44px;display:flex;align-items:center;justify-content:space-between"><span>' + logo(38) + '</span><span style="display:flex;gap:48px;font-size:28px;font-weight:600;color:rgba(255,255,255,.7)"><span>Ao vivo</span><span style="color:#fff;font-weight:700">Início</span><span>Filmes</span><span>Séries</span><span>Buscar</span></span><span style="font-size:28px;font-weight:600;color:rgba(255,255,255,.8)">21:40</span></div>' +
+      '<div class="a" style="left:96px;top:520px;width:1100px"><div style="font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.8)">SÉRIE NOVA</div><div class="tit" style="font-size:128px;margin:12px 0 22px">' + hero.nome + '</div>' + metaH() + '<div style="display:flex;gap:18px;margin-top:40px"><span class="btn on"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span></div></div>' +
+      '<div class="a dots" style="left:96px;bottom:70px"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="a" style="right:96px;bottom:60px;font-size:24px;color:rgba(255,255,255,.7)">▼ Continuar assistindo</div>';
+  },
+  baixo: function () {
+    return '<div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(0deg,#0B0B0C 0%,rgba(11,11,12,.92) 55%,rgba(11,11,12,.55) 100%)"></div>' +
+      '<div class="a" style="left:96px;right:96px;top:44px;display:flex;align-items:center;justify-content:space-between;opacity:.6"><span>' + logo(38) + '</span><span style="font-size:28px;font-weight:600">21:40</span></div>' +
+      '<div class="a" style="left:96px;top:150px"><div class="tit" style="font-size:64px">' + hero.nome + '</div></div>' +
+      '<div class="a row" style="left:96px;top:300px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5, "foc") + '</div></div>' +
+      '<div class="a row" style="left:96px;top:600px"><h4>Lançamentos em filmes</h4><div class="cards">' + capas(8) + '</div></div>';
+  } },
+
+{ l: "C", nome: "Menu lateral", desc: "O menu sai do topo e vira uma coluna de ícones à esquerda, como Max, Netflix e Prime na TV. Fechado mostra só as três células e os ícones; com o foco nele, abre com os nomes por cima do conteúdo. O destaque vira um cartão grande com cantos arredondados.",
+  pontos: ["Libera o topo da tela para o conteúdo", "Esquerda a partir de qualquer fileira volta ao menu", "Os ícones usam as cores das células: vermelho no ao vivo"],
+  topo: function () {
+    var ic = function (s, on, cor) { return '<div style="width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;' + (on ? 'background:#fff;color:#0B0B0C' : 'color:' + (cor || '#a3a3ad')) + '">' + s + '</div>' };
+    return '<div class="a" style="left:0;top:0;bottom:0;width:150px;background:#0B0B0C;display:flex;flex-direction:column;align-items:center;padding-top:56px;gap:26px;border-right:2px solid #19191d">' + cel(44) + '<div style="height:40px"></div>' + ic('⌕') + ic('●', false, 'var(--r)') + ic('⌂', true) + ic('▶') + ic('▤') + ic('♡') + '</div>' +
+      '<div class="a" style="left:190px;top:56px;width:1670px;height:620px;border-radius:24px;overflow:hidden"><div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 40%,transparent 70%)"></div>' +
+      '<div class="a" style="left:70px;top:110px;width:1000px"><div style="font-size:22px;font-weight:700;letter-spacing:4px;color:var(--b)">SÉRIE</div><div class="tit" style="font-size:92px;margin:12px 0 20px">' + hero.nome + '</div>' + metaH() + '<div class="syn" style="margin-top:18px;font-size:26px">' + hero.syn + '</div><div style="display:flex;gap:18px;margin-top:30px"><span class="btn on focb"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span></div></div>' +
+      '<div class="a dots" style="right:50px;bottom:40px"><i class="on"></i><i></i><i></i><i></i></div></div>' +
+      '<div class="a row" style="left:190px;top:730px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5) + '</div></div>';
+  },
+  baixo: function () {
+    var it = function (s, t, on, cor) { return '<div style="display:flex;align-items:center;gap:22px;padding:14px 22px;border-radius:16px;font-size:30px;font-weight:700;' + (on ? 'background:#fff;color:#0B0B0C' : 'color:#d6d6dc') + '"><span style="width:36px;text-align:center;' + (cor && !on ? 'color:' + cor : '') + '">' + s + '</span>' + t + '</div>' };
+    return '<div class="a" style="left:190px;top:56px;width:1670px;height:620px;border-radius:24px;overflow:hidden"><div class="bd" style="background-image:url(' + hero.bd + ')"></div></div>' +
+      '<div class="a row" style="left:190px;top:730px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5) + '</div></div>' +
+      '<div class="a" style="left:0;top:0;bottom:0;width:820px;background:linear-gradient(90deg,#0B0B0C 0%,#0B0B0C 55%,rgba(11,11,12,0) 100%)"></div>' +
+      '<div class="a" style="left:40px;top:56px;width:420px;display:flex;flex-direction:column;gap:10px"><div style="padding:0 22px 40px">' + logo(40) + '</div>' + it('⌕', 'Buscar') + it('●', 'Ao vivo', false, 'var(--r)') + it('⌂', 'Início', true) + it('▶', 'Filmes') + it('▤', 'Séries') + it('♡', 'Minha lista') + '</div>' +
+      '<div class="a" style="left:60px;bottom:60px;font-size:22px;color:#77777f">Menu aberto: o foco está nele</div>';
+  } },
+
+{ l: "D", nome: "Vitrine", desc: "Os destaques viram uma vitrine de cartões largos lado a lado: o do meio em foco e os vizinhos aparecendo, como no Disney+. Logo abaixo, uma faixa \"No ar agora\" com os canais ao vivo em primeiro plano, já que o app também é TV.",
+  pontos: ["Mostra mais de um destaque ao mesmo tempo", "Ao vivo ganha lugar de honra logo na entrada", "Menu no topo como hoje, com traço azul"],
+  topo: function () {
+    var w = 1180, h = 520;
+    return '<div class="a" style="left:96px;top:48px;display:flex;align-items:center;gap:60px;font-size:30px;font-weight:600;color:#a3a3ad">' + logo(42) + '<span>Ao vivo</span><span style="color:#fff;font-weight:700;position:relative">Início<i style="position:absolute;left:0;right:0;bottom:-14px;height:5px;border-radius:3px;background:var(--b)"></i></span><span>Filmes</span><span>Séries</span><span>Buscar</span></div>' +
+      '<div class="a" style="left:-860px;top:170px;width:' + w + 'px;height:' + h + 'px;border-radius:24px;background:url(' + hero2.bd + ') center/cover;opacity:.45"></div>' +
+      '<div class="a focb" style="left:370px;top:170px;width:' + w + 'px;height:' + h + 'px;border-radius:24px;overflow:hidden"><div class="bd" style="background-image:url(' + hero.bd + ')"></div><div class="sh" style="background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 55%)"></div><div class="a" style="left:48px;bottom:40px"><div style="font-size:20px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.85)">SÉRIE</div><div class="tit" style="font-size:72px;margin-top:8px">' + hero.nome + '</div></div></div>' +
+      '<div class="a" style="left:1610px;top:170px;width:' + w + 'px;height:' + h + 'px;border-radius:24px;background:url(' + IMG + 'w1280/yA6tnlZpulCsWgq4jq5yEk0qLZk.jpg) center/cover;opacity:.45"></div>' +
+      '<div class="a dots" style="left:50%;transform:translateX(-50%);top:716px"><i></i><i class="on"></i><i></i><i></i><i></i></div>' +
+      '<div class="a row" style="left:96px;top:770px"><h4><i style="width:14px;height:14px;border-radius:7px;background:var(--r);display:block;box-shadow:0 0 14px var(--r)"></i>No ar agora</h4><div class="cards">' + canaisH(6) + '</div></div>';
+  },
+  baixo: function () {
+    return '<div class="a" style="left:96px;top:48px;display:flex;align-items:center;gap:60px;font-size:30px;font-weight:600;color:#a3a3ad;opacity:.6">' + logo(42) + '<span>Ao vivo</span><span style="color:#fff">Início</span><span>Filmes</span><span>Séries</span><span>Buscar</span></div>' +
+      '<div class="a row" style="left:96px;top:160px"><h4><i style="width:14px;height:14px;border-radius:7px;background:var(--r);display:block;box-shadow:0 0 14px var(--r)"></i>No ar agora</h4><div class="cards">' + canaisH(6, "focb") + '</div></div>' +
+      '<div class="a row" style="left:96px;top:430px"><h4>Continuar assistindo</h4><div class="cards">' + largos(5) + '</div></div>' +
+      '<div class="a row" style="left:96px;top:740px"><h4>Lançamentos em filmes</h4><div class="cards">' + capas(8) + '</div></div>';
+  } }
+];
+
+var html = "";
+OPS.forEach(function (o) {
+  html += '<section class="op"><h2><span' + (o.hoje ? ' class="hoje"' : '') + '>' + o.l + '</span>' + o.nome + '</h2><p>' + o.desc + '</p>' +
+    (o.pontos ? '<ul>' + o.pontos.map(function (p) { return '<li>' + p + '</li>' }).join('') + '</ul>' : '') +
+    '<div class="par"><div><div class="rot">AO ABRIR (FOCO NO DESTAQUE)</div><div class="tv"><div class="s">' + o.topo() + '</div></div></div>' +
+    '<div><div class="rot">DESCENDO NAS FILEIRAS</div><div class="tv"><div class="s">' + o.baixo() + '</div></div></div></div></section>';
+});
+document.getElementById("ops").innerHTML = html;
+document.querySelector("h1").insertAdjacentHTML("afterbegin", cel(30));
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>

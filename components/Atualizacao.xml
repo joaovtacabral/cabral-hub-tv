@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Procura o último release do repositório (manifest: atualizacao_repo) no GitHub.
+     resultado = { ok, versao: "1.2.3", url: <zip do app no release> }. Usada pelo Boot, ao
+     abrir, e pelas Configurações, em "Procurar agora". -->
+<component name="Atualizacao" extends="Task">
+  <interface>
+    <field id="timeout" type="integer" value="4" />
+    <field id="resultado" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/Atualizacao.brs" />
+</component>

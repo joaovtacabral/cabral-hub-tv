@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma Continuar assistindo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#050505;--panel:#141417;--line:#2A2A30;--text:#F2F2F4;--muted:#9A9AA4;
+  --bg:#0B0B0C;--r:#FF3B30;--g:#34C759;--b:#0A84FF;--ui:Inter,system-ui,sans-serif;--tit:'Space Grotesk',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:var(--ui);padding:40px 16px 90px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-family:var(--tit);font-size:38px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.lead{color:var(--muted);margin:10px 0 8px;max-width:920px;line-height:1.55}
+.op{margin-top:60px}
+.op h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.op h2 span{background:#fff;color:#000;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.op h2 span.hoje{background:#3a3a42;color:#ddd}
+.op p{color:var(--muted);line-height:1.55;max-width:980px;margin-bottom:6px}
+.op ul{color:var(--muted);line-height:1.55;margin:0 0 14px 20px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.rot{font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:700;letter-spacing:.4px}
+.tv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.tv>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.nota{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);line-height:1.6;margin-top:56px;font-size:15px}
+.nota b{color:var(--text)}
+
+/* peças */
+.a{position:absolute}
+.cel{display:inline-flex;gap:5px}
+.cel i{display:block;width:10px;height:36px;border-radius:5px}
+.cel i:nth-child(1){background:var(--r)}.cel i:nth-child(2){background:var(--g)}.cel i:nth-child(3){background:var(--b)}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--tit);font-weight:700;font-size:44px;letter-spacing:-1.3px}
+.bd{position:absolute;inset:0;background-size:cover;background-position:center top}
+.sh{position:absolute;inset:0}
+.tit{font-family:var(--tit);font-weight:700;letter-spacing:-2px;line-height:.98}
+.meta{display:flex;gap:22px;align-items:center;font-size:28px;color:#d6d6dc;white-space:nowrap}
+.meta .n{color:#4ade80;font-weight:800}
+.sel{display:inline-block;border:2px solid #8a8a93;border-radius:6px;padding:0 10px;font-size:20px;font-weight:700;color:#d6d6dc}
+.syn{font-size:28px;line-height:1.45;color:#d0d0d6}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;padding:18px 42px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
+.btn.on{background:#fff;color:#0B0B0C}
+.tri{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.row h4{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.cards{display:flex;gap:20px}
+.cap{width:196px;height:294px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative}
+.lar{width:340px;height:192px;border-radius:14px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.lar .t{position:absolute;left:16px;bottom:22px;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}
+.lar .pg{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.lar .pg b{display:block;height:100%;background:var(--b)}
+.foc{outline:6px solid #fff;outline-offset:5px}
+.focb{box-shadow:0 0 0 5px var(--b),0 0 40px rgba(10,132,255,.55)}
+.canal{width:300px;height:170px;border-radius:14px;background:#F1EFE8;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:#111;font-family:var(--tit);font-weight:700;font-size:40px}
+.vivo{position:absolute;left:14px;bottom:12px;background:var(--r);color:#fff;font-size:18px;font-weight:800;padding:3px 10px;border-radius:6px;font-family:var(--ui)}
+.num{position:absolute;right:14px;bottom:12px;color:#55555f;font-size:20px;font-weight:700;font-family:var(--ui)}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dots i.on{width:40px;background:#fff}
+</style>
+<style>
+.grp{margin-top:56px}.grp>h3{font-family:var(--tit);font-size:28px;margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 6px;max-width:980px;line-height:1.5}
+.ops3{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px}
+.tv.faixa{aspect-ratio:1920/560}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Continuar assistindo</h1>
+  <p class="lead">Opções para a fileira, com os títulos que estão no seu Continuar assistindo agora. Foco no primeiro cartão, todos do mesmo tamanho, foco 6% maior com o anel azul.</p>
+  <div id="ops"></div>
+</div>
+<script>
+var IMG = "https://image.tmdb.org/t/p/";
+var hero = { bd: IMG + "w1280/j9AqsMJxuq7NEYJX4Q1vSfKb5CG.jpg", nome: "A Justiceira", tipo: "Série", nota: "8,0", ano: "2026", gen: "Drama, Ação, Mistério",
+  syn: "Uma assassina de aluguel a serviço de uma organização secreta retorna após uma licença-maternidade de três anos. Seu marido jornalista fica cada vez mais desconfiado." };
+var hero2 = { bd: IMG + "w1280/e7SHsekFWjI57IsXKvbG6METSPp.jpg", nome: "190: O Assassino Ligou?" };
+var cont = [["w780/hhGw73wWW8CPW5UWE0L0RMT8RrJ.jpg","Operação Fronteira","T1:E3",60],["w780/yA6tnlZpulCsWgq4jq5yEk0qLZk.jpg","Rumo ao Desconhecido","T2:E1",25],["w780/fypGcrQCyb9vQ7L8AM6PHCjQSBC.jpg","O Espetacular Homem-Aranha","T1:E7",80],["w780/6Vtd3EMdOuoT3GIUKDbkDzSFp0Q.jpg","Zatima","T3:E2",40],["w780/jHXCvrLya8G7U4P2pH0tsFjVSZi.jpg","Taste the Nation","T1:E1",10],["w780/LdcSeybOK0xoWTkDjyy1P49KvA.jpg","The Oval","T4:E9",55]];
+var caps = ["wp3RtMCFryYxhGzjoUneribSlN0","6T3460J6bt2yvycBeVxAaUBv91E","n5kJfZs3dvudnNxdynXNiq3AfVF","A49jkFKNWCzP2jooJDEnORRFUe9","1itqTin2l94KcsVQ0K4sYdawWtu","ctC2sVTloVKVU3To9E0VmkeC4aO","4hRKYx0GLW5uKjCZ4z1eOvRX51U","zXHXNOoFlLgXMOXBz7r8fCZCBXC","yIdcqN6o9Fa75IoecrqGbDxzEz0","mTVR33Bz1eaCfsdYeRDZvU9vnoW"].map(function (c) { return IMG + "w342/" + c + ".jpg" });
+var canais = [["GLOBO", 101], ["SBT", 102], ["RECORD", 103], ["BAND", 104], ["CNN", 201], ["SPORTV", 301]];
+
+function cel(h) { h = h || 36; var w = h * 0.28; return '<span class="cel" style="gap:' + (w * 0.5) + 'px">' + [0, 1, 2].map(function () { return '<i style="width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px"></i>' }).join('') + '</span>' }
+function logo(sz) { sz = sz || 44; return '<span class="logo" style="font-size:' + sz + 'px;gap:' + (sz * 0.36) + 'px">' + cel(sz * 0.8) + 'plasma</span>' }
+function largos(n, foco, x) { return cont.slice(0, n).map(function (c, i) { return '<div class="lar' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + IMG + c[0] + ')"><div class="t">' + c[1] + '</div><div class="pg"><b style="width:' + c[3] + '%"></b></div></div>' }).join('') }
+function capas(n, foco, de) { return caps.slice(de || 0, (de || 0) + n).map(function (u, i) { return '<div class="cap' + (foco && i === 0 ? ' ' + foco : '') + '" style="background-image:url(' + u + ')"></div>' }).join('') }
+function canaisH(n, foco) { return canais.slice(0, n).map(function (c, i) { return '<div class="canal' + (foco && i === 0 ? ' ' + foco : '') + '">' + c[0] + '<span class="vivo">AO VIVO</span><span class="num">' + c[1] + '</span></div>' }).join('') }
+function botoes(focoPrimeiro) { return '<span class="btn' + (focoPrimeiro ? ' on' : '') + '"><span class="tri"></span>Assistir</span><span class="btn">Detalhes</span>' }
+function metaH() { return '<div class="meta"><span class="n">Nota ' + hero.nota + '</span><span>' + hero.ano + '</span><span>1 temporada</span><span>' + hero.gen + '</span><span class="sel">DUB</span><span class="sel">LEG</span></div>' }
+
+
+
+var T = "https://image.tmdb.org/t/p/";
+// nome, capa, fundo, episódio, progresso %, falta
+var it = [["Detox de Plástico", "q97dOzjJNNz1Kw2lWZkdEjzJttp", "q3VkiqQi7syrVANAK8PjgIry0Vx", "", 18, "falta 1h 30"],
+ ["...E o Vento Levou", "jYNxBGPznKSJjNqp1N713oTli0m", "4FHcxMtVruMr7ltU2cItWssLjTP", "", 6, "falta 3h 45"],
+ ["Desejo Proibido", "uOV6slw0JEoxIRBP7dybJaf3dJX", "xLJvgWNd56QLsucR8AbILzabSpr", "T1:E1", 8, "faltam 52 min"],
+ ["O Novo Experimento de Aprisionamento de Stanford", "uQGScYnHfK4HsCYRstYpPDtj6ZL", "H8VA7K15NWVKLbUbp8ZQ17zvU2", "T1:E2", 3, "faltam 59 min"],
+ ["Uma Pitada de Açúcar", "42DuIn8shpyDx7DPB2G7szHJG0w", "5XVXXqwh4hTQuumWzALn3R3Yf89", "", 64, "faltam 34 min"],
+ ["A Muralha", "pfDe3OyZQp6YAcHlBr1BiWJXvFp", "fo08eaXBVIHPKqttXMF5ePNsZAs", "T1:E4", 40, "faltam 31 min"]];
+var B = "#0A84FF", anelF = "box-shadow:0 0 0 4px #0B0B0C,0 0 0 8px " + B + ";";
+function cap(c) { return T + "w342/" + c[1] + ".jpg" }
+function fun(c) { return T + "w780/" + c[2] + ".jpg" }
+function inf(c) { return (c[3] ? c[3] + "  ·  " : "") + c[5] }
+function barra(p, extra, alt) { alt = alt || 6; return '<div style="position:absolute;' + extra + 'height:' + alt + 'px;border-radius:' + alt / 2 + 'px;background:rgba(255,255,255,.25)"><b style="display:block;height:100%;width:' + Math.max(p, 3) + '%;border-radius:' + alt / 2 + 'px;background:' + B + '"></b></div>' }
+function faixa(html, alt) { return '<div class="tv" style="aspect-ratio:1920/' + alt + '"><div class="s" style="height:' + alt + 'px">' + html + '</div></div>' }
+function tit() { return '<div class="a" style="left:96px;top:40px;font-family:var(--tit);font-size:32px;font-weight:700">Continuar assistindo</div>' }
+function linha(o) {
+  var x = 96, h = '';
+  it.forEach(function (c, i) {
+    var f = i === 0, w = o.w, hh = o.h, s = f ? 1.06 : 1, dx = (w * s - w) / 2, dy = (hh * s - hh) / 2;
+    h += '<div class="a" style="left:' + (x - dx) + 'px;top:' + (110 - dy) + 'px;width:' + (w * s) + 'px;height:' + (hh * s) + 'px;border-radius:14px;overflow:hidden;' + (o.fundoCartao ? 'background:' + o.fundoCartao + ';' : '') + (f ? anelF : '') + '">' + o.dentro(c, f, w * s, hh * s) + '</div>';
+    if (o.baixo) h += '<div class="a" style="left:' + x + 'px;top:' + (110 + hh + (o.gapBaixo || 16)) + 'px;width:' + w + 'px">' + o.baixo(c, f, w) + '</div>';
+    x += w + 20;
+  });
+  return faixa(tit() + h, o.alt || 470);
+}
+function txt(c, f, w) { return '<div style="font-size:23px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:' + w + 'px;' + (f ? '' : 'color:#c9c9cf') + '">' + c[0] + '</div><div style="font-size:19px;color:#9A9AA4;margin-top:6px;white-space:nowrap">' + inf(c) + '</div>' }
+var OPS = [
+ ["A", "Hoje", "Imagem horizontal do título, barra fina dentro dela, nome e tempo embaixo. A imagem é uma cena solta (às vezes cortada ou só texto), então é difícil reconhecer o título; a barra some em imagens claras.",
+  linha({ w: 320, h: 180, dentro: function (c, f, w, h) { return '<div style="position:absolute;inset:0;background:url(' + fun(c) + ') center/cover"></div>' + barra(c[4], 'left:16px;right:16px;bottom:14px;') }, baixo: txt })],
+ ["B", "Pôster com barra embaixo", "Usa a capa vertical, igual às outras fileiras: o título já vem escrito na arte e se reconhece de longe. A barra fica fora da imagem, logo abaixo, sempre visível. Episódio e tempo embaixo.",
+  linha({ w: 196, h: 294, alt: 560, gapBaixo: 0, dentro: function (c) { return '<div style="position:absolute;inset:0;background:url(' + cap(c) + ') center/cover"></div>' }, baixo: function (c, f, w) { return '<div style="position:relative;height:30px">' + barra(c[4], 'left:0;right:0;top:16px;') + '</div><div style="font-size:20px;font-weight:700;white-space:nowrap;' + (f ? '' : 'color:#c9c9cf') + '">' + (c[3] || "Filme") + '</div><div style="font-size:18px;color:#9A9AA4;margin-top:4px;white-space:nowrap">' + c[5] + '</div>' } })],
+ ["C", "Imagem com o nome dentro", "Cartão maior, com degradê embaixo e o nome do título em Space Grotesk por cima da imagem; episódio num selo no canto. Barra colada na base, de ponta a ponta.",
+  linha({ w: 400, h: 225, alt: 420, dentro: function (c, f, w, h) { return '<div style="position:absolute;inset:0;background:url(' + fun(c) + ') center/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 8%,transparent 62%)"></div>' + (c[3] ? '<div style="position:absolute;left:14px;top:14px;padding:3px 10px;border-radius:8px;background:rgba(0,0,0,.7);font-size:17px;font-weight:800">' + c[3] + '</div>' : '') + '<div style="position:absolute;left:18px;right:18px;bottom:44px;font-family:var(--tit);font-size:28px;font-weight:700;line-height:1.1;max-height:62px;overflow:hidden">' + c[0] + '</div><div style="position:absolute;left:18px;bottom:16px;font-size:17px;color:#d4d4da">' + c[5] + '</div>' + '<div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.25)"><b style="display:block;height:100%;width:' + Math.max(c[4], 3) + '%;background:' + B + '"></b></div>' } })],
+ ["D", "Ficha com capa", "Cartão escuro com a capa pequena à esquerda e tudo à direita: nome, episódio, barra e quanto falta, com um botão de play no foco. Informação completa sem tirar o olho do cartão.",
+  linha({ w: 460, h: 190, alt: 400, fundoCartao: "#16181B", dentro: function (c, f) { return '<div style="position:absolute;left:0;top:0;width:127px;height:100%;background:url(' + cap(c) + ') center/cover"></div><div style="position:absolute;left:150px;top:20px;right:20px;font-size:24px;font-weight:700;line-height:1.2;max-height:58px;overflow:hidden">' + c[0] + '</div><div style="position:absolute;left:150px;top:84px;font-size:19px;color:#9A9AA4">' + (c[3] || "Filme") + '</div>' + barra(c[4], 'left:150px;right:20px;bottom:52px;') + '<div style="position:absolute;left:150px;bottom:18px;font-size:18px;color:#c9c9cf">' + c[5] + '</div>' + (f ? '<div style="position:absolute;right:18px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><i style="width:0;height:0;border-left:13px solid #0B0B0C;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px"></i></div>' : '') } })],
+ ["E", "Imagem com play e barra embaixo", "Imagem horizontal maior, com um botão de play no meio do cartão em foco. A barra sai da imagem e fica logo abaixo, de ponta a ponta; nome e tempo embaixo dela.",
+  linha({ w: 360, h: 203, alt: 480, gapBaixo: 0, dentro: function (c, f) { return '<div style="position:absolute;inset:0;background:url(' + fun(c) + ') center/cover"></div>' + (f ? '<div style="position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(0,0,0,.55);border:3px solid #fff;display:flex;align-items:center;justify-content:center"><i style="width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px"></i></div>' : '') }, baixo: function (c, f, w) { return '<div style="position:relative;height:28px">' + barra(c[4], 'left:0;right:0;top:14px;') + '</div>' + txt(c, f, w) } })]
+];
+var html = '';
+OPS.forEach(function (o) { html += '<section class="op"><h2><span' + (o[0] === "A" ? ' class="hoje"' : '') + '>' + o[0] + '</span>' + o[1] + '</h2><p>' + o[2] + '</p>' + o[3] + '</section>' });
+document.getElementById("ops").innerHTML = html;
+document.querySelector("h1").insertAdjacentHTML("afterbegin", cel(30));
+function ajusta() { document.querySelectorAll(".tv").forEach(function (t) { t.querySelector(".s").style.transform = "scale(" + (t.clientWidth / 1920) + ")" }) }
+window.addEventListener("resize", ajusta); ajusta();
+</script>
+</body>
+</html>
