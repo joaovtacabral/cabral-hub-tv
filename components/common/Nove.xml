@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Retângulo arredondado, anel ou máscara de cantos a partir de uma 9-patch de images/ui.
+     Usa como um Poster: nome (rr12, foco22, cantos15...), width, height, blendColor.
+     Em 1080p é a própria 9-patch. Em TV com interface 720p a Roku desenha mal 9-patch
+     reduzida (o canto sai menor que o espaço dele e o contorno não fecha), então lá monta
+     com 9 imagens comuns de images/ui/nove (geradas por design/gerar-9patch-hd.py). -->
+<component name="Nove" extends="Group">
+  <interface>
+    <field id="nome" type="string" onChange="montar" />
+    <field id="width" type="float" onChange="medir" />
+    <field id="height" type="float" onChange="medir" />
+    <field id="blendColor" type="string" value="0xFFFFFFFF" onChange="pintar" />
+  </interface>
+  <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
+  <script type="text/brightscript" uri="libpkg:/components/common/NoveDados.brs" />
+  <script type="text/brightscript">
+<![CDATA[
+sub init()
+    m.partes = []
+    m.pedacos = ["te", "t", "td", "e", "c", "d", "be", "b", "bd"]
+    m.top.observeField("translation", "medir")
+end sub
+
+sub montar()
+    nome = m.top.nome
+    m.top.removeChildrenIndex(m.top.getChildCount(), 0)
+    m.partes = []
+    m.cantos = invalid
+    if nome = "" then return
+    if telaHD() then m.cantos = noveDados()[nome]
+    if m.cantos = invalid then
+        p = m.top.createChild("Poster")
+        p.uri = "libpkg:/images/ui/" + nome + ".9.png"
+        m.partes.Push(p)
+    else
+        for each k in m.pedacos
+            p = m.top.createChild("Poster")
+            p.uri = "libpkg:/images/ui/nove/" + nome + "/" + k + ".png"
+            m.partes.Push(p)
+        end for
+    end if
+    pintar()
+    medir()
+end sub
+
+sub pintar()
+    for each p in m.partes
+        p.blendColor = m.top.blendColor
+    end for
+end sub
+
+' divide um lado entre os dois cantos e o meio; se não couber, os cantos encolhem juntos
+function faixas(total as float, a as float, b as float) as object
+    if total < 0 then total = 0
+    if a + b > total and a + b > 0 then
+        k = total / (a + b)
+        a = a * k
+        b = b * k
+    end if
+    return [a, total - a - b, b]
+end function
+
+' posição na tela, somando o deslocamento de quem está por cima
+function origem() as object
+    x = 0
+    y = 0
+    n = m.top
+    while n <> invalid
+        t = n.translation
+        if t <> invalid then
+            x = x + t[0]
+            y = y + t[1]
+        end if
+        n = n.getParent()
+    end while
+    return [x, y]
+end function
+
+' [canto, meio, canto] com as duas emendas em pixel inteiro, sem mudar o total
+function alinhar(f as object, o as float) as object
+    total = f[0] + f[1] + f[2]
+    e1 = px(o + f[0]) - o
+    e2 = px(o + f[0] + f[1]) - o
+    if e1 < 0 then e1 = 0
+    if e2 > total then e2 = total
+    if e2 < e1 then e2 = e1
+    return [e1, e2 - e1, total - e2]
+end function
+
+sub medir()
+    if m.partes.Count() = 0 then return
+    w = m.top.width
+    h = m.top.height
+    if m.cantos = invalid then
+        m.partes[0].width = w
+        m.partes[0].height = h
+        return
+    end if
+    c = m.cantos
+    ' emenda entre peças em meio pixel soma a transparência e deixa uma linha: põe as emendas
+    ' em pixel inteiro da tela (múltiplo de 1,5 em coordenadas de 1080p)
+    o = origem()
+    fx = alinhar(faixas(w, c[0], c[2]), o[0])
+    fy = alinhar(faixas(h, c[1], c[3]), o[1])
+    i = 0
+    y = 0
+    for lin = 0 to 2
+        x = 0
+        for col = 0 to 2
+            p = m.partes[i]
+            p.translation = [x, y]
+            p.width = fx[col]
+            p.height = fy[lin]
+            p.visible = fx[col] > 0 and fy[lin] > 0
+            x = x + fx[col]
+            i = i + 1
+        end for
+        y = y + fy[lin]
+    end for
+end sub
+]]>
+  </script>
+</component>

@@ -114,12 +114,25 @@ end function
 ' --- acabamento: cantos arredondados e pílulas ---
 
 ' retângulo arredondado (9-patch branco tingido). radius: 6, 8, 12, 14, 18, 20 ou "pill"
+' TV com interface 720p (o app, feito em 1080p, é reduzido a 2/3)
+function telaHD() as boolean
+    if m.telaHD = invalid then m.telaHD = CreateObject("roDeviceInfo").GetUIResolution().name = "HD"
+    return m.telaHD
+end function
+
+' Em 720p, medida ou posição que não cai em pixel inteiro deixa emendas nas bordas. Lá, arredonda para múltiplo
+' de 1,5 (pixel inteiro depois da redução); em 1080p devolve o mesmo valor.
+function px(v as float) as float
+    if not telaHD() then return v
+    return Int(v / 1.5 + 0.5) * 1.5
+end function
+
 function rrect(parent as object, x as float, y as float, w as float, h as float, color as string, radius as dynamic) as object
-    p = parent.createChild("Poster")
+    p = parent.createChild("Nove") ' 9-patch que também fica certa em 720p (common/Nove.xml)
     if type(radius) = "roString" or type(radius) = "String" then
-        p.uri = "libpkg:/images/ui/" + radius + ".9.png"
+        p.nome = radius
     else
-        p.uri = "libpkg:/images/ui/rr" + radius.ToStr() + ".9.png"
+        p.nome = "rr" + radius.ToStr()
     end if
     p.blendColor = color
     p.translation = [x, y]

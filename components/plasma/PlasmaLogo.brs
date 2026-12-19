@@ -15,7 +15,7 @@ sub desenhar()
         desenharQuadrado()
         return
     end if
-    m.bg.uri = "libpkg:/images/ui/rr12.9.png"
+    m.bg.nome = "rr12"
     m.miolo.visible = false
     m.cantos.visible = false
     m.corte.translation = [0, 0]
@@ -51,7 +51,7 @@ sub desenharQuadrado()
     t = m.top.largura
     b = 6 ' espessura da moldura
     d = t - 2 * b
-    m.bg.uri = "libpkg:/images/ui/rr14.9.png"
+    m.bg.nome = "rr14"
     m.bg.visible = true
     m.bg.blendColor = "0x0B0B0CFF"
     m.bg.width = t

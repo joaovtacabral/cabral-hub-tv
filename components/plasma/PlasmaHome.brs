@@ -726,8 +726,8 @@ function createCard(parent as object) as object
     c = {}
     c.g = parent.createChild("Group")
     ' foco: anel azul com respiro, o mesmo dos botões (opção P1 de design/plasma-cartoes.html)
-    c.ring = c.g.createChild("Poster")
-    c.ring.uri = "libpkg:/images/ui/foco22.9.png"
+    c.ring = c.g.createChild("Nove")
+    c.ring.nome = "foco22"
     c.ring.blendColor = "0x0A84FFFF"
     c.bg = rrect(c.g, 0, 0, 10, 10, "0x232327FF", 12)
     c.img = c.g.createChild("Poster")
@@ -755,15 +755,15 @@ function createCard(parent as object) as object
     c.sub.font = m.fSmall
     c.sub.color = "0xD4D4DAFF"
     ' progresso: barra fina arredondada dentro da imagem (C1)
-    c.progBg = c.g.createChild("Poster")
-    c.progBg.uri = "libpkg:/images/ui/traco.9.png"
+    c.progBg = c.g.createChild("Nove")
+    c.progBg.nome = "traco"
     c.progBg.blendColor = "0xFFFFFF4D"
-    c.prog = c.g.createChild("Poster")
-    c.prog.uri = "libpkg:/images/ui/traco.9.png"
+    c.prog = c.g.createChild("Nove")
+    c.prog.nome = "traco"
     c.prog.blendColor = "0x0A84FFFF"
     ' cantos na cor do fundo por cima da foto: deixa a capa arredondada como a borda de foco
-    c.mask = c.g.createChild("Poster")
-    c.mask.uri = "libpkg:/images/ui/cantos15.9.png"
+    c.mask = c.g.createChild("Nove")
+    c.mask.nome = "cantos15"
     c.mask.blendColor = "0x0B0B0CFF"
     ' textos embaixo do cartão (Continuar assistindo e canais): nome e detalhe
     c.baixo = c.g.createChild("Group")
@@ -840,9 +840,10 @@ end function
 sub setCard(c as object, it as object, tipo as string, w as integer, h as integer, foc as boolean, dx = 0 as integer, dy = 0 as integer)
     c.g.visible = true
     c.ring.visible = foc
-    c.ring.translation = [-8, -8] ' 4 px de respiro + 4 px de anel
-    c.ring.width = w + 16
-    c.ring.height = h + 16
+    ' 4 px de respiro + 4 px de anel; px() alinha em 720p (ver utils)
+    c.ring.translation = [px(-8), px(-8)]
+    c.ring.width = px(w + 8) - px(-8)
+    c.ring.height = px(h + 8) - px(-8)
     ' textos embaixo: na mesma linha dos outros cartões, mesmo com este crescido
     c.baixo.visible = tipo = "canal"
     c.ep.visible = false
@@ -852,13 +853,13 @@ sub setCard(c as object, it as object, tipo as string, w as integer, h as intege
     c.baixo.translation = [dx, h - dy + 16]
     c.dot.visible = tipo = "canal"
     if foc then c.b1.color = "0xF2F2F4FF" else c.b1.color = "0xC9C9CFFF"
-    c.bg.width = w
-    c.bg.height = h
-    c.img.width = w
-    c.img.height = h
+    c.bg.width = px(w)
+    c.bg.height = px(h)
+    c.img.width = px(w)
+    c.img.height = px(h)
     c.img.translation = [0, 0]
-    c.mask.width = w
-    c.mask.height = h
+    c.mask.width = px(w)
+    c.mask.height = px(h)
     c.live.visible = false
     c.leg.visible = tipo = "capa" and it.leg = true
     c.leg.translation = [10, 10]
@@ -947,11 +948,11 @@ sub setCard(c as object, it as object, tipo as string, w as integer, h as intege
         p = 0
         if it.prog <> invalid then p = it.prog
         c.progBg.visible = true
-        c.progBg.translation = [0, h - 6]
-        c.progBg.width = w
+        c.progBg.translation = [0, px(h) - 6]
+        c.progBg.width = px(w)
         c.progBg.height = 6
         c.prog.visible = p > 0
-        c.prog.translation = [0, h - 6]
+        c.prog.translation = [0, px(h) - 6]
         pw = Int(w * p / 100)
         if pw < 6 then pw = 6
         c.prog.width = pw
@@ -1013,8 +1014,10 @@ sub drawRows()
                     sz = cardSize(f.tipo, foc)
                     dx = Int((sz[0] - base[0]) / 2)
                     dy = Int((sz[1] - base[1]) / 2)
+                    ' posição na tela alinhada em 720p (px), descontando onde a fileira está;
+                    ' antes do setCard, que mede as bordas a partir dela
+                    c.g.translation = [px(96 + x - dx) - 96, px(y + 56 - dy) - y - 56]
                     setCard(c, f.itens[idx], f.tipo, sz[0], sz[1], foc, dx, dy)
-                    c.g.translation = [x - dx, -dy]
                     x = x + base[0] + 20
                 else
                     c.g.visible = false

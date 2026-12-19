@@ -371,8 +371,8 @@ sub drawEps()
         if i = m.et then
             if m.ez = "temp" then rrect(g, x - 16, -10, w + 32, 54, "0xFFFFFF1F", 12)
             l.color = "0xFFFFFFFF"
-            tr = g.createChild("Poster")
-            tr.uri = "libpkg:/images/ui/traco.9.png"
+            tr = g.createChild("Nove")
+            tr.nome = "traco"
             tr.blendColor = "0x0A84FFFF"
             tr.translation = [x, 50]
             tr.width = w
@@ -441,8 +441,8 @@ sub cartaoEp(r as object, e as object, x as integer, foc as boolean, atual as bo
         n.horizAlign = "center"
         n.vertAlign = "center"
     end if
-    mk = grp.createChild("Poster")
-    mk.uri = "libpkg:/images/ui/cantos15.9.png"
+    mk = grp.createChild("Nove")
+    mk.nome = "cantos15"
     mk.blendColor = "0x060607FF"
     mk.width = w
     mk.height = h
@@ -584,8 +584,8 @@ sub drawNext(falta as float)
         p.width = w
         p.height = h
         p.loadDisplayMode = "scaleToZoom"
-        mk = g.createChild("Poster")
-        mk.uri = "libpkg:/images/ui/cantos15.9.png"
+        mk = g.createChild("Nove")
+        mk.nome = "cantos15"
         mk.blendColor = "0x0B0B0CFF"
         mk.width = w
         mk.height = h

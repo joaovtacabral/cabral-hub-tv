@@ -225,8 +225,8 @@ sub drawSeason()
         if i = m.temp then
             if m.zone = "temp" then rrect(g, x - 16, -10, w + 32, 54, "0xFFFFFF1F", 12)
             l.color = "0xFFFFFFFF"
-            tr = g.createChild("Poster")
-            tr.uri = "libpkg:/images/ui/traco.9.png"
+            tr = g.createChild("Nove")
+            tr.nome = "traco"
             tr.blendColor = "0x0A84FFFF"
             tr.translation = [x, 50]
             tr.width = w
@@ -280,8 +280,8 @@ sub drawEps()
         row.translation = [0, r * 196]
         if m.zone = "eps" and i = m.epCol then
             rrect(row, 0, 0, W, 176, "0xFFFFFF14", 16)
-            ring = row.createChild("Poster")
-            ring.uri = "libpkg:/images/ui/foco22.9.png"
+            ring = row.createChild("Nove")
+            ring.nome = "foco22"
             ring.blendColor = "0x0A84FFFF"
             ring.translation = [-8, -8]
             ring.width = W + 16
@@ -305,8 +305,8 @@ sub drawEps()
             p.height = 152
             p.translation = [16, 12]
             p.loadDisplayMode = "scaleToZoom"
-            mk = row.createChild("Poster")
-            mk.uri = "libpkg:/images/ui/cantos15.9.png"
+            mk = row.createChild("Nove")
+            mk.nome = "cantos15"
             mk.blendColor = "0x0B0B0CFF"
             mk.width = 270
             mk.height = 152
@@ -318,8 +318,8 @@ sub drawEps()
                 vv.width = 270
                 vv.height = 152
                 vv.translation = [16, 12]
-                ml = row.createChild("Poster")
-                ml.uri = "libpkg:/images/ui/cantos15.9.png"
+                ml = row.createChild("Nove")
+                ml.nome = "cantos15"
                 ml.blendColor = "0x0B0B0CFF"
                 ml.width = 270
                 ml.height = 152
@@ -417,8 +417,8 @@ sub drawPar()
         c = g.createChild("Group")
         c.translation = [k * 216, 60]
         if m.zone = "par" and i = m.parIdx then
-            ring = c.createChild("Poster")
-            ring.uri = "libpkg:/images/ui/foco22.9.png"
+            ring = c.createChild("Nove")
+            ring.nome = "foco22"
             ring.blendColor = "0x0A84FFFF"
             ring.translation = [-8, -8]
             ring.width = 212
@@ -430,8 +430,8 @@ sub drawPar()
         p.width = 196
         p.height = 294
         p.loadDisplayMode = "scaleToZoom"
-        mk = c.createChild("Poster")
-        mk.uri = "libpkg:/images/ui/cantos15.9.png"
+        mk = c.createChild("Nove")
+        mk.nome = "cantos15"
         mk.blendColor = "0x0B0B0CFF"
         mk.width = 196
         mk.height = 294

@@ -13,12 +13,12 @@
   <script type="text/brightscript" uri="libpkg:/components/common/utils.brs" />
   <script type="text/brightscript" uri="libpkg:/components/plasma/PlasmaLogo.brs" />
   <children>
-    <Poster id="bg" uri="libpkg:/images/ui/rr12.9.png" />
+    <Nove id="bg" nome="rr12" />
     <Rectangle id="miolo" visible="false" />
     <Group id="corte">
       <Poster id="img" loadDisplayMode="scaleToFit" />
     </Group>
     <Label id="sigla" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" />
-    <Poster id="cantos" uri="libpkg:/images/ui/cantos15.9.png" blendColor="0x0B0B0CFF" visible="false" />
+    <Nove id="cantos" nome="cantos15" blendColor="0x0B0B0CFF" visible="false" />
   </children>
 </component>

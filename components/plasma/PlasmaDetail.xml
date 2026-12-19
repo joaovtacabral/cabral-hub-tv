@@ -27,7 +27,7 @@
     <Group id="pagina">
       <Group id="capaG" visible="false" translation="[1384,150]">
         <Poster id="capa" width="440" height="660" loadDisplayMode="scaleToZoom" />
-        <Poster id="capaMask" uri="libpkg:/images/ui/cantos15.9.png" blendColor="0x0B0B0CFF" width="440" height="660" />
+        <Nove id="capaMask" nome="cantos15" blendColor="0x0B0B0CFF" width="440" height="660" />
       </Group>
       <Group id="info" translation="[96,260]">
         <Group id="tag">

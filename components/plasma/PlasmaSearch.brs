@@ -295,8 +295,8 @@ sub cartaoCanal(g as object, c as object, x as integer, y as integer, w as integ
     bg.width = w
     bg.height = h
     bg.loadDisplayMode = "scaleToZoom"
-    mk = grp.createChild("Poster")
-    mk.uri = "libpkg:/images/ui/cantos15.9.png"
+    mk = grp.createChild("Nove")
+    mk.nome = "cantos15"
     mk.blendColor = "0x0B0B0CFF"
     mk.width = w
     mk.height = h
@@ -326,8 +326,8 @@ sub capa(g as object, v as object, x as integer, y as integer, w as integer, h a
     p.width = w
     p.height = h
     p.loadDisplayMode = "scaleToZoom"
-    mk = grp.createChild("Poster")
-    mk.uri = "libpkg:/images/ui/cantos15.9.png"
+    mk = grp.createChild("Nove")
+    mk.nome = "cantos15"
     mk.blendColor = "0x0B0B0CFF"
     mk.width = w
     mk.height = h
@@ -341,8 +341,8 @@ sub capa(g as object, v as object, x as integer, y as integer, w as integer, h a
 end sub
 
 sub anel(grp as object, w as integer, h as integer)
-    r = grp.createChild("Poster")
-    r.uri = "libpkg:/images/ui/foco22.9.png"
+    r = grp.createChild("Nove")
+    r.nome = "foco22"
     r.blendColor = "0x0A84FFFF"
     r.translation = [-8, -8]
     r.width = w + 16

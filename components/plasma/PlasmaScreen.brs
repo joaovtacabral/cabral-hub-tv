@@ -422,8 +422,8 @@ sub drawChipsRow()
             ic.blendColor = "0xFFFFFF8C"
             if i = m.gCat then
                 ic.blendColor = "0xFFFFFFFF"
-                t = g.createChild("Poster")
-                t.uri = "libpkg:/images/ui/traco.9.png"
+                t = g.createChild("Nove")
+                t.nome = "traco"
                 t.blendColor = "0x0A84FFFF"
                 t.translation = [x, 42]
                 t.width = 30
@@ -440,8 +440,8 @@ sub drawChipsRow()
             w = l.boundingRect().width
             if i = m.gCat then
                 l.color = "0xFFFFFFFF"
-                t = g.createChild("Poster")
-                t.uri = "libpkg:/images/ui/traco.9.png"
+                t = g.createChild("Nove")
+                t.nome = "traco"
                 t.blendColor = "0x0A84FFFF"
                 t.translation = [x, 42]
                 t.width = w
@@ -513,8 +513,8 @@ sub drawGuide()
         p.canal = c
         ' número numa etiqueta (N3 de design/plasma-guia.html): fundo fraco e texto na cor da categoria
         corCat = corCategoria(safeStr(c.cat))
-        tag = row.createChild("Poster")
-        tag.uri = "libpkg:/images/ui/rr8.9.png"
+        tag = row.createChild("Nove")
+        tag.nome = "rr8"
         tag.blendColor = corCat
         tag.opacity = 0.16
         l = row.createChild("Label")
@@ -558,8 +558,8 @@ end sub
 ' linha em foco: fundo levemente claro e o anel azul com respiro (como nos cartões)
 sub focoLinha(g as object, w as integer, h as integer)
     rrect(g, 0, 0, w, h, "0xFFFFFF14", 14)
-    r = g.createChild("Poster")
-    r.uri = "libpkg:/images/ui/foco22.9.png"
+    r = g.createChild("Nove")
+    r.nome = "foco22"
     r.blendColor = "0x0A84FFFF"
     r.translation = [-8, -8]
     r.width = w + 16
