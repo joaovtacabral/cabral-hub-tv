@@ -18,9 +18,6 @@ sub init()
     m.tocou = false
     m.reaberturas = 0
     m.tentouDeNovo = false
-    m.espera = invalid
-    ' canal ao vivo de painel Xtream: sob demanda, a playlist nasce quase vazia (ver PlasmaEspera)
-    m.rePainel = CreateObject("roRegex", "/live/[^/]+/[^/]+/\d+\.m3u8$", "i")
 
     m.top.findNode("tuneTimer").observeField("fire", "onTuneTimer")
     m.top.findNode("osdTimer").observeField("fire", "hideOsd")
@@ -93,7 +90,6 @@ sub tune(idx as integer, dir as integer)
     m.top.findNode("stallTimer").control = "stop"
     m.top.findNode("rebufTimer").control = "stop"
     m.top.findNode("retryTimer").control = "stop"
-    m.espera = invalid
     m.tocou = false
     m.reaberturas = 0
     m.tentouDeNovo = false
@@ -105,33 +101,7 @@ sub tune(idx as integer, dir as integer)
 end sub
 
 sub onTuneTimer()
-    abrir(m.canais[m.idx].url)
-end sub
-
-' canal do painel espera a playlist ter folga antes do play; os outros tocam direto
-sub abrir(url as string)
-    if not m.rePainel.IsMatch(url) then
-        play(url)
-        return
-    end if
-    m.playing = url
-    m.playSeq = m.seq
-    t = CreateObject("roSGNode", "PlasmaEspera")
-    t.url = url
-    hdr = m.canais[m.idx].hdr
-    if hdr <> invalid then t.hdr = hdr
-    t.addField("seq", "integer", false)
-    t.seq = m.seq
-    t.observeField("pronto", "onEspera")
-    m.espera = t
-    t.control = "RUN"
-end sub
-
-sub onEspera(ev as object)
-    t = ev.getRoSGNode()
-    if m.espera = invalid or not m.espera.isSameNode(t) then return
-    m.espera = invalid
-    if t.seq = m.seq then play(m.playing)
+    play(m.canais[m.idx].url)
 end sub
 
 sub play(url as string)
@@ -151,12 +121,6 @@ sub play(url as string)
         content.HttpHeaders = h
     end if
     m.video.content = content
-    ' painel: engasgo costuma passar sozinho, e reabrir faz o servidor recomeçar o canal do zero
-    if m.rePainel.IsMatch(url) then
-        m.top.findNode("rebufTimer").duration = 30
-    else
-        m.top.findNode("rebufTimer").duration = 8
-    end if
     m.video.control = "play"
     m.top.findNode("stallTimer").control = "start"
 end sub
@@ -201,7 +165,7 @@ sub reabrir()
     m.reaberturas = m.reaberturas + 1
     print "Plasma: reabrindo o canal ("; m.reaberturas; ")"
     m.video.control = "stop"
-    abrir(m.playing)
+    play(m.playing)
 end sub
 
 sub onRetry()

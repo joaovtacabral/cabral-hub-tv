@@ -291,8 +291,10 @@ function zmGrade() as object
     for each c in m.canais
         s = m.status[c.id]
         fora = false
-        ' sem teste, quem tira o canal é a TV (/falhou); depois de um tempo ele ganha outra chance
-        if s <> invalid and s.ok = false then fora = c.testar = true or agora - s.t < zmReler()
+        ' sem teste, quem tira o canal é a TV (/falhou); depois de um tempo ele ganha outra chance.
+        ' Canal ao vivo de painel Xtream nunca sai: com 1 conexão por conta, ele falha só por a
+        ' anterior ainda estar presa, e quase nunca está fora do ar de verdade (a TV só pula).
+        if s <> invalid and s.ok = false and c.painel <> true then fora = c.testar = true or agora - s.t < zmReler()
         chave = c.chave + "|" + c.cat
         if not fora and not nomes.DoesExist(chave) then ' mesmo canal em outro link: fica o primeiro
             nomes[chave] = true
