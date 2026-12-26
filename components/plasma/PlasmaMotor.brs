@@ -55,6 +55,10 @@ sub rodar()
     m.curtidas = invalid
     if m.reg.Exists("curtidas") then m.curtidas = ParseJson(m.reg.Read("curtidas"))
     if m.curtidas = invalid then m.curtidas = []
+    ' nome e ano de tudo que está guardado por id, para achar de novo se o painel trocar os ids
+    m.nomes = invalid
+    if m.reg.Exists("nomes") then m.nomes = ParseJson(m.reg.Read("nomes"))
+    if m.nomes = invalid then m.nomes = {}
     m.pref = ParseJson(m.reg.Read("pref"))
     if m.pref = invalid then m.pref = {}
     ' recomendações (TMDB): refeitas quando as curtidas mudam ou o catálogo é relido
@@ -153,6 +157,12 @@ sub zmAtender(p as object)
         if m.conta <> invalid then dados = { base: safeStr(m.conta.base), u: safeStr(m.conta.u) }
     else if rota = "/estado" then
         dados = zmEstado()
+    else if rota = "/catalogo" then
+        dados = zmCatEstado()
+    else if rota = "/catalogo/atualizar" then ' botão das Configurações: canais e catálogo
+        if m.carga = invalid then zmCarregar()
+        if m.conta <> invalid and m.catalogo = invalid then zmBaixarCatalogo()
+        dados = zmCatEstado()
     else if Left(rota, 5) = "/vod/" then
         dados = zmVod(rota, qs)
         if dados = invalid then erro = "rota desconhecida"
@@ -209,6 +219,7 @@ end sub
 
 sub zmCargaPronta(r as object)
     m.carga = invalid
+    m.cargaErro = not (r <> invalid and r.ok = true)
     if r <> invalid and r.ok = true then
         m.canais = r.canais
         m.canaisT = r.t
@@ -260,9 +271,29 @@ sub zmBaixarCatalogo()
     m.catalogo.control = "RUN"
 end sub
 
+' como está o catálogo de filmes e séries (para as Configurações)
+function zmCatEstado() as object
+    if m.vod = invalid and m.catalogo = invalid then zmLerCatalogo()
+    nc = 0
+    if m.canais <> invalid then nc = m.canais.Count()
+    out = { conta: m.conta <> invalid, baixando: m.catalogo <> invalid, lendo: m.carga <> invalid, canais: nc, canaisT: m.canaisT, canaisErro: m.cargaErro = true, feitas: 0, total: 0, t: 0, filmes: 0, series: 0, erro: m.catErro = true }
+    if m.catalogo <> invalid and m.catProg <> invalid then
+        out.feitas = m.catProg.feitas
+        out.total = m.catProg.total
+    end if
+    if m.vod <> invalid then
+        out.t = m.vod.t
+        out.filmes = m.vod.filmes.Count()
+        out.series = m.vod.series.Count()
+    end if
+    return out
+end function
+
 sub zmCatalogoPronto(r as object)
     m.catalogo = invalid
+    m.catErro = not (r <> invalid and r.ok = true)
     if r <> invalid and r.ok = true then
+        zmAnotar() ' ainda pelo catálogo que está saindo
         m.vod = invalid
         m.infos = {}
         zmLerCatalogo()
@@ -278,7 +309,156 @@ sub zmLerCatalogo()
     v = zuLerJson("vod.json")
     if v = invalid or v.conta <> m.conta.base + "|" + m.conta.u or (v.adultos = true) <> zuAdultos() then return
     m.vod = v
+    zmRemapear()
+    zmAnotar()
 end sub
+
+' ---------- ids que o painel troca ----------
+' Quando o painel é refeito, todo filme e série ganha outro id. Progresso, Minha lista e
+' curtidas são guardados por id; por isso cada id guardado tem também nome, ano e versão
+' (registro "nomes"), e o que some do catálogo é achado de novo por eles.
+
+' tudo que está guardado, como "f:id" / "s:id"
+function zmGuardados() as object
+    out = {}
+    for each k in m.prog
+        if Left(k, 2) = "e:" then out["s:" + safeStr(m.prog[k].serie)] = true else out[k] = true
+    end for
+    for each k in m.lista
+        out[k] = true
+    end for
+    for each k in m.curtidas
+        out[k] = true
+    end for
+    return out
+end function
+
+' "chave|ano|leg" do título no catálogo ("" se não está)
+function zmIdent(k as string) as string
+    i = Mid(k, 3)
+    if Left(k, 1) = "f" then
+        x = m.vod.filmes[i]
+        if x = invalid then return ""
+        return Left(x[8], 40) + "|" + x[1] + "|" + x[9].ToStr()
+    end if
+    x = m.vod.series[i]
+    if x = invalid then return ""
+    return Left(x[10], 40) + "|" + x[1] + "|" + x[11].ToStr()
+end function
+
+sub zmAnotar()
+    if m.vod = invalid then return
+    novo = {}
+    mudou = false
+    for each k in zmGuardados()
+        id = zmIdent(k)
+        if id = "" and m.nomes[k] <> invalid then id = m.nomes[k] ' sumiu: fica para a próxima carga
+        if id <> "" then
+            novo[k] = id
+            if m.nomes[k] <> id then mudou = true
+        end if
+    end for
+    if novo.Count() <> m.nomes.Count() then mudou = true
+    if mudou then
+        m.nomes = novo
+        m.reg.Write("nomes", FormatJson(novo))
+        m.reg.Flush()
+    end if
+end sub
+
+sub zmRemapear()
+    if m.nomes.Count() = 0 then return
+    faltam = {}
+    for each k in zmGuardados()
+        if m.nomes[k] <> invalid and zmIdent(k) = "" then faltam[k] = m.nomes[k]
+    end for
+    if faltam.Count() = 0 then return
+    ' procura no catálogo novo: mesmo nome, ano e versão; senão mesmo nome e ano na outra
+    ' versão; senão mesmo nome e versão, se houver um só
+    quer = {}
+    for each k in faltam
+        p = faltam[k].Split("|")
+        if p.Count() = 3 then
+            t = Left(k, 1)
+            quer[t + "|" + p[0]] = true
+        end if
+    end for
+    exato = {}
+    semVersao = {}
+    semAno = {}
+    for each t in ["f", "s"]
+        if t = "f" then itens = m.vod.filmes else itens = m.vod.series
+        for each id in itens
+            x = itens[id]
+            if t = "f" then
+                ch = Left(x[8], 40)
+                leg = x[9].ToStr()
+            else
+                ch = Left(x[10], 40)
+                leg = x[11].ToStr()
+            end if
+            base = t + "|" + ch
+            if quer.DoesExist(base) then
+                exato[base + "|" + x[1] + "|" + leg] = id
+                semVersao[base + "|" + x[1]] = id
+                if semAno.DoesExist(base + "|" + leg) then semAno[base + "|" + leg] = "" else semAno[base + "|" + leg] = id
+            end if
+        end for
+    end for
+    mapa = {}
+    for each k in faltam
+        p = faltam[k].Split("|")
+        if p.Count() = 3 then
+            base = Left(k, 1) + "|" + p[0]
+            novo = safeStr(exato[base + "|" + p[1] + "|" + p[2]])
+            if novo = "" then novo = safeStr(semVersao[base + "|" + p[1]])
+            if novo = "" then novo = safeStr(semAno[base + "|" + p[2]])
+            if novo <> "" then mapa[k] = Left(k, 2) + novo
+        end if
+    end for
+    if mapa.Count() = 0 then return
+
+    prog = {}
+    for each k in m.prog
+        p = m.prog[k]
+        nk = k
+        if Left(k, 2) = "e:" then
+            ks = "s:" + safeStr(p.serie)
+            if mapa[ks] <> invalid then p.serie = Mid(mapa[ks], 3) ' o episódio é achado depois, por temporada e número
+        else if mapa[k] <> invalid then
+            nk = mapa[k]
+        end if
+        if prog[nk] = invalid or prog[nk].t < p.t then prog[nk] = p
+    end for
+    m.prog = prog
+    m.lista = zmTrocarIds(m.lista, mapa)
+    m.curtidas = zmTrocarIds(m.curtidas, mapa)
+    for each k in mapa
+        m.nomes[mapa[k]] = m.nomes[k]
+        m.nomes.Delete(k)
+    end for
+    m.reg.Write("prog", FormatJson(m.prog))
+    m.reg.Write("lista", FormatJson(m.lista))
+    m.reg.Write("curtidas", FormatJson(m.curtidas))
+    m.reg.Write("nomes", FormatJson(m.nomes))
+    m.reg.Flush()
+    m.recSujo = true
+    print "Plasma: "; mapa.Count(); " de "; faltam.Count(); " títulos guardados achados com id novo"
+end sub
+
+function zmTrocarIds(lista as object, mapa as object) as object
+    out = []
+    vistos = {}
+    for each k in lista
+        nk = k
+        if mapa[k] <> invalid then nk = mapa[k]
+        if not vistos.DoesExist(nk) then
+            vistos[nk] = true
+            out.Push(nk)
+        end if
+    end for
+    return out
+end function
 
 ' ---------- grade ----------
 
@@ -492,8 +672,8 @@ function zmMontarInfo(t as string, i as string, r as object) as object
             e = lista[j]
             n = Int(Val(safeStr(e.episode_num)))
             if n = 0 then n = j + 1
-            ext = safeStr(e.container_extension)
-            if ext = "" then ext = "mp4"
+            ext = safeStr(e.container_extension).Trim()
+            if not CreateObject("roRegex", "^[a-z0-9]{2,4}$", "i").IsMatch(ext) then ext = "mp4"
             ei = e.info
             if type(ei) <> "roAssociativeArray" then ei = {}
             ord.Push({ id: safeStr(e.id), n: n, ext: ext, total: zmDuracao(e.info),
@@ -684,9 +864,29 @@ function zmInfo(t as string, pedido as string, idioma as string) as object
     temps = []
     if d.temporadas <> invalid then temps = d.temporadas
     ultimo = invalid
+    ' episódio visto com id antigo (painel refeito): acha pela temporada e número
+    antigos = {}
+    for each k in m.prog
+        q = m.prog[k]
+        if Left(k, 2) = "e:" and safeStr(q.serie) = i then antigos[safeStr(q.temp) + "|" + safeStr(q.ep)] = k
+    end for
+    atuais = {}
+    for each tp in temps
+        for each e in tp.eps
+            atuais["e:" + e.id] = true
+        end for
+    end for
+    trocou = false
     for each tp in temps
         for each e in tp.eps
             p = m.prog["e:" + e.id]
+            ka = antigos[Int(Val(safeStr(tp.n))).ToStr() + "|" + safeStr(e.n)]
+            if p = invalid and ka <> invalid and not atuais.DoesExist(ka) and m.prog[ka] <> invalid then
+                p = m.prog[ka]
+                m.prog.Delete(ka)
+                m.prog["e:" + e.id] = p
+                trocou = true
+            end if
             e.url = zmUrl("series", e.id, e.ext)
             e.pos = 0
             e.visto = false
@@ -697,6 +897,10 @@ function zmInfo(t as string, pedido as string, idioma as string) as object
             end if
         end for
     end for
+    if trocou then
+        m.reg.Write("prog", FormatJson(m.prog))
+        m.reg.Flush()
+    end if
     out.temporadas = temps
     s = ""
     if temps.Count() <> 1 then s = "s"
@@ -1222,7 +1426,7 @@ function zmBuscar(texto as string) as object
             if achou > 0 then
                 temPar = m.vod.par.DoesExist(t + ":" + id)
                 if not (x[iLeg] = 1 and temPar) then ' o par aparece uma vez só, pela versão dublada
-                    r = { t: t, id: id, add: x[iAdd], soLeg: x[iLeg] = 1 and not temPar }
+                    r = { t: t, id: id, add: zuOrdem(x[iAdd], id), soLeg: x[iLeg] = 1 and not temPar }
                     if achou = 1 then comeca.Push(r) else contem.Push(r)
                 end if
             end if
@@ -1406,7 +1610,7 @@ function zmCandidatos() as object
     todas = []
     for each id in m.vod.series
         x = m.vod.series[id]
-        if x[5] <> "" then todas.Push({ id: id, add: x[9] })
+        if x[5] <> "" then todas.Push({ id: id, add: zuOrdem(x[9], id) })
     end for
     todas.SortBy("add", "r")
     gs = []

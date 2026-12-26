@@ -24,6 +24,9 @@ sub baixar()
     m.reTagFora = CreateObject("roRegex", "\s*\[[^\]]+\]", "")
     m.reAno = CreateObject("roRegex", "\s*(?:-\s*)?\(?((?:19|20)\d\d)\)?\s*$", "")
     m.re4k = CreateObject("roRegex", "\s4K$", "")
+    m.reLegPar = CreateObject("roRegex", "\s*\(L\)", "")
+    m.reExt = CreateObject("roRegex", "^[a-z0-9]{2,4}$", "i")
+    m.catLeg = {} ' categorias "Legendados": muito título ali vem sem [L] no nome
     m.reTmdb = CreateObject("roRegex", "^https?://image\.tmdb\.org/t/p/[^/]+/", "i")
     t0 = CreateObject("roTimespan")
 
@@ -63,7 +66,7 @@ sub baixar()
                         if t = "f" then x = zcatFilme(v, cid) else x = zcatSerie(v, cid)
                         if x <> invalid then
                             if t = "f" then filmes[x.id] = x.d else series[x.id] = x.d
-                            ids.Push({ id: x.id, add: x.add })
+                            ids.Push({ id: x.id, add: zuOrdem(x.add, x.id) })
                         end if
                     end for
                     ids.SortBy("add", "r")
@@ -102,7 +105,7 @@ sub baixar()
     gs = []
     todas = []
     for each id in series
-        if series[id][5] <> "" then todas.Push({ id: id, add: series[id][9] })
+        if series[id][5] <> "" then todas.Push({ id: id, add: zuOrdem(series[id][9], id) })
     end for
     todas.SortBy("add", "r")
     for each x in todas
@@ -133,6 +136,7 @@ function zcatCategorias(lista as dynamic) as object
         nome = safeStr(c.category_name)
         if m.liberado or (safeStr(c.is_adult) <> "1" and not m.adultoCat.IsMatch(nome)) then
             nome = rePref.Replace(reIni.Replace(nome, ""), "").Trim()
+            if Left(zuSemAcento(nome), 8) = "legendad" then m.catLeg[safeStr(c.category_id)] = true
             out.Push([safeStr(c.category_id), nome])
         end if
     end for
@@ -162,6 +166,10 @@ function zcatNome(bruto as dynamic) as object
     nome = safeStr(bruto).Trim()
     tags = []
     leg = false
+    if m.reLegPar.IsMatch(nome) then ' "Malabarista - Jugglers (L)"
+        leg = true
+        nome = m.reLegPar.ReplaceAll(nome, "")
+    end if
     resto = nome
     while true
         mt = m.reTag.Match(resto)
@@ -192,10 +200,10 @@ function zcatFilme(v as object, cid as string) as dynamic
     n = zcatNome(v.name)
     id = safeStr(v.stream_id)
     add = zcatNum(v.added)
-    ext = safeStr(v.container_extension)
-    if ext = "" then ext = "mp4"
+    ext = safeStr(v.container_extension).Trim()
+    if not m.reExt.IsMatch(ext) then ext = "mp4" ' já veio pedaço do nome no lugar da extensão
     leg = 0
-    if n.leg then leg = 1
+    if n.leg or m.catLeg.DoesExist(cid) then leg = 1
     return { id: id, add: add, d: [n.nome, n.ano, n.tags, cid, zcatImg(v.stream_icon), zcatNota(v.rating), add, ext, zuChaveBusca(n.nome), leg] }
 end function
 
@@ -212,7 +220,7 @@ function zcatSerie(s as object, cid as string) as dynamic
     id = safeStr(s.series_id)
     add = zcatNum(s.last_modified)
     leg = 0
-    if n.leg then leg = 1
+    if n.leg or m.catLeg.DoesExist(cid) then leg = 1
     return { id: id, add: add, d: [n.nome, ano, n.tags, cid, zcatImg(s.cover), fundo, zcatNota(s.rating), safeStr(s.genre), tmdb, add, zuChaveBusca(n.nome), leg] }
 end function
 
@@ -229,11 +237,11 @@ function zcatParear(filmes as object, series as object) as object
             if t = "f" then
                 k = "nome:" + x[8]
                 leg = x[9]
-                add = x[6]
+                add = zuOrdem(x[6], id)
             else
                 if x[8] <> "" then k = "tmdb:" + x[8] else k = "nome:" + x[10]
                 leg = x[11]
-                add = x[9]
+                add = zuOrdem(x[9], id)
             end if
             g = grupos[k]
             if g = invalid then

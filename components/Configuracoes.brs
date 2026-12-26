@@ -25,6 +25,13 @@ sub init()
     m.top.findNode("clock").text = pad2(d.GetHours()) + ":" + pad2(d.GetMinutes())
     m.top.observeField("focusedChild", "onFoco")
     api("conta", "/config/conta", "onConta")
+    m.cat = invalid ' estado do catálogo de filmes e séries, do motor
+    m.catTimer = CreateObject("roSGNode", "Timer")
+    m.catTimer.duration = 2
+    m.catTimer.repeat = true
+    m.catTimer.observeField("fire", "pedirCatalogo")
+    m.top.appendChild(m.catTimer)
+    pedirCatalogo()
     desenhar()
 end sub
 
@@ -102,6 +109,7 @@ function itens() as object
         { id: "atual", ic: "atualizar", nome: "Atualização", sub: subAtualizacao() },
         { id: "listas", ic: "lista", nome: "Listas de canais", sub: sl },
         { id: "conta", ic: "usuario", nome: "Conta do painel", sub: conta },
+        { id: "catalogo", ic: "filme", nome: "Canais, filmes e séries", sub: subCatalogo() },
         { id: "tmdb", ic: "chave", nome: "Chave do TMDB", sub: tm },
         { id: "adultos", ic: "olho", nome: "Conteúdo adulto", sub: ad },
         { id: "sobre", ic: "info", nome: "Sobre", sub: "Créditos e licenças" }
@@ -210,6 +218,9 @@ function botoesDe(id as string) as object
     if id = "atual" then
         if m.atual.estado = "procurando" then return []
         return ["Procurar agora"]
+    else if id = "catalogo" then
+        if m.cat = invalid or ocupado() then return []
+        return ["Atualizar agora"]
     else if id = "tmdb" then
         if safeStr(zuConf().tmdb) <> "" then return ["Trocar chave", "Remover"]
         return ["Colocar chave"]
@@ -252,6 +263,9 @@ sub desenharPainel(id as string)
             txt = "Usuário " + safeStr(m.conta.u) + ". Vem da primeira lista do tipo get.php; para trocar, mude as listas de canais."
         end if
         cabeca(g, "CONTA DO PAINEL", tit, txt)
+    else if id = "catalogo" then
+        y = cabeca(g, "CANAIS, FILMES E SÉRIES", tituloCatalogo(), textoCatalogo())
+        botoes(g, y, botoesDe(id), foc)
     else if id = "tmdb" then
         tit = "Sem chave"
         k = safeStr(zuConf().tmdb)
@@ -362,6 +376,16 @@ end sub
 sub acaoPainel(id as string)
     if id = "atual" then
         if m.atual.estado <> "procurando" then procurarAtualizacao()
+    else if id = "catalogo" then
+        if botoesDe(id).Count() > 0 then
+            m.cat.lendo = true
+            m.cat.baixando = m.cat.conta = true
+            m.cat.feitas = 0
+            m.cat.total = 0
+            m.btn = 0
+            api("cat", "/catalogo/atualizar", "onCatalogo")
+            desenhar()
+        end if
     else if id = "listas" then
         ls = listas()
         if m.lin < ls.Count() then
@@ -513,3 +537,100 @@ sub onAtualizacao(ev as object)
     m.btn = 0
     desenhar()
 end sub
+
+' ---------- catálogo de filmes e séries (o motor baixa do painel; aqui só pede e mostra) ----------
+
+sub pedirCatalogo()
+    if m.tasks.DoesExist("cat") then return
+    api("cat", "/catalogo", "onCatalogo")
+end sub
+
+sub onCatalogo(ev as object)
+    m.tasks.Delete("cat")
+    res = ev.getData()
+    if not res.ok then return
+    m.cat = res.data
+    ' enquanto baixa, pergunta de novo a cada 2 s para mostrar o andamento
+    if ocupado() then m.catTimer.control = "start" else m.catTimer.control = "stop"
+    if m.zona <> "teclado" and m.zona <> "edbtn" then desenhar()
+end sub
+
+function ocupado() as boolean
+    return m.cat <> invalid and (m.cat.lendo = true or m.cat.baixando = true)
+end function
+
+' "Lendo os canais" / "Baixando, 18 de 56" (vazio se nada está rodando)
+function andamento() as string
+    c = m.cat
+    if c.lendo = true then return "Lendo os canais"
+    if c.baixando = true then
+        if c.total > 0 then return "Baixando, " + c.feitas.ToStr() + " de " + c.total.ToStr()
+        return "Baixando filmes e séries"
+    end if
+    return ""
+end function
+
+function subCatalogo() as string
+    c = m.cat
+    if c = invalid then return "..."
+    if ocupado() then return andamento()
+    t = c.t
+    if c.canaisT > t then t = c.canaisT
+    if t = 0 then return "Ainda não atualizado"
+    return "Atualizado " + quando(t)
+end function
+
+function tituloCatalogo() as string
+    c = m.cat
+    if c = invalid then return "..."
+    if ocupado() then return "Atualizando"
+    if c.filmes + c.series = 0 then return milhar(c.canais) + " canais"
+    return milhar(c.filmes + c.series) + " títulos"
+end function
+
+function textoCatalogo() as string
+    c = m.cat
+    if c = invalid then return ""
+    if ocupado() then
+        t = andamento()
+        if c.baixando = true and c.total > 0 then t = "Baixando filmes e séries: " + c.feitas.ToStr() + " de " + c.total.ToStr() + " categorias"
+        return t + ". Dá para usar o app enquanto isso; o que for novo entra quando terminar. Continuar assistindo, Minha lista e Curtidas são mantidos."
+    end if
+    t = milhar(c.canais) + " canais"
+    if c.canaisT > 0 then t = t + ", lidos " + quando(c.canaisT)
+    t = t + ". "
+    if c.conta <> true then
+        t = t + "Filmes e séries vêm da primeira lista do tipo get.php; sem ela, fica só a TV ao vivo. "
+    else if c.t > 0 then
+        t = t + milhar(c.filmes) + " filmes e " + milhar(c.series) + " séries, baixados " + quando(c.t) + ". "
+    end if
+    if c.canaisErro = true or c.erro = true then t = t + "A última tentativa falhou em parte; dá para tentar de novo. "
+    return t + "O app atualiza sozinho a cada 6 horas; atualize agora se o painel mudou."
+end function
+
+' "hoje às 14:20", "ontem às 09:05", "em 24/12 às 18:00"
+function quando(t as integer) as string
+    d = CreateObject("roDateTime")
+    d.FromSeconds(t)
+    d.ToLocalTime()
+    h = CreateObject("roDateTime")
+    h.ToLocalTime()
+    hora = " às " + pad2(d.GetHours()) + ":" + pad2(d.GetMinutes())
+    dia = d.GetYear() * 1000 + d.GetDayOfMonth() + d.GetMonth() * 40
+    hoje = h.GetYear() * 1000 + h.GetDayOfMonth() + h.GetMonth() * 40
+    if dia = hoje then return "hoje" + hora
+    h.FromSeconds(h.AsSeconds() - 86400)
+    if dia = h.GetYear() * 1000 + h.GetDayOfMonth() + h.GetMonth() * 40 then return "ontem" + hora
+    return "em " + pad2(d.GetDayOfMonth()) + "/" + pad2(d.GetMonth()) + hora
+end function
+
+' 26511 -> "26.511"
+function milhar(n as integer) as string
+    s = n.ToStr()
+    out = ""
+    while Len(s) > 3
+        out = "." + Right(s, 3) + out
+        s = Left(s, Len(s) - 3)
+    end while
+    return s + out
+end function

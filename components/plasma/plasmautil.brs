@@ -4,6 +4,12 @@ function zuAgora() as integer
     return CreateObject("roDateTime").AsSeconds()
 end function
 
+' Chave para ordenar do mais novo ao mais velho (SortBy "r"). Quando o painel é refeito, todo
+' título ganha a mesma data de entrada; o desempate é o id, que o painel dá em ordem de chegada.
+function zuOrdem(add as integer, id as string) as string
+    return Right("0000000000" + add.ToStr(), 10) + Right("0000000000" + id, 10)
+end function
+
 ' "São Paulo" -> "sao paulo"
 function zuSemAcento(s as string) as string
     if m.zuAcentos = invalid then
