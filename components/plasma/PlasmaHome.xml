@@ -35,6 +35,12 @@
     </Group>
 
     <Group id="rows" />
+    <!-- Continuar assistindo: segurar OK abre o menu do cartão (A de design/plasma-remover-continuar.html) -->
+    <Group id="dicaMenu" visible="false">
+      <Poster id="dicaTecla" uri="libpkg:/images/keys/ok.png" width="36" height="36" />
+      <Label id="dicaTxt" text="Segure para ver opções" height="36" vertAlign="center" translation="[48,0]" color="0xD4D4DAFF"><Font role="font" uri="font:SystemFontFile" size="22" /></Label>
+    </Group>
+    <Group id="menuCartao" visible="false" />
 
     <!-- só no topo: quais destaques estão girando e a seta avisando que tem mais embaixo -->
     <Group id="dots" translation="[96,998]" />
@@ -75,6 +81,7 @@
     <Timer id="focusTimer" duration="0.35" />
     <!-- menu: Início, Filmes e Séries abrem só de passar o foco (espera um instante para não carregar cada um no caminho) -->
     <Timer id="navTimer" duration="0.2" />
+    <Timer id="segurarTimer" duration="0.6" />
     <Timer id="rotateTimer" duration="9" repeat="true" />
     <Timer id="clockTimer" duration="15" repeat="true" />
 

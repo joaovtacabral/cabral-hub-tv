@@ -4,7 +4,7 @@
 '
 ' As telas continuam pedindo pela PlasmaApi, com as mesmas rotas de antes:
 '   /canais  /falhou?id=  /parar  /vod/inicio  /vod/filmes  /vod/series  /vod/mais
-'   /vod/info  /vod/progresso  /vod/lista  /vod/curtir  /vod/buscar
+'   /vod/info  /vod/progresso  /vod/tirar  /vod/lista  /vod/curtir  /vod/buscar
 ' pedido = { id, path }  ->  resposta = { id, ok, data | error }
 '
 ' Trabalho pesado vai para Tasks próprias, para o motor seguir respondendo:
@@ -526,6 +526,7 @@ function zmVod(rota as string, qs as object) as dynamic
         return zmInfo(t, safeStr(qs.id), safeStr(qs.idioma))
     end if
     if rota = "/vod/progresso" then return zmProgresso(qs)
+    if rota = "/vod/tirar" then return zmTirarContinuar(safeStr(qs.t), safeStr(qs.id))
     if rota = "/vod/lista" then return zmAlternarLista(safeStr(qs.t), safeStr(qs.id))
     if rota = "/vod/curtir" then return zmAlternarCurtida(safeStr(qs.t), safeStr(qs.id))
     if rota = "/vod/buscar" then return zmBuscar(safeStr(qs.q))
@@ -980,7 +981,7 @@ function zmContinuar(so = "" as string) as object
             i = safeStr(p.serie)
         end if
         x = invalid
-        if (so = "" or t = so) and not vistos.DoesExist(t + ":" + i) then x = zmItem(t, i)
+        if p.fora <> true and (so = "" or t = so) and not vistos.DoesExist(t + ":" + i) then x = zmItem(t, i)
         total = 0
         if p.total <> invalid then total = p.total
         if x <> invalid and t = "f" and (p.pos < 60 or (total > 0 and p.pos >= total * 0.92)) then x = invalid
@@ -1375,6 +1376,23 @@ function zmProgresso(qs as object) as object
         end for
         m.prog = novo
     end if
+    m.reg.Write("prog", FormatJson(m.prog))
+    m.reg.Flush()
+    return { ok: true }
+end function
+
+' tira o título (e a outra versão dele) da fileira Continuar assistindo. O ponto e os episódios
+' vistos ficam; assistir de novo grava um progresso novo, sem a marca, e ele volta à fileira
+function zmTirarContinuar(t as string, i as string) as object
+    outro = zmPar(t, i)
+    for each k in m.prog
+        p = m.prog[k]
+        kid = Mid(k, 3)
+        if t = "s" then kid = safeStr(p.serie)
+        tipo = Left(k, 1)
+        if tipo = "e" then tipo = "s"
+        if tipo = t and (kid = i or (outro <> "" and kid = outro)) then p.fora = true
+    end for
     m.reg.Write("prog", FormatJson(m.prog))
     m.reg.Flush()
     return { ok: true }

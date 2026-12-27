@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma: remover de Continuar assistindo</title>
+<style>
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk-Bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050505;color:#F2F2F4;font-family:Inter,system-ui,sans-serif;padding:40px 16px 80px}
+main{max-width:1280px;margin:auto}
+h1,h2{font-family:SG,sans-serif;letter-spacing:-.5px}h1{font-size:36px}h2{font-size:26px;margin:64px 0 8px}
+p{color:#A4A4AE;line-height:1.55;max-width:75ch;margin:8px 0 16px}
+.tv{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid #2A2A30;margin-bottom:16px}
+.s{position:absolute;width:1280px;height:720px;transform-origin:0 0;background-size:100% 100%}
+.home{background-image:url(../docs/prints/plasma-continuar.jpg)}.det{background-image:url(../docs/prints/plasma-serie.jpg)}
+.s div,.s svg{position:absolute}
+.dica{right:64px;top:374px;font-size:14px;color:#ADADB8;white-space:nowrap}
+.dica b,.pe b{background:#34343A;color:#fff;border-radius:5px;padding:3px 7px;font-size:12px;margin-right:6px}
+.menu{left:356px;top:402px;width:350px;height:167px;border-radius:10px;background:#17171A;box-shadow:0 0 0 1.5px #3A3A42,0 16px 50px #000}
+.menu div{left:7px;right:7px;height:51px;border-radius:6px;font-size:18px;font-weight:600;line-height:51px;padding-left:48px;white-space:nowrap}
+.menu .f{background:#F2F2F4;color:#111}
+.menu svg{left:15px;top:16px}
+.x{width:40px;height:40px;border-radius:50%;background:#000B;display:grid;place-items:center}
+.x svg{position:static}.x.f{background:#fff;color:#111}
+.bt{top:460px;height:53px;border-radius:9px;background:#2A2A2F;font-size:17px;font-weight:600;line-height:53px;padding-left:51px;white-space:nowrap}
+.bt svg{left:22px;top:17px}.bt.f{background:#fff;color:#111}
+</style></head><body><main>
+<h1>Remover de Continuar assistindo</h1>
+<p>Nas três opções, o título sai só dessa fileira. O ponto onde você parou e os episódios vistos ficam guardados, e ele volta para a fileira se você assistir de novo.</p>
+<div id="o"></div></main>
+<script>
+const ic=(d,f)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+const X=ic('<path d="M18 6 6 18M6 6l12 12"/>'),PL=ic('<path d="M6 3l14 9-14 9z"/>',1),IN=ic('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),MA=ic('<path d="M5 12h14M12 5v14"/>'),CO=ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2C10.500 3.500 9.300 3 7.500 3A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7z"/>')
+const tv=(c,h)=>`<div class="tv"><div class="s ${c}">${h}</div></div>`
+const b=(x,w,i,t,f)=>`<div class="bt ${f?'f':''}" style="left:${x}px;width:${w}px">${i}${t}</div>`
+const x=(l,f)=>`<div class="x ${f?'f':''}" style="left:${l}px;top:${f?410:418}px">${X}</div>`
+const O=[
+['A. Segurar OK abre um menu','Com o foco no cartão, segure OK. O menu abre ao lado, com Remover no fim. Um toque curto em OK continua abrindo os detalhes. A dica no canto só aparece nessa fileira. É a que eu recomendo: resolve sem sair da tela inicial.',
+ tv('home',`<div class="dica"><b>OK</b>Segure para ver opções</div><div class="menu"><div style="top:7px">${PL}Continuar T1:E2</div><div style="top:58px">${IN}Detalhes</div><div class="f" style="top:109px">${X}Remover da fileira</div></div>`)],
+['B. Botão na tela de detalhes','Um botão a mais ao lado de Curtir, só em títulos que estão na fileira. Fácil de achar, mas são mais passos: abrir o título, ir até o botão e voltar.',
+ tv('det',`<div style="left:60px;top:455px;width:600px;height:64px;background:#0B0B0C"></div>`+b(64,193,PL,'Continuar T1:E1')+b(271,158,MA,'Minha lista')+b(443,119,CO,'Curtir')+b(576,268,X,'Remover de Continuar',1))],
+['C. Modo de edição','Segurar OK põe um X em todos os cartões. As setas andam, OK remove na hora e Voltar termina. É a melhor para limpar vários de uma vez, e um pouco mais lenta para tirar um só.',
+ tv('home',`<div class="dica pe"><b>OK</b>Remover &nbsp;&nbsp;&nbsp; <b>↩</b>Concluir</div>`+x(290,1)+x(562)+x(842)+x(1122))]]
+o.innerHTML=O.map(a=>`<h2>${a[0]}</h2><p>${a[1]}</p>${a[2]}`).join('')
+const aj=()=>document.querySelectorAll('.s').forEach(s=>s.style.transform=`scale(${s.parentNode.clientWidth/1280})`)
+onresize=aj;aj()
+</script></body></html>

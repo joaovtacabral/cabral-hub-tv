@@ -58,6 +58,10 @@ sub init()
     m.top.findNode("focusTimer").observeField("fire", "onFocusTimer")
     m.top.findNode("navTimer").observeField("fire", "onNavTimer")
     m.top.findNode("rotateTimer").observeField("fire", "onRotate")
+    m.segurando = false
+    m.menuItem = invalid ' título com o menu do cartão aberto
+    m.menuSel = 0
+    m.top.findNode("segurarTimer").observeField("fire", "onSegurou")
     m.top.findNode("clockTimer").observeField("fire", "onClock")
     m.top.findNode("clockTimer").control = "start"
     onClock()
@@ -291,6 +295,11 @@ sub render()
     end if
     layoutHero()
     drawRows()
+    ' os dados foram refeitos com o menu aberto: só fica se o foco segue no mesmo título
+    if m.menuItem <> invalid then
+        it = currentItem()
+        if not naContinuar() or it = invalid or it.t <> m.menuItem.t or it.id <> m.menuItem.id then fecharMenu() else drawMenuCartao()
+    end if
 end sub
 
 ' ---------- carregando ----------
@@ -1025,6 +1034,12 @@ sub drawRows()
             end for
         end if
     end for
+    dica = m.top.findNode("dicaMenu")
+    dica.visible = naContinuar()
+    if dica.visible then
+        w = 48 + Int(m.top.findNode("dicaTxt").boundingRect().width)
+        dica.translation = [px(1824 - w), px(560)]
+    end if
 end sub
 
 function currentItem() as dynamic
@@ -1154,6 +1169,147 @@ sub openItem()
     end if
 end sub
 
+' ---------- menu do cartão (Continuar assistindo) ----------
+
+function naContinuar() as boolean
+    if m.data = invalid or m.zone <> "rows" or m.row >= m.data.fileiras.Count() then return false
+    return m.data.fileiras[m.row].id = "continuar"
+end function
+
+sub pararSegurar()
+    m.segurando = false
+    m.top.findNode("segurarTimer").control = "stop"
+end sub
+
+sub onSegurou()
+    if not m.segurando then return
+    m.segurando = false
+    it = currentItem()
+    if m.stack.Count() > 0 or it = invalid or not naContinuar() then return
+    m.menuItem = it
+    m.menuSel = 0
+    drawMenuCartao()
+end sub
+
+sub fecharMenu()
+    m.menuItem = invalid
+    m.top.findNode("menuCartao").visible = false
+end sub
+
+function menuDefs() as object
+    tocar = "Continuar"
+    if safeStr(m.menuItem.sub) <> "" then
+        ' episódio já no fim: o que toca é o seguinte
+        if m.menuItem.prog >= 92 then tocar = "Próximo episódio" else tocar = tocar + " " + m.menuItem.sub
+    end if
+    return [{ id: "play", label: tocar, icon: "play" }, { id: "detalhes", label: "Detalhes", icon: "info" }, { id: "remover", label: "Remover da fileira", icon: "x" }]
+end function
+
+' ao lado do cartão em foco; no fim da tela abre para a esquerda dele
+sub drawMenuCartao()
+    g = m.top.findNode("menuCartao")
+    g.removeChildrenIndex(g.getChildCount(), 0)
+    if m.fMenuCartao = invalid then m.fMenuCartao = mkFont(true, 27)
+    w = 526
+    h = 250
+    base = cardSize("largo", false)
+    foco = cardSize("largo", true)
+    sobra = Int((foco[0] - base[0]) / 2)
+    cx = 96 + (m.cols[m.row] - m.offs[m.row]) * (base[0] + 20)
+    x = cx + base[0] + sobra + 20
+    if x + w > 1824 then x = cx - sobra - 20 - w
+    y = 560 + 56 + Int((base[1] - h) / 2)
+    g.translation = [px(x), px(y)]
+    rrect(g, 0, 0, w, h, "0x3A3A42FF", 14)
+    rrect(g, 2, 2, w - 4, h - 4, "0x17171AFF", 12)
+    defs = menuDefs()
+    for i = 0 to defs.Count() - 1
+        iy = 11 + i * 76
+        cor = "0xF2F2F4FF"
+        if i = m.menuSel then
+            rrect(g, 11, iy, w - 22, 76, "0xF2F2F4FF", 8)
+            cor = "0x111111FF"
+        end if
+        ic = g.createChild("Poster")
+        ic.uri = "libpkg:/images/icons/" + defs[i].icon + ".png"
+        ic.blendColor = cor
+        ic.width = 30
+        ic.height = 30
+        ic.translation = [34, iy + 23]
+        l = g.createChild("Label")
+        l.font = m.fMenuCartao
+        l.text = defs[i].label
+        l.color = cor
+        l.height = 76
+        l.vertAlign = "center"
+        l.translation = [84, iy]
+    end for
+    g.visible = true
+end sub
+
+sub teclaMenu(key as string)
+    if key = "up" and m.menuSel > 0 then
+        m.menuSel = m.menuSel - 1
+        drawMenuCartao()
+    else if key = "down" and m.menuSel < menuDefs().Count() - 1 then
+        m.menuSel = m.menuSel + 1
+        drawMenuCartao()
+    else if key = "back" then
+        fecharMenu()
+    else if key = "OK" then
+        id = menuDefs()[m.menuSel].id
+        it = m.menuItem
+        fecharMenu()
+        if id = "remover" then removerContinuar(it) else openDetail(it, id = "play")
+    end if
+end sub
+
+' some na hora da fileira em todas as seções guardadas; o motor grava em seguida
+sub removerContinuar(it as object)
+    for each sec in m.secCache
+        fs = m.secCache[sec].data.fileiras
+        for r = fs.Count() - 1 to 0 step -1
+            if fs[r].id = "continuar" then
+                for i = fs[r].itens.Count() - 1 to 0 step -1
+                    x = fs[r].itens[i]
+                    if x.t = it.t and x.id = it.id then fs[r].itens.Delete(i)
+                end for
+                fs[r].total = fs[r].itens.Count()
+                if fs[r].total = 0 then
+                    fs.Delete(r)
+                    if sec = m.sec then
+                        m.cols.Delete(r)
+                        m.offs.Delete(r)
+                    end if
+                end if
+            end if
+        end for
+    end for
+    api("tirar", "/vod/tirar?t=" + it.t + "&id=" + it.id, "onTirou")
+    n = m.data.fileiras.Count()
+    if n = 0 then
+        m.row = 0
+        m.zone = "nav"
+    else
+        if m.row > n - 1 then m.row = n - 1
+        ult = m.data.fileiras[m.row].itens.Count() - 1
+        if m.cols[m.row] > ult then m.cols[m.row] = ult
+        ' sem buraco no fim: a fileira anda de volta quando sobra espaço
+        maxOff = ult + 1 - cabem(m.data.fileiras[m.row].tipo)
+        if maxOff < 0 then maxOff = 0
+        if m.offs[m.row] > maxOff then m.offs[m.row] = maxOff
+        ajustaOff(m.row)
+    end if
+    render()
+end sub
+
+' pede a seção de novo: confirma o que foi gravado (se falhou, o título reaparece) e traz o
+' próximo título quando há mais de 20
+sub onTirou()
+    m.tasks.Delete("tirar")
+    if m.stack.Count() = 0 and m.loadingSec = m.sec then loadSection(m.sec)
+end sub
+
 ' ---------- telas por cima ----------
 
 sub push(node as object)
@@ -1186,10 +1342,11 @@ sub openLive(id as string)
     push(CreateObject("roSGNode", "PlasmaScreen"))
 end sub
 
-sub openDetail(it as object)
+sub openDetail(it as object, tocar = false as boolean)
     d = CreateObject("roSGNode", "PlasmaDetail")
     d.observeField("play", "onDetailPlay")
     d.observeField("abrir", "onDetailAbrir")
+    d.tocar = tocar
     d.item = { t: it.t, id: it.id, nome: safeStr(it.nome) }
     push(d)
 end sub
@@ -1246,7 +1403,20 @@ end sub
 ' ---------- teclas ----------
 
 function onKeyEvent(key as string, press as boolean) as boolean
-    if not press then return false
+    if not press then
+        ' soltou o OK antes do menu abrir: toque curto, abre os detalhes
+        if key = "OK" and m.segurando then
+            pararSegurar()
+            if m.stack.Count() = 0 and naContinuar() then openItem()
+            return true
+        end if
+        return false
+    end if
+    if m.segurando then pararSegurar()
+    if m.menuItem <> invalid and m.stack.Count() = 0 then
+        teclaMenu(key)
+        return true
+    end if
     if key = "options" and m.stack.Count() = 0 then return false ' o * abre as Configurações do Cabral Hub
     if m.stack.Count() > 0 then
         ' a tela de cima não usou a tecla: voltar fecha essa tela
@@ -1344,6 +1514,10 @@ function onKeyEvent(key as string, press as boolean) as boolean
             m.row = m.row + 1
             focusChanged()
         end if
+    else if key = "OK" and naContinuar() then
+        ' decide ao soltar (toque curto) ou quando o tempo de segurar acaba (menu)
+        m.segurando = true
+        m.top.findNode("segurarTimer").control = "start"
     else if key = "OK" or key = "play" then
         openItem()
     else if key = "back" then

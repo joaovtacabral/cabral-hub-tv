@@ -7,6 +7,8 @@
 <component name="PlasmaDetail" extends="Group">
   <interface>
     <field id="item" type="assocarray" onChange="onItem" />
+    <!-- true: começa a tocar assim que os detalhes chegam (Continuar no menu do cartão) -->
+    <field id="tocar" type="boolean" value="false" />
     <field id="sair" type="boolean" alwaysNotify="true" />
     <field id="play" type="assocarray" alwaysNotify="true" />
     <field id="abrir" type="assocarray" alwaysNotify="true" />

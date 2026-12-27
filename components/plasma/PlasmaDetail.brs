@@ -94,6 +94,14 @@ sub onInfo(ev as object)
     if pedirPar then
         api("par", "/vod/parecidos?t=" + m.d.t + "&id=" + m.d.id + "&tmdb=" + safeStr(m.d.tmdb), "onPar")
     end if
+    if m.top.tocar then
+        m.top.tocar = false
+        defs = buttonDefs()
+        if defs.Count() > 0 and defs[0].id = "play" then
+            m.btn = 0
+            pressButton()
+        end if
+    end if
 end sub
 
 sub onPar(ev as object)
