@@ -61,6 +61,6 @@ Os mockups de cada tela ficam em `design/`.
 1. Crie o componente em `components/<app>/` (um `Group` que cuida do próprio foco e das teclas).
 2. Registre em `appList()` em `components/Hub.brs`.
 
-## Licenças
+## Licença
 
-Fonte Space Grotesk (SIL Open Font License), ícones Lucide (licença ISC).
+Código sob a licença [MIT](LICENSE). Materiais de terceiros seguem as próprias licenças: fonte Space Grotesk ([SIL Open Font License](fonts/SpaceGrotesk-OFL.txt)) e ícones Lucide ([ISC](images/icons/LICENSE-lucide.txt)).
